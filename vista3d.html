@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Only You · Vista 3D (CDG · Produzione · HR)</title>
+  <style>
+    :root {
+      --bg: #070c17;
+      --surface: #0f172a;
+      --glass: rgba(15, 23, 42, 0.78);
+      --glass-strong: rgba(15, 23, 42, 0.9);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cdg: #14b8a6;
+      --prod: #f97316;
+      --hr: #a78bfa;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); }
+    body {
+      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      padding: 0 20px;
+      background: rgba(9, 14, 27, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+    }
+    .tb-left, .tb-center, .tb-right { display: flex; align-items: center; gap: 8px; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .back-link:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .brand { display: flex; align-items: center; gap: 9px; padding-left: 4px; }
+    .brand-title { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    /* Mode Switcher Pills */
+    .mode-pills {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .mode-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .mode-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    .ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .ctrl-btn.on { background: rgba(20, 184, 166, 0.24); border-color: rgba(45, 212, 191, 0.55); color: #99f6e4; }
+
+    /* =====================================================================
+       MODE 0: 1° LIVELLO 3D GALLERY (3 Photorealistic 3D Pillar Cards)
+    ===================================================================== */
+    #gallery-view {
+      position: fixed;
+      inset: 64px 0 0 0;
+      overflow-y: auto;
+      padding: 28px 30px 44px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(20, 184, 166, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 10%, rgba(249, 115, 22, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 82% 10%, rgba(167, 139, 250, 0.13) 0%, transparent 40%),
+        linear-gradient(180deg, #090f1d 0%, #050811 100%);
+      z-index: 25;
+      transition: opacity 0.25s ease;
+    }
+    #gallery-view.hidden { opacity: 0; pointer-events: none; display: none; }
+
+    .gal-container { max-width: 1520px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .gal-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .gal-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: #38bdf8; }
+    .gal-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-top: 3px; }
+    .gal-sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .gal-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .gal-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--card-accent);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6);
+    }
+
+    .gal-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0b1324;
+      border-bottom: 1px solid var(--border);
+    }
+    .gal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .gal-card:hover .gal-img-wrap img { transform: scale(1.045); }
+
+    .gal-img-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 18px 14px;
+      background: linear-gradient(180deg, transparent 0%, rgba(7, 12, 23, 0.92) 85%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .gal-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--card-accent);
+      color: var(--card-accent);
+    }
+
+    .gal-body {
+      padding: 18px 20px 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      flex: 1;
+    }
+    .gal-kpi {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .gal-kpi-l { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .gal-kpi-v { font-size: 20px; font-weight: 700; color: #fff; line-height: 1.15; }
+    .gal-kpi-s { font-size: 11px; color: #cbd5e1; }
+
+    .gal-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--card-accent);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* =====================================================================
+       MODE 1/2/3: FULL-SCREEN INTERACTIVE 3D FLOOR STAGE (Three.js)
+    ===================================================================== */
+    #stage-view {
+      position: fixed;
+      inset: 64px 0 0 0;
+      display: none;
+    }
+    #stage-view.active { display: block; }
+    #canvas-wrap {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, #16233d 0%, #090f1d 65%, #050811 100%);
+    }
+    #canvas-wrap canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+    #canvas-wrap canvas:active { cursor: grabbing; }
+
+    /* Sub-Filter Bar inside 3D Stage (Top Left) */
+    .stage-subbar {
+      position: absolute;
+      top: 16px; left: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px 8px;
+    }
+    .sub-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .sub-pill:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .sub-pill.active { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.28); color: #fff; }
+
+    /* Floating 3D-Projected Labels inside the Floor */
+    #labels-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 14;
+      overflow: hidden;
+    }
+    .floor-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(9, 15, 29, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 2.5px solid var(--pin-accent, #38bdf8);
+      border-radius: 11px;
+      padding: 8px 12px;
+      color: #fff;
+      pointer-events: auto;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .floor-pin:hover { border-color: rgba(255, 255, 255, 0.5); }
+    .fp-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--pin-accent, #38bdf8);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fp-main { font-size: 14px; font-weight: 700; margin-top: 2px; }
+    .fp-rows {
+      display: flex;
+      gap: 10px;
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .fp-rows strong { color: #fff; }
+
+    /* Bottom Docked Macro KPI Strip inside 3D Floor */
+    .stage-dock {
+      position: absolute;
+      left: 20px; right: 20px; bottom: 18px;
+      z-index: 20;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+    .dock-card {
+      pointer-events: auto;
+      background: var(--glass-strong);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--dock-accent, #14b8a6);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .dock-stat { display: flex; flex-direction: column; gap: 1px; }
+    .dock-l { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .dock-v { font-size: 17px; font-weight: 700; color: #fff; }
+    .dock-s { font-size: 11px; color: #94a3b8; }
+
+    .dock-cta {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      background: var(--dock-accent, #14b8a6);
+      color: #06101c;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 15px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: filter 0.15s ease;
+      white-space: nowrap;
+    }
+    .dock-cta:hover { filter: brightness(1.1); }
+
+    @media (max-width: 1120px) {
+      .gal-grid { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+    }
+    @media (max-width: 780px) {
+      .topbar { padding: 0 12px; }
+      .brand { display: none; }
+      .mode-btn span.lbl-full { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Persistent Top Navigation Bar -->
+  <header class="topbar">
+    <div class="tb-left">
+      <a href="index.html" class="back-link">← <span id="lblBack">Vista 360°</span></a>
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="noy3d" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f97316"/>
+              <stop offset="35%" stop-color="#ec4899"/>
+              <stop offset="70%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#22c55e"/>
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="20" r="14" stroke="url(#noy3d)" stroke-width="5.5"/>
+          <circle cx="20" cy="20" r="6" fill="#090f1d"/>
+        </svg>
+        <div>
+          <div class="brand-title">NEW ONLY YOU · VISTA 3D</div>
+          <div class="brand-sub" id="lblSub">Company Europa · Anno 2026 · Q1 YTD</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tb-center">
+      <div class="mode-pills" id="modePills"></div>
+    </div>
+
+    <div class="tb-right">
+      <button class="ctrl-btn on" id="btnOrbit" onclick="toggleOrbit()" style="display:none">Auto-Orbit</button>
+      <button class="ctrl-btn on" id="btnLabels" onclick="toggleLabels()" style="display:none">KPI Floor</button>
+      <button class="ctrl-btn" id="btnLang" onclick="toggleLang()">EN</button>
+    </div>
+  </header>
+
+  <!-- MODE 0: 1° LIVELLO — 3D IMAGE REPRESENTATION OF ALL 3 PILLARS -->
+  <section id="gallery-view">
+    <div class="gal-container">
+      <div class="gal-head">
+        <div>
+          <div class="gal-kicker" id="galKicker">1° Livello · Rappresentazione 3D Aziendale</div>
+          <h1 class="gal-title" id="galTitle">Vista 3D Macro — Controllo di Gestione, Produzione &amp; HR</h1>
+          <p class="gal-sub" id="galSub">Seleziona una delle 3 aree per esplorare il pavimento 3D interattivo con barre economiche per reparto, layout macchine e organico HR.</p>
+        </div>
+      </div>
+      <div class="gal-grid" id="galGrid"></div>
+    </div>
+  </section>
+
+  <!-- MODE 1 / 2 / 3: FULL-SCREEN INTERACTIVE 3D FLOOR (Three.js) -->
+  <section id="stage-view">
+    <div id="canvas-wrap"></div>
+    <div id="labels-layer"></div>
+    <div class="stage-subbar" id="stageSubbar"></div>
+    <div class="stage-dock" id="stageDock"></div>
+  </section>
+
+  <!-- Three.js CDN with fallback -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+          onerror="this.onerror=null;this.src='https://unpkg.com/three@0.160.0/build/three.min.js'"></script>
+
+  <script>
+    // =========================================================================
+    // STATE & EXACT DATA FROM Cruscotto COAN - HR completato.xlsm
+    // =========================================================================
+    let lang = 'it';
+    let currentMode = 'gallery'; // 'gallery' | 'cdg' | 'produzione' | 'hr'
+    let autoOrbit = true;
+    let showLabels = true;
+    let cdgMetricFilter = 'all'; // 'all' | 'fatturato' | 'costi' | 'ebit' | 'valprod'
+    let prodFocus = 'all';       // 'all' | 'tessitura' | 'confezione' | 'stiro'
+    let hrFilter = 'all';        // 'all' | 'dipendenti' | 'turnover' | 'assenteismo' | 'malattia'
+
+    // Department-level CDG bars rising from the floor (summing cleanly to Level 1 Excel totals!)
+    const CDG_DEPTS = [
+      { id: 'tessitura',  name: 'Tessitura',  x: -8.2, z:  0, accent: '#f59e0b', fatturato: 5.6, costi: 4.6, ebit: 0.6, valprod: 5.6 },
+      { id: 'confezione', name: 'Confezione', x: -2.7, z:  0, accent: '#fb7185', fatturato: 3.4, costi: 2.9, ebit: 0.4, valprod: 3.4 },
+      { id: 'stiro',      name: 'Stiro',      x:  2.7, z:  0, accent: '#4ade80', fatturato: 1.9, costi: 1.6, ebit: 0.2, valprod: 1.9 },
+      { id: 'sartoria',   name: 'Sartoria',   x:  8.2, z:  0, accent: '#38bdf8', fatturato: 1.5, costi: 1.3, ebit: 0.2, valprod: 1.5 }
+    ];
+
+    const CDG_SERIES = [
+      { key: 'fatturato', labelIt: 'Fatturato', labelEn: 'Revenue',    color: 0x10b981, hex: '#10b981', total: '€ 12,4 M', delta: '+8% Bgt · -8% PY' },
+      { key: 'costi',     labelIt: 'Costi',     labelEn: 'Costs',      color: 0xf59e0b, hex: '#f59e0b', total: '€ 10,4 M', delta: '+1% Bgt · -2% PY' },
+      { key: 'ebit',      labelIt: 'EBIT',      labelEn: 'EBIT',       color: 0x2dd4bf, hex: '#2dd4bf', total: '€ 1,4 M (22,5%)', delta: '+3% Bgt · +2% PY' },
+      { key: 'valprod',   labelIt: 'Val. Prod.',labelEn: 'Prod. Val.', color: 0x06b6d4, hex: '#06b6d4', total: '€ 12,4 M', delta: '+8% Bgt · -8% PY' }
+    ];
+
+    const HR_DEPTS = [
+      { name: 'Tessitura',         x: -7.8, z: -1.4, count: 382, turnover: '9,4%',  ass: '2,9%', mal: '3,8%', figs: 9 },
+      { name: 'Confezione',        x:  0.0, z: -1.4, count: 446, turnover: '13,2%', ass: '3,5%', mal: '4,6%', figs: 10 },
+      { name: 'Stiro & Lavanderia',x:  7.8, z: -1.4, count: 198, turnover: '11,2%', ass: '3,4%', mal: '4,4%', figs: 7 },
+      { name: 'Sartoria & Staff',  x:  0.0, z:  4.6, count: 222, turnover: '10,4%', ass: '2,6%', mal: '3,4%', figs: 6 }
+    ];
+
+    // =========================================================================
+    // TOP BAR & GALLERY RENDERING
+    // =========================================================================
+    function renderTopBar() {
+      const it = lang === 'it';
+      document.getElementById('lblBack').textContent = it ? 'Vista 360°' : '360° View';
+      document.getElementById('btnLang').textContent = it ? 'EN' : 'IT';
+
+      const modes = [
+        { id: 'gallery',    dot: '#38bdf8', it: '1° Livello 3D',          en: 'Level 1 3D' },
+        { id: 'cdg',        dot: '#14b8a6', it: 'Controllo di Gestione',  en: 'Mgmt Control' },
+        { id: 'produzione', dot: '#f97316', it: 'Produzione (Macchine)',  en: 'Production (Floor)' },
+        { id: 'hr',         dot: '#a78bfa', it: 'HR (Dipendenti)',        en: 'HR (Workforce)' }
+      ];
+
+      document.getElementById('modePills').innerHTML = modes.map(m => `
+        <button class="mode-btn ${currentMode === m.id ? 'active' : ''}" onclick="switchMode('${m.id}')">
+          <span class="dot" style="background:${m.dot}"></span>
+          <span class="lbl-full">${it ? m.it : m.en}</span>
+        </button>
+      `).join('');
+
+      const inStage = currentMode !== 'gallery';
+      document.getElementById('btnOrbit').style.display = inStage ? 'inline-block' : 'none';
+      document.getElementById('btnLabels').style.display = inStage ? 'inline-block' : 'none';
+    }
+
+    function renderGallery() {
+      const it = lang === 'it';
+      document.getElementById('galKicker').textContent = it ? '1° Livello · Rappresentazione 3D Aziendale' : 'Level 1 · 3D Executive Representation';
+      document.getElementById('galTitle').textContent = it ? 'Vista 3D Macro — Controllo di Gestione, Produzione & HR' : '3D Macro View — Management Control, Production & HR';
+      document.getElementById('galSub').textContent = it
+        ? 'Clicca una delle 3 aree per entrare nel pavimento 3D interattivo con barre finanziarie per reparto, macchine Shima Seiki / Linking / Stiro e organico HR.'
+        : 'Click any of the 3 pillars to enter its dedicated interactive 3D floor with department financial bars, Shima Seiki / Linking / Ironing layout, and HR workforce.';
+
+      const cards = [
+        {
+          id: 'cdg',
+          accent: '#14b8a6',
+          img: 'assets/3d-cdg.jpg',
+          badge: it ? 'Barre 3D per Reparto' : '3D Dept Bars',
+          title: it ? 'Controllo di Gestione' : 'Management Control',
+          cta: it ? 'Apri Pavimento Barre 3D' : 'Open 3D Financial Floor',
+          kpis: [
+            { l: it ? 'Fatturato' : 'Revenue', v: '€ 12,4 M', s: '+8% Bgt · -8% PY' },
+            { l: it ? 'Costi' : 'Costs', v: '€ 10,4 M', s: '+1% Bgt · -2% PY' },
+            { l: 'EBIT', v: '€ 1,4 M', s: '(22,5%) · +3% Bgt' },
+            { l: it ? 'Valore Prod.' : 'Prod. Value', v: '€ 12,4 M', s: '+8% Bgt · -8% PY' }
+          ]
+        },
+        {
+          id: 'produzione',
+          accent: '#f97316',
+          img: 'assets/3d-produzione.jpg',
+          badge: 'Shima Seiki · Linking · Stiro',
+          title: it ? 'Produzione' : 'Production',
+          cta: it ? 'Apri Stabilimento 3D Macchine' : 'Open 3D Machine Floor',
+          kpis: [
+            { l: it ? 'Capi Prodotti' : 'Output / Day', v: '1.900', s: '+8% Bgt · -2% PY' },
+            { l: it ? 'Capacità Prod.' : 'Capacity', v: '5.000', s: '°Tess / media gg' },
+            { l: it ? 'OEE & Qualità' : 'OEE & Quality', v: '84,6% · 97,8%', s: 'Comm. resp. Tess' },
+            { l: 'Lead Time', v: '11,4 gg', s: it ? 'Generale filiera' : 'Overall chain' }
+          ]
+        },
+        {
+          id: 'hr',
+          accent: '#a78bfa',
+          img: 'assets/3d-hr.jpg',
+          badge: it ? 'Organico 3D' : '3D Workforce',
+          title: 'HR · ' + (it ? 'Risorse Umane' : 'Human Resources'),
+          cta: it ? 'Apri Pavimento 3D Dipendenti' : 'Open 3D Workforce Floor',
+          kpis: [
+            { l: it ? 'Dipendenti' : 'Employees', v: '1.248', s: '▲ +12 · ob. 1.250' },
+            { l: 'Turnover', v: '11,8%', s: '▲ +0,6 pt · ≤ 11%' },
+            { l: it ? 'Assenteismo' : 'Absenteeism', v: '3,2%', s: '▼ -0,3 pt · ≤ 5%' },
+            { l: it ? 'Malattia' : 'Sick Leave', v: '4,2%', s: '▼ -0,3 pt · ≤ 5%' }
+          ]
+        }
+      ];
+
+      document.getElementById('galGrid').innerHTML = cards.map(c => `
+        <article class="gal-card" style="--card-accent:${c.accent}" onclick="switchMode('${c.id}')">
+          <div class="gal-img-wrap">
+            <img src="${c.img}" alt="${c.title}" />
+            <div class="gal-img-overlay">
+              <h2 style="font-size:20px;font-weight:700">${c.title}</h2>
+              <span class="gal-badge">${c.badge}</span>
+            </div>
+          </div>
+          <div class="gal-body">
+            ${c.kpis.map(k => `
+              <div class="gal-kpi">
+                <span class="gal-kpi-l">${k.l}</span>
+                <span class="gal-kpi-v tabular">${k.v}</span>
+                <span class="gal-kpi-s">${k.s}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="gal-foot">
+            <span>${c.cta}</span>
+            <span>→</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // THREE.JS INTERACTIVE FLOOR ENGINE (3 DEDICATED SCENES)
+    // =========================================================================
+    let renderer, scene, camera, stageRoot;
+    let spherical = { theta: 0.52, phi: 0.96, radius: 24 };
+    let sphericalGoal = null;
+    let camTarget = null;
+    let camTargetGoal = null;
+    let animCallbacks = [];
+    let activePins = []; // { el, pos: THREE.Vector3 }
+    let threeReady = false;
+
+    function initThreeOnce() {
+      if (threeReady || typeof THREE === 'undefined') return;
+      threeReady = true;
+
+      const wrap = document.getElementById('canvas-wrap');
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x080f1e, 0.014);
+
+      camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 140);
+      camTarget = new THREE.Vector3(0, 1.2, 0);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      wrap.appendChild(renderer.domElement);
+
+      // Lights
+      scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x0f172a, 0.95));
+      const keyLight = new THREE.DirectionalLight(0xfff7ed, 1.45);
+      keyLight.position.set(16, 26, 14);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(2048, 2048);
+      keyLight.shadow.camera.near = 4;
+      keyLight.shadow.camera.far = 70;
+      const d = 22;
+      keyLight.shadow.camera.left = -d; keyLight.shadow.camera.right = d;
+      keyLight.shadow.camera.top = d; keyLight.shadow.camera.bottom = -d;
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      const rim = new THREE.DirectionalLight(0x38bdf8, 0.55);
+      rim.position.set(-18, 12, -16);
+      scene.add(rim);
+
+      stageRoot = new THREE.Group();
+      scene.add(stageRoot);
+
+      // Orbit & Zoom Pointer Controls
+      let dragging = false;
+      let lastP = { x: 0, y: 0 };
+      const dom = renderer.domElement;
+      dom.addEventListener('pointerdown', e => {
+        dragging = true;
+        lastP = { x: e.clientX, y: e.clientY };
+        sphericalGoal = null;
+        camTargetGoal = null;
+      });
+      window.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - lastP.x;
+        const dy = e.clientY - lastP.y;
+        lastP = { x: e.clientX, y: e.clientY };
+        spherical.theta -= dx * 0.0065;
+        spherical.phi = Math.max(0.28, Math.min(1.42, spherical.phi - dy * 0.006));
+        autoOrbit = false;
+        document.getElementById('btnOrbit').classList.remove('on');
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      dom.addEventListener('wheel', e => {
+        e.preventDefault();
+        sphericalGoal = null;
+        spherical.radius = Math.max(8, Math.min(42, spherical.radius + e.deltaY * 0.016));
+      }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        if (!renderer) return;
+        const w = wrap.clientWidth || window.innerWidth;
+        const h = wrap.clientHeight || (window.innerHeight - 64);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      });
+
+      const clock = new THREE.Clock();
+      const proj = new THREE.Vector3();
+
+      function loop() {
+        requestAnimationFrame(loop);
+        if (currentMode === 'gallery') return;
+        const t = clock.getElapsedTime();
+
+        if (sphericalGoal) {
+          spherical.theta += (sphericalGoal.theta - spherical.theta) * 0.08;
+          spherical.phi += (sphericalGoal.phi - spherical.phi) * 0.08;
+          spherical.radius += (sphericalGoal.radius - spherical.radius) * 0.08;
+          if (Math.abs(sphericalGoal.radius - spherical.radius) < 0.05 && Math.abs(sphericalGoal.theta - spherical.theta) < 0.004) {
+            sphericalGoal = null;
+          }
+        } else if (autoOrbit) {
+          spherical.theta += 0.0022;
+        }
+        if (camTargetGoal) {
+          camTarget.lerp(camTargetGoal, 0.08);
+          if (camTarget.distanceTo(camTargetGoal) < 0.03) camTargetGoal = null;
+        }
+
+        camera.position.set(
+          camTarget.x + spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta),
+          camTarget.y + spherical.radius * Math.cos(spherical.phi),
+          camTarget.z + spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta)
+        );
+        camera.lookAt(camTarget);
+
+        for (const fn of animCallbacks) fn(t);
+
+        if (showLabels) {
+          const w = renderer.domElement.clientWidth;
+          const h = renderer.domElement.clientHeight;
+          for (const pin of activePins) {
+            proj.copy(pin.pos).project(camera);
+            if (proj.z > 1) {
+              pin.el.style.opacity = '0';
+            } else {
+              pin.el.style.left = ((proj.x * 0.5 + 0.5) * w) + 'px';
+              pin.el.style.top = ((-proj.y * 0.5 + 0.5) * h) + 'px';
+              pin.el.style.opacity = '1';
+            }
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+      loop();
+    }
+
+    function clearStage() {
+      while (stageRoot.children.length > 0) stageRoot.remove(stageRoot.children[0]);
+      animCallbacks = [];
+      activePins = [];
+      document.getElementById('labels-layer').innerHTML = '';
+    }
+
+    function addFloorBase(w, d, gridDiv = 26) {
+      const base = new THREE.Mesh(
+        new THREE.BoxGeometry(w, 0.5, d),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.78, metalness: 0.22 })
+      );
+      base.position.y = -0.28;
+      base.receiveShadow = true;
+      stageRoot.add(base);
+
+      const grid = new THREE.GridHelper(Math.max(w, d), gridDiv, 0x1e293b, 0x151e30);
+      grid.position.y = -0.02;
+      stageRoot.add(grid);
+    }
+
+    function addZonePad(x, z, w, d, colorHex) {
+      const g = new THREE.Group();
+      g.position.set(x, 0, z);
+      const pad = new THREE.Mesh(
+        new THREE.BoxGeometry(w, 0.14, d),
+        new THREE.MeshStandardMaterial({ color: 0x162136, roughness: 0.6, metalness: 0.18 })
+      );
+      pad.position.y = 0.05;
+      pad.receiveShadow = true;
+      g.add(pad);
+
+      const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 0.05, 0.16, d + 0.05));
+      const border = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity: 0.8 }));
+      border.position.y = 0.06;
+      g.add(border);
+
+      const pLight = new THREE.PointLight(colorHex, 0.8, 12);
+      pLight.position.set(0, 4.5, 0);
+      g.add(pLight);
+
+      stageRoot.add(g);
+      return g;
+    }
+
+    function addFloorPin(x, y, z, accent, html, onClick) {
+      const el = document.createElement('div');
+      el.className = 'floor-pin';
+      el.style.setProperty('--pin-accent', accent);
+      el.innerHTML = html;
+      if (onClick) el.onclick = onClick;
+      document.getElementById('labels-layer').appendChild(el);
+      activePins.push({ el, pos: new THREE.Vector3(x, y, z) });
+    }
+
+    // =========================================================================
+    // SCENE 1: CONTROLLO DI GESTIONE — 3D BARS RISING FROM EACH DEPARTMENT FLOOR
+    // =========================================================================
+    function buildCDGScene() {
+      clearStage();
+      addFloorBase(25, 13, 25);
+      const it = lang === 'it';
+
+      const barMeshes = [];
+      const riseStart = performance.now();
+
+      CDG_DEPTS.forEach((dept, di) => {
+        const pad = addZonePad(dept.x, dept.z, 4.8, 6.2, dept.accent);
+
+        // 4 Financial Bars rising directly from the department floor!
+        CDG_SERIES.forEach((ser, si) => {
+          const val = dept[ser.key];
+          const targetH = Math.max(0.65, val * 1.05);
+          const bx = -1.5 + si * 1.0;
+          const highlighted = (cdgMetricFilter === 'all' || cdgMetricFilter === ser.key);
+
+          const mat = new THREE.MeshStandardMaterial({
+            color: ser.color,
+            emissive: ser.color,
+            emissiveIntensity: highlighted ? 0.42 : 0.05,
+            roughness: 0.22,
+            metalness: 0.35,
+            transparent: true,
+            opacity: highlighted ? 0.96 : 0.22
+          });
+
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(0.72, targetH, 0.72), mat);
+          bar.position.set(bx, 0.12 + targetH / 2, 0.2);
+          bar.scale.y = 0.01;
+          bar.castShadow = true;
+          pad.add(bar);
+
+          const cap = new THREE.Mesh(
+            new THREE.BoxGeometry(0.76, 0.07, 0.76),
+            new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: ser.color, emissiveIntensity: highlighted ? 1.1 : 0.1, transparent: true, opacity: highlighted ? 1 : 0.2 })
+          );
+          cap.position.set(bx, 0.12 + targetH, 0.2);
+          pad.add(cap);
+
+          barMeshes.push({ bar, cap, targetH, delay: di * 0.08 + si * 0.04 });
+        });
+
+        // Floating KPI Pin right over each department's rising bars
+        const topY = Math.max(dept.fatturato, dept.valprod) * 1.05 + 1.05;
+        addFloorPin(dept.x, topY, 0.2, dept.accent, `
+          <div class="fp-title"><span class="dot" style="background:${dept.accent}"></span>${dept.name}</div>
+          <div class="fp-rows tabular">
+            <span>Fatt. <strong>€${dept.fatturato.toFixed(1).replace('.', ',')}M</strong></span>
+            <span>Costi <strong>€${dept.costi.toFixed(1).replace('.', ',')}M</strong></span>
+            <span>EBIT <strong>€${dept.ebit.toFixed(1).replace('.', ',')}M</strong></span>
+            <span>Val.P <strong>€${dept.valprod.toFixed(1).replace('.', ',')}M</strong></span>
+          </div>
+        `, () => {
+          sphericalGoal = { theta: 0.35, phi: 0.96, radius: 11.5 };
+          camTargetGoal = new THREE.Vector3(dept.x, 2.2, 0);
+          autoOrbit = false;
+          document.getElementById('btnOrbit').classList.remove('on');
+        });
+      });
+
+      // Smooth spring-rise animation of bars emerging from the floor
+      animCallbacks.push(() => {
+        const elapsed = (performance.now() - riseStart) / 1000;
+        for (const item of barMeshes) {
+          const p = Math.min(1, Math.max(0, (elapsed - item.delay) / 0.65));
+          const ease = 1 - Math.pow(1 - p, 3);
+          const sc = Math.max(0.01, ease);
+          item.bar.scale.y = sc;
+          item.bar.position.y = 0.12 + (item.targetH * sc) / 2;
+          item.cap.position.y = 0.14 + item.targetH * sc;
+        }
+      });
+
+      // Sub-filter bar (highlight Fatturato / Costi / EBIT / Valore Produzione)
+      document.getElementById('stageSubbar').innerHTML = `
+        <button class="sub-pill ${cdgMetricFilter === 'all' ? 'active' : ''}" onclick="setCDGFilter('all')">${it ? 'Tutti i 4 KPI' : 'All 4 KPIs'}</button>
+        ${CDG_SERIES.map(s => `
+          <button class="sub-pill ${cdgMetricFilter === s.key ? 'active' : ''}" onclick="setCDGFilter('${s.key}')">
+            <span class="dot" style="background:${s.hex}"></span>${it ? s.labelIt : s.labelEn}
+          </button>
+        `).join('')}
+      `;
+
+      // Bottom KPI Dock (exact Excel Level 1 CDG totals)
+      document.getElementById('stageDock').innerHTML = `
+        <div class="dock-card" style="--dock-accent:#14b8a6">
+          ${CDG_SERIES.map(s => `
+            <div class="dock-stat">
+              <span class="dock-l" style="color:${s.hex}">${it ? s.labelIt : s.labelEn}</span>
+              <span class="dock-v tabular">${s.total}</span>
+              <span class="dock-s">${s.delta}</span>
+            </div>
+          `).join('')}
+        </div>
+        <a class="dock-cta" style="--dock-accent:#14b8a6" href="index.html#cdg">${it ? 'Apri 2° Livello CDG' : 'Open Level 2 CDG'} →</a>
+      `;
+
+      sphericalGoal = { theta: 0.42, phi: 0.98, radius: 22.5 };
+      camTargetGoal = new THREE.Vector3(0, 2.0, 0);
+    }
+
+    // =========================================================================
+    // SCENE 2: PRODUZIONE — 3D FLOOR (SHIMA SEIKI + LINKING + IRONING + KPIs)
+    // =========================================================================
+    function buildProduzioneScene() {
+      clearStage();
+      addFloorBase(31, 13.5, 31);
+      const it = lang === 'it';
+
+      const matWhite = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.25 });
+      const matSilver = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.28, metalness: 0.72 });
+      const matDark = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55, metalness: 0.35 });
+      const matGlass = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.1, transparent: true, opacity: 0.32 });
+      const matBrass = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3, metalness: 0.8 });
+      const matGreenLED = new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x22c55e, emissiveIntensity: 1.5 });
+      const matAmberLED = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 1.5 });
+
+      const carriages = [];
+      const dials = [];
+      const irons = [];
+      const puffs = [];
+
+      // --- BAY 1: TESSITURA (8 Shima Seiki Flat-Bed Knitting Machines) ---
+      const tessPad = addZonePad(-9.8, 0, 9.4, 10.6, 0xf59e0b);
+      const yarnCols = [0xfef3c7, 0xd95d2b, 0x2563eb, 0x9f1239, 0x15803d, 0xf59e0b];
+
+      [[-2.1, -3.5], [2.1, -3.5], [-2.1, -1.15], [2.1, -1.15], [-2.1, 1.15], [2.1, 1.15], [-2.1, 3.5], [2.1, 3.5]].forEach(([x, z], idx) => {
+        const m = new THREE.Group();
+        m.position.set(x, 0.12, z);
+        const base = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.78, 1.05), matDark);
+        base.position.y = 0.4; base.castShadow = true; m.add(base);
+        const bed = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.48, 0.9), matWhite);
+        bed.position.y = 1.02; bed.castShadow = true; m.add(bed);
+        const hood = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.4, 0.78), matGlass);
+        hood.position.set(0, 1.42, 0.04); m.add(hood);
+
+        const car = new THREE.Mesh(
+          new THREE.BoxGeometry(0.64, 0.34, 0.56),
+          new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.3, metalness: 0.45 })
+        );
+        car.position.set(0, 1.38, 0); m.add(car);
+        carriages.push({ mesh: car, phase: idx * 0.9, speed: idx === 7 ? 0.2 : 1.85 + (idx % 3) * 0.2 });
+
+        // Overhead Yarn Creel + 6 Cones
+        [-1.48, 1.48].forEach(px => {
+          const p = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 1.35, 8), matSilver);
+          p.position.set(px, 1.85, -0.32); m.add(p);
+        });
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(3.05, 0.055, 0.24), matSilver);
+        bar.position.set(0, 2.38, -0.32); m.add(bar);
+        for (let c = 0; c < 6; c++) {
+          const cone = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.05, 0.1, 0.3, 10),
+            new THREE.MeshStandardMaterial({ color: yarnCols[(c + idx) % yarnCols.length], roughness: 0.78 })
+          );
+          cone.position.set(-1.18 + c * 0.47, 2.56, -0.32); m.add(cone);
+        }
+        const led = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.2, 10), idx === 7 ? matAmberLED : matGreenLED);
+        led.position.set(1.48, 2.65, -0.32); m.add(led);
+        tessPad.add(m);
+      });
+
+      // --- BAY 2: CONFEZIONE (8 Circular Linking Machines / Rimacchiatrici) ---
+      const confPad = addZonePad(0, 0, 8.8, 10.6, 0xfb7185);
+      const fabCols = [0xe11d48, 0xfef3c7, 0x3b82f6, 0x0f766e];
+
+      [[-2.1, -3.4], [2.1, -3.4], [-2.1, -1.1], [2.1, -1.1], [-2.1, 1.2], [2.1, 1.2], [-2.1, 3.5], [2.1, 3.5]].forEach(([x, z], idx) => {
+        const s = new THREE.Group();
+        s.position.set(x, 0.12, z);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.1, 1.28), matWhite);
+        top.position.y = 0.86; top.castShadow = true; s.add(top);
+        [[-0.95, -0.52], [0.95, -0.52], [-0.95, 0.52], [0.95, 0.52]].forEach(([lx, lz]) => {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.86, 8), matDark);
+          leg.position.set(lx, 0.43, lz); s.add(leg);
+        });
+        const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.34, 14), matDark);
+        ped.position.set(-0.22, 1.08, 0); s.add(ped);
+
+        const dialG = new THREE.Group();
+        dialG.position.set(-0.22, 1.28, 0);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.05, 10, 22), matBrass);
+        ring.rotation.x = Math.PI / 2; dialG.add(ring);
+        for (let k = 0; k < 4; k++) {
+          const sp = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.025, 0.028), matSilver);
+          sp.rotation.y = (k * Math.PI) / 4; dialG.add(sp);
+        }
+        s.add(dialG);
+        dials.push({ mesh: dialG, speed: 0.85 + (idx % 3) * 0.2 });
+
+        const headMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.35, metalness: 0.4 });
+        const armV = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.54, 0.15), headMat);
+        armV.position.set(0.3, 1.18, -0.22); s.add(armV);
+        const armH = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.13, 0.15), headMat);
+        armH.position.set(0.08, 1.46, -0.08); s.add(armH);
+
+        for (let f = 0; f < 3; f++) {
+          const sw = new THREE.Mesh(
+            new THREE.BoxGeometry(0.45, 0.08, 0.34),
+            new THREE.MeshStandardMaterial({ color: fabCols[(idx + f) % fabCols.length], roughness: 0.85 })
+          );
+          sw.position.set(0.7, 0.95 + f * 0.085, 0.2); s.add(sw);
+        }
+        confPad.add(s);
+      });
+
+      // --- BAY 3: STIRO (6 Industrial Ironing Tables + Steam + Garment Rack) ---
+      const stiroPad = addZonePad(9.8, 0, 9.4, 10.6, 0x4ade80);
+
+      [[-2.0, -3.1], [2.0, -3.1], [-2.0, -0.4], [2.0, -0.4], [-2.0, 2.3], [2.0, 2.3]].forEach(([x, z], idx) => {
+        const g = new THREE.Group();
+        g.position.set(x, 0.12, z);
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.7, 0.82), matDark);
+        body.position.y = 0.36; body.castShadow = true; g.add(body);
+        const board = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.09, 0.9), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 }));
+        board.position.y = 0.78; g.add(board);
+        const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.09, 14), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 }));
+        nose.position.set(-1.3, 0.78, 0); g.add(nose);
+
+        const flat = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.03, 0.58), new THREE.MeshStandardMaterial({ color: idx % 2 === 0 ? 0xfef3c7 : 0x60a5fa, roughness: 0.9 }));
+        flat.position.set(-0.2, 0.85, 0); g.add(flat);
+
+        const iron = new THREE.Group();
+        iron.add(new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.055, 0.19), matSilver));
+        const ib = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.16), new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.3 }));
+        ib.position.y = 0.08; iron.add(ib);
+        const ih = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.045, 0.055), matDark);
+        ih.position.y = 0.19; iron.add(ih);
+        iron.position.set(-0.2, 0.9, 0); g.add(iron);
+        irons.push({ mesh: iron, phase: idx * 1.2, baseX: -0.2 });
+
+        for (let p = 0; p < 2; p++) {
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(0.14 + p * 0.04, 10, 10), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.25 }));
+          puff.position.set(-0.2, 1.1 + p * 0.35, 0); g.add(puff);
+          puffs.push({ mesh: puff, phase: idx * 0.8 + p * 1.7, baseY: 1.0 });
+        }
+        stiroPad.add(g);
+      });
+
+      // Finished Garment Rack on front of Stiro
+      const rack = new THREE.Group();
+      rack.position.set(0, 0.12, 4.35);
+      const rBar = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 6.2, 10), matSilver);
+      rBar.rotation.z = Math.PI / 2; rBar.position.y = 1.65; rack.add(rBar);
+      [-3.0, 3.0].forEach(rx => {
+        const l = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.68, 8), matSilver);
+        l.position.set(rx, 0.84, 0); rack.add(l);
+      });
+      const rCols = [0xfef3c7, 0xd95d2b, 0x2563eb, 0x15803d, 0x9f1239, 0xe2e8f0, 0x7c3aed];
+      for (let h = 0; h < 16; h++) {
+        const sw = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.76, 0.42), new THREE.MeshStandardMaterial({ color: rCols[h % rCols.length], roughness: 0.82 }));
+        sw.position.set(-2.6 + h * 0.35, 1.2, 0); rack.add(sw);
+      }
+      stiroPad.add(rack);
+
+      // Floor-Anchored KPI Pins RIGHT INSIDE THE MACHINE FLOOR!
+      addFloorPin(-9.8, 3.8, 0, '#f59e0b', `
+        <div class="fp-title"><span class="dot" style="background:#f59e0b"></span>Tessitura · Shima Seiki (8)</div>
+        <div class="fp-rows tabular">
+          <span>${it ? 'Capacità' : 'Capacity'} <strong>5.000/gg</strong></span>
+          <span>OEE <strong>86,4%</strong></span>
+          <span>${it ? 'Qualità' : 'Quality'} <strong>97,8%</strong></span>
+        </div>
+      `, () => focusProdBay('tessitura'));
+
+      addFloorPin(0, 3.4, 0, '#fb7185', `
+        <div class="fp-title"><span class="dot" style="background:#fb7185"></span>Confezione · Linking (8)</div>
+        <div class="fp-rows tabular">
+          <span>${it ? 'Capi Prod.' : 'Output'} <strong>1.900/gg</strong></span>
+          <span>Bgt <strong>+8%</strong></span>
+          <span>PY <strong>-2%</strong></span>
+        </div>
+      `, () => focusProdBay('confezione'));
+
+      addFloorPin(9.8, 3.5, 0, '#4ade80', `
+        <div class="fp-title"><span class="dot" style="background:#4ade80"></span>Stiro · Ironing (6)</div>
+        <div class="fp-rows tabular">
+          <span>Lead Time <strong>11,4 gg</strong></span>
+          <span>OEE <strong>77,2%</strong></span>
+          <span>Std <strong>65%</strong></span>
+        </div>
+      `, () => focusProdBay('stiro'));
+
+      animCallbacks.push((t) => {
+        for (const c of carriages) c.mesh.position.x = Math.sin(t * c.speed + c.phase) * 1.1;
+        for (const d of dials) d.mesh.rotation.y = t * d.speed;
+        for (const ir of irons) {
+          ir.mesh.position.x = ir.baseX + Math.sin(t * 2.0 + ir.phase) * 0.52;
+          ir.mesh.position.z = Math.cos(t * 1.4 + ir.phase) * 0.14;
+        }
+        for (const sp of puffs) {
+          const u = (t * 0.48 + sp.phase) % 1;
+          sp.mesh.position.y = sp.baseY + u * 1.35;
+          sp.mesh.scale.setScalar(0.65 + u * 0.9);
+          sp.mesh.material.opacity = (1 - u) * 0.28;
+        }
+      });
+
+      document.getElementById('stageSubbar').innerHTML = `
+        <button class="sub-pill ${prodFocus === 'all' ? 'active' : ''}" onclick="focusProdBay('all')">${it ? 'Intero Stabilimento' : 'Full Plant'}</button>
+        <button class="sub-pill ${prodFocus === 'tessitura' ? 'active' : ''}" onclick="focusProdBay('tessitura')"><span class="dot" style="background:#f59e0b"></span>Tessitura · Shima Seiki</button>
+        <button class="sub-pill ${prodFocus === 'confezione' ? 'active' : ''}" onclick="focusProdBay('confezione')"><span class="dot" style="background:#fb7185"></span>Confezione · Linking</button>
+        <button class="sub-pill ${prodFocus === 'stiro' ? 'active' : ''}" onclick="focusProdBay('stiro')"><span class="dot" style="background:#4ade80"></span>Stiro · Ironing</button>
+      `;
+
+      // Bottom Dock showing ALL 5 Excel Production KPIs
+      document.getElementById('stageDock').innerHTML = `
+        <div class="dock-card" style="--dock-accent:#f97316">
+          <div class="dock-stat"><span class="dock-l">${it ? 'Capi Prodotti' : 'Output/day'}</span><span class="dock-v tabular">1.900</span><span class="dock-s">+8% Bgt · -2% PY</span></div>
+          <div class="dock-stat"><span class="dock-l">${it ? 'Capacità Prod.' : 'Capacity'}</span><span class="dock-v tabular">5.000</span><span class="dock-s">°Tess / media gg</span></div>
+          <div class="dock-stat"><span class="dock-l">OEE Filiera</span><span class="dock-v tabular">84,6%</span><span class="dock-s">°Tess / media gg</span></div>
+          <div class="dock-stat"><span class="dock-l">${it ? 'Qualità' : 'Quality'}</span><span class="dock-v tabular">97,8%</span><span class="dock-s">Comm. resp. Tess</span></div>
+          <div class="dock-stat"><span class="dock-l">Lead Time</span><span class="dock-v tabular">11,4 gg</span><span class="dock-s">Generale</span></div>
+        </div>
+        <a class="dock-cta" style="--dock-accent:#f97316" href="index.html#produzione">${it ? 'Apri 2° Livello Produzione' : 'Open Level 2 Production'} →</a>
+      `;
+
+      applyProdCamera();
+    }
+
+    function applyProdCamera() {
+      const cams = {
+        all:        { theta: 0.38, phi: 0.96, radius: 26.5, target: [0, 1.3, 0] },
+        tessitura:  { theta: 0.65, phi: 1.02, radius: 12.2, target: [-9.8, 1.4, 0] },
+        confezione: { theta: 0.25, phi: 1.00, radius: 11.8, target: [0, 1.2, 0] },
+        stiro:      { theta: -0.62, phi: 1.02, radius: 12.2, target: [9.8, 1.3, 0] }
+      };
+      const c = cams[prodFocus] || cams.all;
+      sphericalGoal = { theta: c.theta, phi: c.phi, radius: c.radius };
+      camTargetGoal = new THREE.Vector3(...c.target);
+      autoOrbit = (prodFocus === 'all');
+      document.getElementById('btnOrbit').classList.toggle('on', autoOrbit);
+    }
+
+    function focusProdBay(bay) {
+      prodFocus = bay;
+      applyProdCamera();
+      document.querySelectorAll('#stageSubbar .sub-pill').forEach((b, i) => {
+        b.classList.toggle('active', ['all', 'tessitura', 'confezione', 'stiro'][i] === bay);
+      });
+    }
+
+    // =========================================================================
+    // SCENE 3: HR — 3D WORKFORCE FLOOR (DIPENDENTI, TURNOVER, ASSENTEISMO, MALATTIA)
+    // =========================================================================
+    function buildHRScene() {
+      clearStage();
+      addFloorBase(26, 16, 26);
+      const it = lang === 'it';
+
+      const matDark = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+      const matSkin = new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.55 });
+      const figures = [];
+
+      const STATUS_COLORS = {
+        dipendenti:  0x818cf8, // Active employee
+        turnover:    0x38bdf8, // Turnover indicator
+        assenteismo: 0xf59e0b, // Absenteeism
+        malattia:    0xfb7185  // Sick leave
+      };
+
+      HR_DEPTS.forEach((dept, di) => {
+        const pad = addZonePad(dept.x, dept.z, 6.4, 4.8, 0xa78bfa);
+
+        // Place stylized 3D employee figures on each department pad
+        const cols = Math.ceil(dept.figs / 2);
+        for (let i = 0; i < dept.figs; i++) {
+          const row = Math.floor(i / cols);
+          const col = i % cols;
+          const fx = (col - (cols - 1) / 2) * 1.15;
+          const fz = (row - 0.5) * 1.55;
+
+          // Assign semantic status role to a few figures so filtering visually lights them up!
+          let role = 'dipendenti';
+          if (i === dept.figs - 1) role = 'turnover';
+          else if (i === dept.figs - 2) role = 'malattia';
+          else if (i === dept.figs - 3 && di % 2 === 0) role = 'assenteismo';
+
+          const highlighted = (hrFilter === 'all' || hrFilter === role || hrFilter === 'dipendenti');
+          const shirtCol = STATUS_COLORS[role];
+
+          const fig = new THREE.Group();
+          fig.position.set(fx, 0.12, fz);
+
+          const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.76, 12), matDark);
+          legs.position.y = 0.38; legs.castShadow = true; fig.add(legs);
+
+          const torso = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.21, 0.16, 0.68, 14),
+            new THREE.MeshStandardMaterial({
+              color: shirtCol,
+              emissive: shirtCol,
+              emissiveIntensity: highlighted && hrFilter !== 'all' ? 0.55 : 0.18,
+              roughness: 0.4,
+              transparent: true,
+              opacity: highlighted ? 1 : 0.22
+            })
+          );
+          torso.position.y = 1.08; torso.castShadow = true; fig.add(torso);
+
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), matSkin);
+          head.position.y = 1.62; head.castShadow = true; fig.add(head);
+
+          pad.add(fig);
+          figures.push({ mesh: fig, baseY: 0.12, phase: di * 1.1 + i * 0.6 });
+        }
+
+        // Floating HR Department Pin inside the floor
+        addFloorPin(dept.x, 2.75, dept.z, '#a78bfa', `
+          <div class="fp-title"><span class="dot" style="background:#a78bfa"></span>${dept.name}</div>
+          <div class="fp-rows tabular">
+            <span>Dip. <strong>${dept.count}</strong></span>
+            <span>Turn. <strong>${dept.turnover}</strong></span>
+            <span>Ass. <strong>${dept.ass}</strong></span>
+            <span>Mal. <strong>${dept.mal}</strong></span>
+          </div>
+        `, () => {
+          sphericalGoal = { theta: 0.3, phi: 0.96, radius: 11.2 };
+          camTargetGoal = new THREE.Vector3(dept.x, 1.3, dept.z);
+          autoOrbit = false;
+          document.getElementById('btnOrbit').classList.remove('on');
+        });
+      });
+
+      // 4 Glowing 3D HR KPI Totems standing along the back edge (Dipendenti, Turnover, Assenteismo, Malattia)
+      const totems = [
+        { x: -6.6, z: -5.6, h: 3.6, col: 0x818cf8 }, // Dipendenti 1.248
+        { x: -2.2, z: -5.6, h: 2.5, col: 0x38bdf8 }, // Turnover 11.8%
+        { x:  2.2, z: -5.6, h: 1.4, col: 0xf59e0b }, // Assenteismo 3.2%
+        { x:  6.6, z: -5.6, h: 1.7, col: 0xfb7185 }  // Malattia 4.2%
+      ];
+      totems.forEach(tm => {
+        const cyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.42, 0.48, tm.h, 20),
+          new THREE.MeshStandardMaterial({ color: tm.col, emissive: tm.col, emissiveIntensity: 0.45, roughness: 0.25 })
+        );
+        cyl.position.set(tm.x, tm.h / 2, tm.z);
+        cyl.castShadow = true;
+        stageRoot.add(cyl);
+      });
+
+      animCallbacks.push((t) => {
+        for (const f of figures) f.mesh.position.y = f.baseY + Math.sin(t * 2.1 + f.phase) * 0.03;
+      });
+
+      document.getElementById('stageSubbar').innerHTML = `
+        <button class="sub-pill ${hrFilter === 'all' ? 'active' : ''}" onclick="setHRFilter('all')">${it ? 'Tutti' : 'All'}</button>
+        <button class="sub-pill ${hrFilter === 'dipendenti' ? 'active' : ''}" onclick="setHRFilter('dipendenti')"><span class="dot" style="background:#818cf8"></span>Dipendenti (1.248)</button>
+        <button class="sub-pill ${hrFilter === 'turnover' ? 'active' : ''}" onclick="setHRFilter('turnover')"><span class="dot" style="background:#38bdf8"></span>Turnover (11,8%)</button>
+        <button class="sub-pill ${hrFilter === 'assenteismo' ? 'active' : ''}" onclick="setHRFilter('assenteismo')"><span class="dot" style="background:#f59e0b"></span>Assenteismo (3,2%)</button>
+        <button class="sub-pill ${hrFilter === 'malattia' ? 'active' : ''}" onclick="setHRFilter('malattia')"><span class="dot" style="background:#fb7185"></span>Malattia (4,2%)</button>
+      `;
+
+      // Exact Excel Level 1/2 HR KPIs
+      document.getElementById('stageDock').innerHTML = `
+        <div class="dock-card" style="--dock-accent:#a78bfa">
+          <div class="dock-stat"><span class="dock-l" style="color:#818cf8">${it ? 'Dipendenti' : 'Employees'}</span><span class="dock-v tabular">1.248</span><span class="dock-s">▲ +12 · ob. 1.250</span></div>
+          <div class="dock-stat"><span class="dock-l" style="color:#38bdf8">Turnover</span><span class="dock-v tabular">11,8%</span><span class="dock-s">▲ +0,6 pt · ob. ≤ 11%</span></div>
+          <div class="dock-stat"><span class="dock-l" style="color:#f59e0b">${it ? 'Assenteismo' : 'Absenteeism'}</span><span class="dock-v tabular">3,2%</span><span class="dock-s">▼ -0,3 pt · ob. ≤ 5%</span></div>
+          <div class="dock-stat"><span class="dock-l" style="color:#fb7185">${it ? 'Malattia' : 'Sick Leave'}</span><span class="dock-v tabular">4,2%</span><span class="dock-s">▼ -0,3 pt · ob. ≤ 5%</span></div>
+        </div>
+        <a class="dock-cta" style="--dock-accent:#a78bfa" href="index.html#hr">${it ? 'Apri 2° Livello HR' : 'Open Level 2 HR'} →</a>
+      `;
+
+      sphericalGoal = { theta: 0.36, phi: 0.96, radius: 22.8 };
+      camTargetGoal = new THREE.Vector3(0, 1.3, 0.5);
+    }
+
+    // =========================================================================
+    // MODE SWITCHING & INTERACTION HANDLERS
+    // =========================================================================
+    function switchMode(mode) {
+      currentMode = mode;
+      renderTopBar();
+
+      const gal = document.getElementById('gallery-view');
+      const stg = document.getElementById('stage-view');
+
+      if (mode === 'gallery') {
+        gal.classList.remove('hidden');
+        stg.classList.remove('active');
+        renderGallery();
+      } else {
+        gal.classList.add('hidden');
+        stg.classList.add('active');
+        initThreeOnce();
+        if (renderer) {
+          const wrap = document.getElementById('canvas-wrap');
+          camera.aspect = wrap.clientWidth / wrap.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        }
+        autoOrbit = true;
+        document.getElementById('btnOrbit').classList.add('on');
+        if (mode === 'cdg') buildCDGScene();
+        else if (mode === 'produzione') buildProduzioneScene();
+        else if (mode === 'hr') buildHRScene();
+      }
+    }
+
+    function setCDGFilter(f) { cdgMetricFilter = f; buildCDGScene(); }
+    function setHRFilter(f) { hrFilter = f; buildHRScene(); }
+    function toggleOrbit() {
+      autoOrbit = !autoOrbit;
+      document.getElementById('btnOrbit').classList.toggle('on', autoOrbit);
+    }
+    function toggleLabels() {
+      showLabels = !showLabels;
+      document.getElementById('btnLabels').classList.toggle('on', showLabels);
+      document.getElementById('labels-layer').style.display = showLabels ? 'block' : 'none';
+    }
+    function toggleLang() {
+      lang = lang === 'it' ? 'en' : 'it';
+      renderTopBar();
+      if (currentMode === 'gallery') renderGallery();
+      else if (currentMode === 'cdg') buildCDGScene();
+      else if (currentMode === 'produzione') buildProduzioneScene();
+      else if (currentMode === 'hr') buildHRScene();
+    }
+
+    // Initial boot
+    renderTopBar();
+    renderGallery();
+  </script>
+</body>
+</html>

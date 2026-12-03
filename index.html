@@ -299,6 +299,26 @@
       transition: all 0.15s ease;
     }
     .btn:hover { background: var(--surface-subtle); border-color: var(--border-strong); }
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-3d:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.28);
+    }
 
     /* =================================================================
        LEVEL 1: 360° MANAGER MACRO VIEW — 3 BESPOKE THEMED PILLAR CARDS
@@ -840,6 +860,10 @@
         </div>
 
         <div class="topbar-filters">
+          <a href="vista3d.html" class="btn-3d">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            <span>Vista 3D</span>
+          </a>
           <div class="filter-group">
             <span id="lblAnno">Anno</span>
             <select id="selAnno" onchange="setFilter('anno', this.value)">
@@ -961,6 +985,13 @@
           <span>HR</span>
           <span class="nav-count">5</span>
         </button>
+
+        <div class="nav-label">${it ? 'Digital Twin' : 'Digital Twin'}</div>
+        <a href="vista3d.html" class="nav-item" style="text-decoration:none;background:linear-gradient(135deg,rgba(14,165,233,0.18),rgba(20,184,166,0.18));border:1px solid rgba(56,189,248,0.28);color:#fff;font-weight:600">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Vista 3D</span>
+          <span class="nav-count" style="background:rgba(56,189,248,0.25);color:#bae6fd">3D</span>
+        </a>
       `;
     }
 
@@ -1896,6 +1927,11 @@
     }
 
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+    const initialHash = (window.location.hash || '').replace('#', '');
+    if (['cdg', 'produzione', 'hr', 'level1'].includes(initialHash)) {
+      state.view = initialHash;
+    }
 
     render();
   </script>
