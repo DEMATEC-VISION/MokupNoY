@@ -321,42 +321,39 @@
     }
 
     /* =================================================================
-       LEVEL 1: 360° MANAGER MACRO VIEW — 3 BESPOKE THEMED PILLAR CARDS
+       LEVEL 1: 360° MANAGER MACRO VIEW — SEPARATED MENU & DATA CARDS
     ================================================================= */
     .macro-360-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      gap: 24px;
       align-items: stretch;
     }
 
-    .pillar-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
+    .pillar-col {
       display: flex;
       flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .pillar-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--border-strong);
+      gap: 48px;
     }
 
-    /* Rich Custom Thematic Backgrounds for Each Menu */
+    /* 1. Standalone Colored Main Menu Card */
     .pillar-banner {
       position: relative;
       padding: 24px 24px 22px;
       color: #ffffff;
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      min-height: 126px;
+      min-height: 144px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pillar-banner:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
     }
     .pillar-banner.theme-cdg {
       background:
@@ -413,13 +410,32 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
-    .banner-titles { position: relative; z-index: 2; margin-top: 14px; }
-    .banner-title { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
-    .banner-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.8); margin-top: 2px; }
+    .banner-titles { position: relative; z-index: 2; margin-top: 16px; }
+    .banner-title { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
+    .banner-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); margin-top: 3px; }
 
-    /* Level 1 KPI Stack inside Pillar Card */
+    /* 2. Standalone White Data / Numbers Card Below */
+    .pillar-data-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .pillar-data-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    /* Level 1 KPI Stack inside Data Card */
     .pillar-body {
-      padding: 18px 20px 14px;
+      padding: 18px 18px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -435,7 +451,7 @@
       gap: 5px;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .pillar-card:hover .l1-metric:hover {
+    .pillar-data-card:hover .l1-metric:hover {
       background: #ffffff;
       border-color: var(--border-strong);
     }
@@ -1034,209 +1050,215 @@
         </div>
 
         <section class="macro-360-grid">
-          <!-- 1. CONTROLLO DI GESTIONE -->
-          <article class="pillar-card" onclick="navigate('cdg')">
-            <div class="pillar-banner theme-cdg">
+          <!-- 1. CONTROLLO DI GESTIONE (Separated Main Menu + Data Panel) -->
+          <div class="pillar-col">
+            <article class="pillar-banner theme-cdg" onclick="navigate('cdg')">
               ${PATTERNS.cdg}
               <div class="banner-top">
                 <div class="banner-icon">${ICONS.cdg}</div>
-                <span class="banner-tag">${it ? '2° Livello · CDG' : 'Level 2 · CDG'}</span>
+                <span class="banner-tag">${it ? '2° Livello · CDG' : 'Level 2 · CDG'} →</span>
               </div>
               <div class="banner-titles">
                 <h2 class="banner-title">${it ? 'Controllo di Gestione' : 'Management Control'}</h2>
                 <div class="banner-sub">${it ? 'Fatturato, Costi, EBIT e Valore Produzione' : 'Revenue, Costs, EBIT & Production Value'}</div>
               </div>
-            </div>
+            </article>
 
-            <div class="pillar-body">
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'Fatturato' : 'Revenue'}</span>
-                  <span class="chip chip-ok">+8% vs Budget</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">${fmtM(12.4)}</span>
-                  <span style="font-size:12px;color:var(--text-muted);font-weight:600">-8% vs PY</span>
-                </div>
-              </div>
-
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'Costi' : 'Costs'}</span>
-                  <span class="chip chip-warn">+1% vs Budget</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">${fmtM(10.4)}</span>
-                  <span style="font-size:12px;color:var(--ok);font-weight:600">-2% vs PY</span>
-                </div>
-              </div>
-
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">EBIT</span>
-                  <span class="chip chip-ok">+3% vs Budget</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <div>
-                    <span class="l1-metric-val tabular">${fmtM(1.4)}</span>
-                    <span class="l1-metric-paren tabular">(22,5%)</span>
+            <article class="pillar-data-card" onclick="navigate('cdg')">
+              <div class="pillar-body">
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'Fatturato' : 'Revenue'}</span>
+                    <span class="chip chip-ok">+8% vs Budget</span>
                   </div>
-                  <span style="font-size:12px;color:var(--ok);font-weight:600">+2% vs PY</span>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">${fmtM(12.4)}</span>
+                    <span style="font-size:12px;color:var(--text-muted);font-weight:600">-8% vs PY</span>
+                  </div>
+                </div>
+
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'Costi' : 'Costs'}</span>
+                    <span class="chip chip-warn">+1% vs Budget</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">${fmtM(10.4)}</span>
+                    <span style="font-size:12px;color:var(--ok);font-weight:600">-2% vs PY</span>
+                  </div>
+                </div>
+
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">EBIT</span>
+                    <span class="chip chip-ok">+3% vs Budget</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <div>
+                      <span class="l1-metric-val tabular">${fmtM(1.4)}</span>
+                      <span class="l1-metric-paren tabular">(22,5%)</span>
+                    </div>
+                    <span style="font-size:12px;color:var(--ok);font-weight:600">+2% vs PY</span>
+                  </div>
+                </div>
+
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'Valore Produzione' : 'Production Value'}</span>
+                    <span class="chip chip-ok">+8% vs Budget</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">${fmtM(12.4)}</span>
+                    <span style="font-size:12px;color:var(--text-muted);font-weight:600">-8% vs PY</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'Valore Produzione' : 'Production Value'}</span>
-                  <span class="chip chip-ok">+8% vs Budget</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">${fmtM(12.4)}</span>
-                  <span style="font-size:12px;color:var(--text-muted);font-weight:600">-8% vs PY</span>
-                </div>
+              <div class="pillar-foot" style="color:var(--cdg)">
+                <span style="color:var(--text-muted);font-weight:500">4 ${it ? 'aree analitiche' : 'analytical areas'}</span>
+                <span>${it ? 'Apri 2° Livello CDG' : 'Open Level 2 CDG'} →</span>
               </div>
-            </div>
+            </article>
+          </div>
 
-            <div class="pillar-foot" style="color:var(--cdg)">
-              <span style="color:var(--text-muted);font-weight:500">4 ${it ? 'aree analitiche' : 'analytical areas'}</span>
-              <span>${it ? 'Apri 2° Livello CDG' : 'Open Level 2 CDG'} →</span>
-            </div>
-          </article>
-
-          <!-- 2. PRODUZIONE -->
-          <article class="pillar-card" onclick="navigate('produzione')">
-            <div class="pillar-banner theme-prod">
+          <!-- 2. PRODUZIONE (Separated Main Menu + Data Panel) -->
+          <div class="pillar-col">
+            <article class="pillar-banner theme-prod" onclick="navigate('produzione')">
               ${PATTERNS.prod}
               <div class="banner-top">
                 <div class="banner-icon">${ICONS.prod}</div>
-                <span class="banner-tag">${it ? '2° Livello · Produzione' : 'Level 2 · Production'}</span>
+                <span class="banner-tag">${it ? '2° Livello · Produzione' : 'Level 2 · Production'} →</span>
               </div>
               <div class="banner-titles">
                 <h2 class="banner-title">${it ? 'Produzione' : 'Production'}</h2>
                 <div class="banner-sub">${it ? 'Capi prodotti, Capacità, OEE Filiera e Qualità' : 'Garments Produced, Capacity, OEE & Quality'}</div>
               </div>
-            </div>
+            </article>
 
-            <div class="pillar-body">
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'Capi Prodotti' : 'Garments Produced'}</span>
-                  <span class="chip chip-ok">+8% vs Budget</span>
+            <article class="pillar-data-card" onclick="navigate('produzione')">
+              <div class="pillar-body">
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'Capi Prodotti' : 'Garments Produced'}</span>
+                    <span class="chip chip-ok">+8% vs Budget</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">${fmtInt(1900)}</span>
+                    <span style="font-size:12px;color:var(--text-muted);font-weight:600">-2% vs PY</span>
+                  </div>
+                  <div class="l1-metric-meta">
+                    <span>${it ? 'Produzione · Media Giorno' : 'Production · Daily Average'}</span>
+                  </div>
                 </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">${fmtInt(1900)}</span>
-                  <span style="font-size:12px;color:var(--text-muted);font-weight:600">-2% vs PY</span>
+
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'Capacità Produttiva' : 'Production Capacity'}</span>
+                    <span class="chip chip-muted">${it ? 'Media Giorno' : 'Daily Avg'}</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">${fmtInt(5000)}</span>
+                    <span style="font-size:12px;color:var(--text-secondary);font-weight:600">°Tess / media gg</span>
+                  </div>
                 </div>
-                <div class="l1-metric-meta">
-                  <span>${it ? 'Produzione · Media Giorno' : 'Production · Daily Average'}</span>
+
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'OEE Medio Filiera' : 'Avg. Chain OEE'}</span>
+                    <span class="chip chip-muted">°Tess / media gg</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">84,6%</span>
+                    <span style="font-size:12px;color:var(--ok);font-weight:600">${it ? 'Filiera attiva' : 'Active chain'}</span>
+                  </div>
+                </div>
+
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'Qualità' : 'Quality'}</span>
+                    <span class="chip chip-ok">${it ? 'Comm. resp. · Tess' : 'Resp. Orders · Knit'}</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">97,8%</span>
+                    <span style="font-size:12px;color:var(--text-muted);font-weight:600">${it ? 'Resa 1ª scelta' : 'First-pass yield'}</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'Capacità Produttiva' : 'Production Capacity'}</span>
-                  <span class="chip chip-muted">${it ? 'Media Giorno' : 'Daily Avg'}</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">${fmtInt(5000)}</span>
-                  <span style="font-size:12px;color:var(--text-secondary);font-weight:600">°Tess / media gg</span>
-                </div>
+              <div class="pillar-foot" style="color:var(--prod)">
+                <span style="color:var(--text-muted);font-weight:500">5 ${it ? 'aree (incl. Lead Time)' : 'areas (incl. Lead Time)'}</span>
+                <span>${it ? 'Apri 2° Livello Produzione' : 'Open Level 2 Production'} →</span>
               </div>
+            </article>
+          </div>
 
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'OEE Medio Filiera' : 'Avg. Chain OEE'}</span>
-                  <span class="chip chip-muted">°Tess / media gg</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">84,6%</span>
-                  <span style="font-size:12px;color:var(--ok);font-weight:600">${it ? 'Filiera attiva' : 'Active chain'}</span>
-                </div>
-              </div>
-
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'Qualità' : 'Quality'}</span>
-                  <span class="chip chip-ok">${it ? 'Comm. resp. · Tess' : 'Resp. Orders · Knit'}</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">97,8%</span>
-                  <span style="font-size:12px;color:var(--text-muted);font-weight:600">${it ? 'Resa 1ª scelta' : 'First-pass yield'}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pillar-foot" style="color:var(--prod)">
-              <span style="color:var(--text-muted);font-weight:500">5 ${it ? 'aree (incl. Lead Time)' : 'areas (incl. Lead Time)'}</span>
-              <span>${it ? 'Apri 2° Livello Produzione' : 'Open Level 2 Production'} →</span>
-            </div>
-          </article>
-
-          <!-- 3. HR -->
-          <article class="pillar-card" onclick="navigate('hr')">
-            <div class="pillar-banner theme-hr">
+          <!-- 3. HR (Separated Main Menu + Data Panel) -->
+          <div class="pillar-col">
+            <article class="pillar-banner theme-hr" onclick="navigate('hr')">
               ${PATTERNS.hr}
               <div class="banner-top">
                 <div class="banner-icon">${ICONS.hr}</div>
-                <span class="banner-tag">${it ? '2° Livello · HR' : 'Level 2 · HR'}</span>
+                <span class="banner-tag">${it ? '2° Livello · HR' : 'Level 2 · HR'} →</span>
               </div>
               <div class="banner-titles">
                 <h2 class="banner-title">HR</h2>
                 <div class="banner-sub">${it ? 'Dipendenti, Assenteismo, Malattia e Turnover' : 'Employees, Absenteeism, Sick Leave & Turnover'}</div>
               </div>
-            </div>
+            </article>
 
-            <div class="pillar-body">
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'Dipendenti' : 'Employees'}</span>
-                  <span class="chip chip-ok">▲ +12 vs ${it ? 'ottobre' : 'Oct'}</span>
+            <article class="pillar-data-card" onclick="navigate('hr')">
+              <div class="pillar-body">
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'Dipendenti' : 'Employees'}</span>
+                    <span class="chip chip-ok">▲ +12 vs ${it ? 'ottobre' : 'Oct'}</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">${fmtInt(1248)}</span>
+                    <span style="font-size:12px;color:var(--text-muted);font-weight:600">${it ? 'Obiettivo' : 'Target'}: ${fmtInt(1250)}</span>
+                  </div>
                 </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">${fmtInt(1248)}</span>
-                  <span style="font-size:12px;color:var(--text-muted);font-weight:600">${it ? 'Obiettivo' : 'Target'}: ${fmtInt(1250)}</span>
+
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'Assenteismo' : 'Absenteeism'}</span>
+                    <span class="chip chip-ok">▼ -0,3 pt</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">3,2%</span>
+                    <span style="font-size:12px;color:var(--text-muted);font-weight:600">${it ? 'Obiettivo' : 'Target'}: ≤ 5,0%</span>
+                  </div>
+                </div>
+
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">${it ? 'Malattia' : 'Sick Leave'}</span>
+                    <span class="chip chip-ok">▼ -0,3 pt</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">4,2%</span>
+                    <span style="font-size:12px;color:var(--text-muted);font-weight:600">${it ? 'Obiettivo' : 'Target'}: ≤ 5,0%</span>
+                  </div>
+                </div>
+
+                <div class="l1-metric">
+                  <div class="l1-metric-top">
+                    <span class="l1-metric-label">Turnover</span>
+                    <span class="chip chip-warn">▲ +0,6 pt</span>
+                  </div>
+                  <div class="l1-metric-val-row">
+                    <span class="l1-metric-val tabular">11,8%</span>
+                    <span style="font-size:12px;color:var(--warn);font-weight:600">${it ? 'Obiettivo' : 'Target'}: ≤ 11,0%</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'Assenteismo' : 'Absenteeism'}</span>
-                  <span class="chip chip-ok">▼ -0,3 pt</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">3,2%</span>
-                  <span style="font-size:12px;color:var(--text-muted);font-weight:600">${it ? 'Obiettivo' : 'Target'}: ≤ 5,0%</span>
-                </div>
+              <div class="pillar-foot" style="color:var(--hr)">
+                <span style="color:var(--text-muted);font-weight:500">5 ${it ? 'sezioni reportistica HR' : 'HR report groups'}</span>
+                <span>${it ? 'Apri 2° Livello HR' : 'Open Level 2 HR'} →</span>
               </div>
-
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">${it ? 'Malattia' : 'Sick Leave'}</span>
-                  <span class="chip chip-ok">▼ -0,3 pt</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">4,2%</span>
-                  <span style="font-size:12px;color:var(--text-muted);font-weight:600">${it ? 'Obiettivo' : 'Target'}: ≤ 5,0%</span>
-                </div>
-              </div>
-
-              <div class="l1-metric">
-                <div class="l1-metric-top">
-                  <span class="l1-metric-label">Turnover</span>
-                  <span class="chip chip-warn">▲ +0,6 pt</span>
-                </div>
-                <div class="l1-metric-val-row">
-                  <span class="l1-metric-val tabular">11,8%</span>
-                  <span style="font-size:12px;color:var(--warn);font-weight:600">${it ? 'Obiettivo' : 'Target'}: ≤ 11,0%</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="pillar-foot" style="color:var(--hr)">
-              <span style="color:var(--text-muted);font-weight:500">5 ${it ? 'sezioni reportistica HR' : 'HR report groups'}</span>
-              <span>${it ? 'Apri 2° Livello HR' : 'Open Level 2 HR'} →</span>
-            </div>
-          </article>
+            </article>
+          </div>
         </section>
       `;
     }
