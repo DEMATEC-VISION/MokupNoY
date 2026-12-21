@@ -1,972 +1,2281 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ONLY YOU - Gantt Produzione Europa</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calcolo Tariffa Tessitura — Analisi & Simulatore Costi Industriali</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap');
+    :root {
+      --navy-950: #09162b;
+      --navy-900: #0f2342;
+      --navy-800: #17345e;
+      --navy-700: #224a82;
+      --navy-100: #e8eef7;
+      --navy-50: #f2f6fc;
+      --slate-900: #111827;
+      --slate-700: #374151;
+      --slate-600: #4b5563;
+      --slate-500: #6b7280;
+      --slate-400: #9ca3af;
+      --slate-300: #d1d5db;
+      --slate-200: #e5e7eb;
+      --slate-100: #f3f4f6;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --indigo-600: #4f46e5;
+      --sky-600: #0284c7;
+      --sky-50: #f0f9ff;
+      --teal-600: #0d9488;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(15, 35, 66, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 35, 66, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 35, 66, 0.08);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #d1d5db;
-      color: #333;
-      user-select: none;
-      margin: 0;
-      padding: 0;
-      height: 100vh;
+      font-family: var(--font-sans);
+      background: #f4f6fa;
+      color: var(--slate-900);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-sans);
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(9, 22, 43, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      color: #dbeafe;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-accent {
+      background: #10b981;
+      color: #052e16;
+      border-color: #34d399;
+    }
+    .btn-accent:hover {
+      background: #34d399;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--slate-700);
+      border-color: var(--slate-300);
+    }
+    .btn-outline:hover {
+      background: var(--slate-50);
+      border-color: var(--slate-400);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .nav-tabs {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .tab-btn:hover { color: var(--navy-900); }
+
+    .tab-btn.active {
+      color: var(--navy-900);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: var(--navy-900);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tab-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-600);
+    }
+    .tab-btn.active .tab-badge {
+      background: var(--navy-100);
+      color: var(--navy-800);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.featured {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+    }
+
+    .kpi-card.featured .kpi-label { color: #bfdbfe; }
+
+    .kpi-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--navy-50);
+      color: var(--navy-800);
+    }
+
+    .kpi-card.featured .kpi-tag {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+    }
+
+    .kpi-value {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--navy-900);
+      line-height: 1.15;
+    }
+
+    .kpi-card.featured .kpi-value { color: var(--white); }
+
+    .kpi-unit {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-left: 3px;
+    }
+
+    .kpi-card.featured .kpi-unit { color: #93c5fd; }
+
+    .kpi-meta {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--slate-100);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      gap: 8px;
+    }
+
+    .kpi-card.featured .kpi-meta {
+      border-top-color: rgba(255, 255, 255, 0.14);
+      color: #dbeafe;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .delta-neutral { background: var(--emerald-100); color: #065f46; }
+    .delta-warn { background: var(--amber-100); color: #92400e; }
+    .delta-high { background: var(--rose-100); color: #9f1239; }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 20px;
       overflow: hidden;
     }
-    .gantt-grid {
+
+    .card-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--slate-50);
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.79rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .card-body {
+      padding: 18px 20px;
+    }
+
+    /* Two-column Analytics Layout */
+    .analytics-grid {
       display: grid;
-      grid-template-columns: 120px repeat(13, minmax(78px, 1fr));
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
     }
-    .custom-scroll::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
     }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #9ca3af;
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--slate-700);
+      font-weight: 500;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 3px;
+      flex-shrink: 0;
     }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #e5e7eb;
+
+    /* Control Strips & Alerts */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--navy-50);
+      border: 1px solid #d5e2f4;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
     }
-    .flash-new-row {
-      animation: flashGreen 2.2s cubic-bezier(0.1, 1, 0.1, 1);
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    @keyframes flashGreen {
-      0% { background-color: #86efac; }
-      100% { background-color: #f0fdf4; }
+
+    .switch-pill {
+      display: inline-flex;
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
     }
-    .barcode-laser {
-      animation: laserSweep 1.2s infinite alternate ease-in-out;
+
+    .switch-opt {
+      border: none;
+      background: transparent;
+      padding: 5px 11px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      border-radius: 6px;
+      color: var(--slate-600);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
     }
-    @keyframes laserSweep {
-      0% { top: 10%; opacity: 0.9; }
-      100% { top: 88%; opacity: 0.9; }
+
+    .switch-opt.active {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    .info-banner {
+      background: var(--amber-50);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.81rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* Reference Constants Bar (Sheet 2 Col C) */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ref-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .ref-item label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      margin-bottom: 5px;
+    }
+
+    .ref-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ref-unit {
+      font-size: 0.74rem;
+      color: var(--slate-500);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table.cost-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    table.cost-table th {
+      background: var(--navy-900);
+      color: var(--white);
+      font-weight: 700;
+      padding: 11px 12px;
+      text-align: right;
+      white-space: nowrap;
+      font-size: 0.79rem;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid var(--navy-950);
+    }
+
+    table.cost-table th:first-child,
+    table.cost-table th.left {
+      text-align: left;
+    }
+
+    table.cost-table th.center {
+      text-align: center;
+    }
+
+    table.cost-table th.sub-group {
+      background: var(--navy-800);
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 7px 12px;
+    }
+
+    table.cost-table td {
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--slate-200);
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    table.cost-table td.left { text-align: left; }
+    table.cost-table td.center { text-align: center; }
+
+    table.cost-table tr.sec-row td {
+      background: #eef2f8;
+      color: var(--navy-900);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 8px 12px;
+      text-align: left;
+      border-top: 1px solid #d5e0f0;
+      border-bottom: 1px solid #d5e0f0;
+    }
+
+    table.cost-table tr.subtotal-row td {
+      background: #f4f7fb;
+      font-weight: 700;
+      color: var(--navy-900);
+      border-top: 1px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    table.cost-table tr.total-row td {
+      background: #e2eaf6;
+      font-weight: 800;
+      color: var(--navy-950);
+      font-size: 0.89rem;
+      border-top: 2px solid var(--navy-800);
+      border-bottom: 1px solid var(--navy-800);
+      padding: 10px 12px;
+    }
+
+    table.cost-table tr.rate-row td {
+      background: var(--navy-900);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 12px 12px;
+      border-bottom: none;
+    }
+
+    table.cost-table tbody tr:not(.sec-row):not(.subtotal-row):not(.total-row):not(.rate-row):hover {
+      background: #fafcff;
+    }
+
+    /* Classification Badges (F, V, FV) */
+    .cls-badge {
+      display: inline-block;
+      min-width: 26px;
+      text-align: center;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.03em;
+    }
+    .cls-F { background: #dbeafe; color: #1e40af; }
+    .cls-V { background: #d1fae5; color: #065f46; }
+    .cls-FV { background: #fef3c7; color: #92400e; }
+
+    /* Editable numeric inputs inside tables */
+    .cell-input {
+      width: 100%;
+      max-width: 108px;
+      text-align: right;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      background: #f0f6ff;
+      border: 1px solid #bfd3f2;
+      border-radius: 5px;
+      padding: 4px 7px;
+      outline: none;
+      transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .cell-input:hover {
+      border-color: #7da6e6;
+      background: #e8f1ff;
+    }
+
+    .cell-input:focus {
+      border-color: var(--navy-700);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(34, 74, 130, 0.15);
+    }
+
+    .cell-input.wide { max-width: 130px; }
+
+    .formula-hint {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+      font-weight: 400;
+    }
+
+    body.show-formulas .formula-hint {
+      display: block;
+    }
+
+    .col-total {
+      background: rgba(15, 35, 66, 0.03);
+      font-weight: 600;
+    }
+
+    /* Accordion / Details */
+    details.panel-details {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    details.panel-details summary {
+      padding: 13px 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--slate-50);
+    }
+
+    details.panel-details summary::-webkit-details-marker { display: none; }
+    details.panel-details[open] summary { border-bottom: 1px solid var(--slate-200); }
+
+    .details-body { padding: 16px 18px; }
+
+    .constants-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Quote Simulator Tab */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      background: var(--white);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(34, 74, 130, 0.15);
+    }
+
+    .sim-result-box {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .sim-metric-tile {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .sim-metric-tile .lbl {
+      font-size: 0.73rem;
+      color: #bfdbfe;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sim-metric-tile .val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .bridge-table td, .bridge-table th {
+      padding: 9px 12px;
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px 32px;
+      color: var(--slate-500);
+      font-size: 0.77rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .analytics-grid, .sim-grid { grid-template-columns: 1fr; }
+      .ref-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .constants-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .kpi-grid, .kpi-grid.cols-3, .ref-grid, .constants-grid, .sim-metrics {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner, .container, .nav-tabs { padding-left: 14px; padding-right: 14px; }
+    }
+
+    /* Print Styling */
+    @media print {
+      body { background: #fff; }
+      .topbar { position: static; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .topbar-actions, .nav-wrap, .control-bar, .no-print { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      .card, .kpi-card { break-inside: avoid; box-shadow: none; }
+      .cell-input { border: none; background: transparent; padding: 0; }
     }
   </style>
 </head>
-<body class="flex flex-col h-screen">
-
-  <!-- ========================================================= -->
-  <!-- TOP APPLICATION BAR (1:1 FROM SCREENSHOT 1)               -->
-  <!-- ========================================================= -->
-  <header class="bg-[#e5e7eb] border-b border-gray-400 px-6 py-2.5 flex items-center justify-between shadow-2xs select-none">
-    <div class="flex items-center space-x-8">
-      <button class="text-xs font-bold text-gray-800 hover:text-black tracking-wider flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-gray-300/60 transition">
-        BACK
-      </button>
-      <div class="text-xs font-bold text-gray-700 tracking-wider uppercase">
-        COMPANY EUROPA
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7h18M3 12h18M3 17h18"/>
+            <path d="M7 3v18M12 3v18M17 3v18" stroke-opacity="0.55"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Calcolo Tariffa Tessitura</h1>
+          <div class="brand-sub">
+            <span>Analisi Costi Industriali &amp; Simulatore Tariffe Orarie</span>
+            <span class="source-pill">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Calcolo tariffa tessitura.xlsx
+            </span>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <!-- Right Side Logo from Screenshot: ONLY YOU -->
-    <div class="flex items-center space-x-2">
-      <!-- Rainbow circle logo -->
-      <div class="w-6 h-6 rounded-full border-2 border-transparent bg-gradient-to-tr from-orange-400 via-pink-500 to-cyan-400 p-[1.5px] flex items-center justify-center">
-        <div class="w-full h-full bg-white rounded-full"></div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost-light" id="btnToggleFormulas" title="Mostra o nascondi le formule Excel originali">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M4 5h16M9 9l3 6 3-6"/></svg>
+          <span id="lblToggleFormulas">Mostra Formule</span>
+        </button>
+        <button class="btn btn-ghost-light" id="btnResetAll" title="Ripristina tutti i parametri ai valori originali del file Excel">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Ripristina Excel
+        </button>
+        <button class="btn btn-ghost-light" id="btnExportCsv" title="Esporta riepilogo calcoli in CSV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Esporta CSV
+        </button>
+        <button class="btn btn-accent" id="btnPrint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Stampa / PDF
+        </button>
       </div>
-      <span class="font-extrabold tracking-tight text-gray-800 text-base">ONLY <span class="font-light text-gray-500 text-xs">YOU</span></span>
     </div>
   </header>
 
-  <!-- ========================================================= -->
-  <!-- MAIN GANTT WORKSPACE (1:1 FROM SCREENSHOT 1)              -->
-  <!-- ========================================================= -->
-  <main class="flex-1 flex flex-col bg-white overflow-hidden m-2 border border-gray-400 shadow-sm rounded-xs">
-    
-    <!-- Top Tab: Gantt Produzione - Europa -->
-    <div class="bg-[#e5e7eb] border-b border-gray-300 px-3 pt-2 flex items-center justify-between">
-      <div class="flex items-center">
-        <div class="bg-white border-t border-l border-r border-gray-300 px-3.5 py-1.5 text-xs font-bold text-gray-800 rounded-t flex items-center gap-3 shadow-2xs">
-          <span>Gantt Produzione - Europa</span>
-          <i class="fa-solid fa-xmark text-gray-400 hover:text-gray-700 text-[10px] cursor-pointer"></i>
-        </div>
-      </div>
-      <div class="text-[11px] text-gray-500 flex items-center gap-2 pr-2">
-        <span class="text-gray-400">Suggerimento:</span> Fai clic sull'ordine <strong class="text-gray-700">LINEA 1A</strong> per aprire la schermata di produzione
-      </div>
+  <!-- TABS -->
+  <nav class="nav-wrap" aria-label="Fogli di calcolo">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="sheet1">
+        <span>Standard 1 — Tariffe per Finezza</span>
+        <span class="tab-badge">Knitting · F.3 · F.7 · F.14</span>
+      </button>
+      <button class="tab-btn" data-tab="sheet2">
+        <span>Standard 2 — Budget &amp; Listini</span>
+        <span class="tab-badge">Knitting (2) · Budget · Listino 1 · Listino 2</span>
+      </button>
+      <button class="tab-btn" data-tab="simulator">
+        <span>Simulatore Preventivo &amp; Confronto</span>
+        <span class="tab-badge">Cliente</span>
+      </button>
     </div>
+  </nav>
 
-    <!-- Sub-tab links: Time line / Carico Lavoro -->
-    <div class="px-3 py-1 bg-white border-b border-gray-200 flex items-center gap-5 text-xs font-semibold text-gray-700">
-      <span class="text-blue-600 border-b-2 border-blue-600 pb-1 cursor-pointer">Time line</span>
-      <span class="text-gray-500 hover:text-gray-800 pb-1 cursor-pointer">Carico Lavoro</span>
-    </div>
+  <main class="container">
+    <!-- ==================== TAB 1: SHEET 1 (KNITTING) ==================== -->
+    <section class="tab-panel active" id="panel-sheet1">
+      <div class="kpi-grid" id="s1-kpis"></div>
 
-    <!-- Filter & Toolbar (Matching screenshot 1 exactly) -->
-    <div class="px-3 py-1.5 bg-[#f3f4f6] border-b border-gray-300 flex flex-wrap items-center justify-between text-xs gap-2">
-      <div class="flex items-center gap-2">
-        <!-- Navigation controls -->
-        <div class="flex items-center bg-white border border-gray-300 rounded px-1 py-0.5 shadow-2xs">
-          <button class="text-gray-500 hover:text-black px-1"><i class="fa-solid fa-caret-left text-xs"></i></button>
-          <span class="w-2 h-2 rounded-full bg-blue-500 mx-1"></span>
-          <button class="text-gray-500 hover:text-black px-1"><i class="fa-solid fa-caret-right text-xs"></i></button>
-        </div>
-
-        <!-- Confection dropdown -->
-        <select class="bg-white border border-gray-300 rounded px-2 py-0.5 text-gray-700 text-xs">
-          <option>Confection A</option>
-          <option>Confection B</option>
-        </select>
-
-        <!-- Mostra dettagli dropdown -->
-        <select class="bg-white border border-gray-300 rounded px-2 py-0.5 text-gray-700 text-xs">
-          <option>Mostra dettagli</option>
-          <option>Nascondi dettagli</option>
-        </select>
-
-        <!-- Tutti dropdown -->
-        <select class="bg-white border border-gray-300 rounded px-2 py-0.5 text-gray-700 text-xs">
-          <option>Tutti</option>
-          <option>In lavorazione</option>
-        </select>
-
-        <!-- Recalculation Button -->
-        <button onclick="recalculateGantt()" class="bg-[#d94343] hover:bg-[#c23535] text-white px-3 py-0.5 rounded font-bold shadow-2xs transition text-xs">
-          Recalculation
-        </button>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button class="bg-white border border-gray-300 px-2 py-0.5 rounded text-gray-700 hover:bg-gray-100">Today</button>
-        <div class="flex items-center border border-gray-300 rounded bg-white overflow-hidden">
-          <button class="px-2 py-0.5 text-gray-600 hover:bg-gray-100 border-r border-gray-200"><i class="fa-solid fa-caret-left text-xs"></i></button>
-          <button class="px-2 py-0.5 text-gray-600 hover:bg-gray-100"><i class="fa-solid fa-caret-right text-xs"></i></button>
-        </div>
-
-        <div class="bg-white border border-gray-300 rounded px-2 py-0.5 text-gray-600 flex items-center gap-1.5 text-xs">
-          <i class="fa-regular fa-calendar text-gray-400"></i>
-          <span>Sunday, October 11, 2026 - Wednesday, November 04, 2026</span>
-        </div>
-
-        <div class="relative">
-          <input type="text" placeholder="Smart filter" class="bg-white border border-gray-300 rounded pl-2 pr-6 py-0.5 text-gray-700 text-xs w-28 focus:w-36 transition-all">
-          <i class="fa-solid fa-magnifying-glass absolute right-2 top-1.5 text-[10px] text-gray-400"></i>
-        </div>
-        <button class="text-gray-500 hover:text-black p-1"><i class="fa-solid fa-rotate text-xs"></i></button>
-      </div>
-    </div>
-
-    <!-- GANTT TIMELINE GRID -->
-    <div class="flex-1 overflow-x-auto overflow-y-auto bg-white custom-scroll relative">
-      <div class="min-w-[1180px]">
-        
-        <!-- Date Header Row -->
-        <div class="gantt-grid bg-white border-b border-gray-300 text-center text-xs font-bold text-gray-700">
-          <div class="border-r border-gray-300 p-2 text-left bg-gray-50 font-bold uppercase tracking-wider text-[10px] text-gray-500">
-            <!-- Blank top left cell -->
-          </div>
-          <div class="border-r border-gray-200 p-1"><div>20/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1"><div>21/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1"><div>22/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1"><div>23/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1"><div>24/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1"><div>25/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1 bg-blue-50/40 border-t-2 border-t-blue-500 text-blue-900">
-            <div>26/10/2026</div><div class="text-[10px] text-blue-600 font-bold">00:00</div>
-          </div>
-          <div class="border-r border-gray-200 p-1"><div>27/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1"><div>28/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1"><div>29/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1"><div>30/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="border-r border-gray-200 p-1"><div>31/10/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-          <div class="p-1"><div>01/11/2026</div><div class="text-[10px] text-gray-400 font-normal">00:00</div></div>
-        </div>
-
-        <!-- LINEA 1A (Order 26022404 001) -->
-        <div class="gantt-grid border-b border-gray-200 h-14 items-center hover:bg-gray-50/50 transition relative">
-          <div class="border-r border-gray-300 px-3 py-2 font-bold text-xs text-gray-800 bg-white h-full flex items-center">
-            LINEA 1A
-          </div>
-
-          <!-- Vertical grid line backgrounds -->
-          <div class="col-span-13 grid grid-cols-13 h-full absolute left-[120px] right-0 pointer-events-none">
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-blue-100 h-full bg-blue-50/15"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="border-r border-gray-100 h-full"></div>
-            <div class="h-full"></div>
-          </div>
-
-          <!-- The Orange Order Bar (Clickable to open Production window) -->
-          <div class="col-span-13 pl-0.5 pr-20 z-10 flex flex-col justify-center">
-            <div onclick="openProductionModal()" title="Fai clic per aprire la schermata di Produzione"
-                 class="relative bg-[#f58220] hover:bg-[#e07519] text-white rounded-xs border border-[#d96b14] cursor-pointer overflow-hidden p-1 shadow-2xs group transition"
-                 style="width: 82%;">
-              
-              <!-- Subtle Blue Border underline matching screenshot -->
-              <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-sky-400"></div>
-
-              <div class="flex items-center justify-between text-xs font-bold px-2">
-                <span class="tracking-wide">26022404 001</span>
-                <span class="text-[10px] opacity-90 font-normal">
-                  Prodotto: <strong id="ganttQtyDisplay" class="font-bold underline">666</strong> / 2099 pz
-                </span>
-              </div>
-            </div>
+      <!-- Controls -->
+      <div class="control-bar no-print">
+        <div class="control-group">
+          <span style="font-size:0.8rem;font-weight:700;color:var(--navy-900);">Modalità Costo Personale (Riga 23):</span>
+          <div class="switch-pill" role="group" aria-label="Modalità costo personale">
+            <button class="switch-opt active" data-labor-mode="calculated">Calcolato (Addetti × Costo Annuo)</button>
+            <button class="switch-opt" data-labor-mode="excel">Fisso Excel (€11.000 / finezza)</button>
           </div>
         </div>
-
-        <!-- LINEA 2A -->
-        <div class="gantt-grid border-b border-gray-200 h-12 items-center">
-          <div class="border-r border-gray-300 px-3 py-2 font-bold text-xs text-gray-700 bg-white h-full flex items-center">LINEA 2A</div>
-          <div class="col-span-13"></div>
-        </div>
-
-        <!-- LINEA 3A -->
-        <div class="gantt-grid border-b border-gray-200 h-12 items-center">
-          <div class="border-r border-gray-300 px-3 py-2 font-bold text-xs text-gray-700 bg-white h-full flex items-center">LINEA 3A</div>
-          <div class="col-span-13"></div>
-        </div>
-
-        <!-- LINEA 4A -->
-        <div class="gantt-grid border-b border-gray-200 h-12 items-center">
-          <div class="border-r border-gray-300 px-3 py-2 font-bold text-xs text-gray-700 bg-white h-full flex items-center">LINEA 4A</div>
-          <div class="col-span-13"></div>
-        </div>
-
-        <!-- LINEA 5A (Order 26017829 001) -->
-        <div class="gantt-grid border-b border-gray-200 h-14 items-center relative">
-          <div class="border-r border-gray-300 px-3 py-2 font-bold text-xs text-gray-700 bg-white h-full flex items-center">LINEA 5A</div>
-          
-          <div class="col-span-13 pl-0.5 pr-2 z-10 flex flex-col justify-center">
-            <div class="relative bg-[#f58220] text-white rounded-xs border border-[#d96b14] p-1" style="width: 100%;">
-              <div class="flex items-center justify-end text-xs font-bold pr-3">
-                <span>26017829 001</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </main>
-
-
-  <!-- ========================================================= -->
-  <!-- MODAL: "Production" (1:1 REPLICA OF SCREENSHOT 2)         -->
-  <!-- WITH NEW AUTOMATED BARCODE & SCALE FEATURE BUILT ON TOP   -->
-  <!-- ========================================================= -->
-  <div id="productionWindow" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="bg-[#f0f2f5] border border-gray-400 shadow-2xl rounded-xs w-full max-w-6xl max-h-[95vh] flex flex-col overflow-hidden">
-      
-      <!-- Top Title Bar (Exact from screenshot 2) -->
-      <div class="bg-[#ebeef2] border-b border-gray-300 px-3 py-1.5 flex items-center justify-between select-none">
-        <h2 class="text-sm font-semibold text-gray-800">Production</h2>
-        <button onclick="closeProductionModal()" class="text-gray-500 hover:text-black text-sm px-1.5 py-0.5 rounded hover:bg-gray-300">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <!-- Tabs Bar (Exact from screenshot 2: Produzione / Planning) -->
-      <div class="bg-[#e2e6eb] px-3 pt-1.5 border-b border-gray-300 flex items-center justify-between">
-        <div class="flex items-center gap-1">
-          <div class="bg-white border-t border-l border-r border-gray-300 px-4 py-1.5 text-xs font-semibold text-gray-800 rounded-t shadow-2xs">
-            Produzione
-          </div>
-          <div class="px-4 py-1.5 text-xs text-gray-600 hover:text-black cursor-pointer">
-            Planning
-          </div>
-        </div>
-
-        <!-- NEW FEATURE BADGE ON TOP OF HIS APPLICATION -->
-        <div class="flex items-center gap-2 pb-1">
-          <span class="text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            Nuova Funzione: Inserimento Automatico da Barcode & Bilancia
-          </span>
+        <div class="control-group" style="font-size:0.77rem;color:var(--slate-600);">
+          <span class="cls-badge cls-F">F</span> Costo Fisso &nbsp;
+          <span class="cls-badge cls-V">V</span> Variabile &nbsp;
+          <span class="cls-badge cls-FV">FV</span> Fisso / Variabile &nbsp;·&nbsp;
+          <span style="color:var(--navy-700);font-weight:600;">Celle azzurre modificabili in tempo reale</span>
         </div>
       </div>
 
-      <!-- MAIN MODAL CONTENT: LEFT FORM + CENTER TABLE + RIGHT KPI -->
-      <div class="flex-1 overflow-y-auto p-4 flex flex-col lg:flex-row gap-4 bg-white custom-scroll">
-        
-        <!-- LEFT COLUMN: COMMESSA FORM (Matching Screenshot 2) -->
-        <div class="w-full lg:w-56 space-y-2.5 text-xs shrink-0 border-r border-gray-200 pr-3">
-          <div>
-            <label class="block text-gray-600 mb-0.5">Commessa</label>
-            <input type="text" value="26022404_001" readonly class="w-full border border-gray-300 rounded-xs px-2 py-1 bg-white font-semibold text-gray-800">
-          </div>
+      <div class="info-banner" id="s1-labor-banner" style="display:none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div id="s1-labor-banner-text"></div>
+      </div>
 
-          <div>
-            <label class="block text-gray-600 mb-0.5">Articolo</label>
-            <input type="text" value="PL00075" readonly class="w-full border border-gray-300 rounded-xs px-2 py-1 bg-white font-semibold text-gray-800">
-          </div>
-
-          <div class="flex items-center gap-3">
-            <div class="flex-1">
-              <label class="block text-gray-600 mb-0.5">Linea</label>
-              <input type="text" value="1A" readonly class="w-full border border-gray-300 rounded-xs px-2 py-1 bg-white font-semibold text-gray-800">
-            </div>
+      <!-- Visual Charts Row -->
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="card-header">
             <div>
-              <label class="block text-gray-600 mb-0.5">Abbatimento</label>
-              <span class="text-emerald-600 font-bold text-sm block pt-1">90%</span>
+              <div class="card-title">Composizione Costo Orario (€/h) per Finezza</div>
+              <div class="card-subtitle">Incidenza percentuale e valore orario delle 6 macro-voci di costo</div>
             </div>
           </div>
-
-          <div class="pt-1 leading-tight">
-            <div class="font-bold text-gray-900 text-xs">Capi (2099)</div>
-            <div class="font-bold text-gray-900 text-xs">Produzione Giornaliera (235)</div>
-          </div>
-
-          <div>
-            <label class="block text-gray-600 mb-0.5">Data Produzione</label>
-            <div class="relative">
-              <input id="inputDataProduzione" type="text" value="26/10/2026" class="w-full border border-gray-300 rounded-xs px-2 py-1 text-xs">
-              <i class="fa-regular fa-calendar absolute right-2 top-2 text-gray-400"></i>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-gray-600 mb-0.5">Turni</label>
-            <select class="w-full border border-gray-300 rounded-xs px-2 py-1 text-xs bg-white">
-              <option>I</option>
-              <option>II</option>
-            </select>
-          </div>
-
-          <div class="flex items-center gap-4 text-xs text-gray-700 pt-0.5">
-            <label class="flex items-center gap-1.5 cursor-pointer">
-              <input type="radio" name="planType" checked class="text-orange-500"> By date
-            </label>
-            <label class="flex items-center gap-1.5 cursor-pointer">
-              <input type="radio" name="planType"> By hour
-            </label>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-gray-600 text-[11px] mb-0.5">COLORE</label>
-              <select id="selectColore" class="w-full border border-gray-300 rounded-xs px-1.5 py-1 text-xs bg-white">
-                <option>V00006</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-gray-600 text-[11px] mb-0.5">Taglie</label>
-              <select id="selectTaglie" class="w-full border border-gray-300 rounded-xs px-1.5 py-1 text-xs bg-white">
-                <option>M</option>
-                <option>S</option>
-                <option>L</option>
-                <option>XL</option>
-                <option>XXL</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-gray-600 mb-0.5">Quantità</label>
-            <input id="inputQuantita" type="text" placeholder="" class="w-full border border-gray-300 rounded-xs px-2 py-1 text-xs">
-          </div>
-
-          <div>
-            <label class="block text-gray-600 mb-0.5">Numero delle risorse</label>
-            <input type="text" value="3" class="w-full border border-gray-300 rounded-xs px-2 py-1 text-xs bg-white">
-          </div>
-
-          <!-- Buttons at bottom of left panel -->
-          <div class="flex gap-2 pt-1">
-            <button onclick="manualInsertOk()" class="bg-[#0070d2] hover:bg-blue-700 text-white px-4 py-1 rounded-xs text-xs font-semibold shadow-2xs">
-              Ok
-            </button>
-            <button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-xs text-xs border border-gray-300">
-              Cancel
-            </button>
-          </div>
-
-          <!-- Note about manual mode vs automated mode -->
-          <div class="text-[10px] text-gray-400 italic pt-1 border-t border-gray-200">
-            * In precedenza l'operatore inseriva questi dati manualmente premendo "Ok".
+          <div class="card-body">
+            <div id="s1-chart-stacked"></div>
+            <div class="legend-row" id="s1-chart-legend"></div>
           </div>
         </div>
 
-        <!-- CENTER COLUMN: THE PRODUCTION TABLE + AUTOMATION OVERLAY -->
-        <div class="flex-1 flex flex-col min-w-0">
-
-          <!-- ======================================================== -->
-          <!-- NEW BARCODE & SCALE BAR DIRECTLY INTEGRATED IN THE WINDOW -->
-          <!-- ======================================================== -->
-          <div class="mb-3 bg-[#f8fafc] text-gray-800 rounded p-3 border border-gray-300 shadow-2xs">
-            
-            <!-- Top bar with Quick Demo Presets: 1 Good One + 1 Bad One -->
-            <div class="flex flex-wrap items-center justify-between mb-2 pb-2 border-b border-gray-200 gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-xs font-bold tracking-wide uppercase text-gray-800">Verifica Barcode & Bilancia:</span>
-              </div>
-
-              <!-- Dedicated One-Click Scenario Buttons requested by user -->
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] text-gray-500 font-semibold uppercase">Simulazioni per il Cliente:</span>
-                <button onclick="runScenarioGood()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
-                  <i class="fa-solid fa-circle-check text-xs"></i> 1. Test Buono (10 pz - Peso OK)
-                </button>
-                <button onclick="runScenarioBad()" class="bg-red-600 hover:bg-red-700 text-white px-2.5 py-1 rounded text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
-                  <i class="fa-solid fa-triangle-exclamation text-xs"></i> 2. Test Anomalia (Manca 1 Capo - Bloccato)
-                </button>
-              </div>
-
-              <span id="scannerStatusText" class="text-[11px] font-mono text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded border border-amber-300">
-                Pronto. Seleziona uno scenario sopra o scansiona.
-              </span>
-            </div>
-
-            <!-- Integrated Barcode Reader & Weight Gate Simulator -->
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-              
-              <!-- STEP 1: BARCODE SCANNER (WHITE BACKGROUND) -->
-              <div class="md:col-span-4 bg-white p-2.5 rounded border border-gray-300 shadow-2xs flex flex-col justify-between">
-                
-                <!-- Action Button on Top -->
-                <button id="btnScansiona" onclick="executeBarcodeScan()" 
-                        class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-3 rounded font-bold text-xs transition flex items-center justify-center gap-2 shadow-2xs mb-2">
-                  <i class="fa-solid fa-barcode text-sm"></i>
-                  <span class="tracking-wide uppercase">1. SCANSIONA BARCODE</span>
-                </button>
-
-                <div class="flex justify-between items-center text-[10px] text-gray-600 mb-1">
-                  <span class="font-bold text-gray-700">Codice Busta:</span>
-                  <span class="text-emerald-700 font-mono font-bold" id="scannedTagSize">#P-067 • Taglia M (10 Capi)</span>
-                </div>
-                
-                <input id="barcodePayloadInput" type="text" value="ORD:26022404_001|COL:V00006|SZ:M|QTY:10|SN:067" 
-                       class="w-full bg-gray-50 border border-gray-300 rounded px-2 py-1 text-xs text-gray-800 font-mono outline-none text-center focus:bg-white focus:border-blue-500">
-
-                <div class="flex justify-between items-center mt-2 text-[10px]">
-                  <div class="flex gap-1.5 text-gray-500">
-                    <span>Taglia:</span>
-                    <button onclick="setBarcodeSize('S')" class="text-blue-600 hover:underline">S</button>
-                    <button onclick="setBarcodeSize('M')" class="text-blue-600 hover:underline font-bold text-blue-900">M</button>
-                    <button onclick="setBarcodeSize('L')" class="text-blue-600 hover:underline">L</button>
-                  </div>
-                  <button onclick="prepareNextPack()" class="text-amber-700 hover:text-amber-900 flex items-center gap-1 font-semibold">
-                    <i class="fa-solid fa-rotate-right text-[10px]"></i> Prossimo Pacco
-                  </button>
-                </div>
-              </div>
-
-              <!-- STEP 2: SCALE WEIGHT SIMULATION (WHITE BACKGROUND) -->
-              <div class="md:col-span-4 bg-white p-2.5 rounded border border-gray-300 shadow-2xs flex flex-col justify-between">
-                <div class="flex justify-between items-center text-[10px] text-gray-600 mb-1">
-                  <span class="font-bold text-gray-700"><i class="fa-solid fa-weight-scale text-amber-600"></i> FASE 2: Bilancia (Target: 2.500g)</span>
-                  <span id="scaleWeightStatus" class="text-gray-500 font-bold font-mono">In attesa</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span id="scaleDigitalDisplay" class="font-mono text-xl font-black text-emerald-600 bg-gray-50 px-2 py-1 rounded border border-gray-300">
-                    2.508 kg
-                  </span>
-                  <div class="flex flex-col gap-1 flex-1">
-                    <button onclick="simulateWeight(2508)" class="text-[9px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 px-1.5 py-0.5 rounded text-left font-semibold">
-                      ✓ Peso Conforme (2.508 kg = 10 pz)
-                    </button>
-                    <button onclick="simulateWeight(2240)" class="text-[9px] bg-red-50 hover:bg-red-100 text-red-800 border border-red-300 px-1.5 py-0.5 rounded text-left font-semibold">
-                      ✗ Peso Errato (2.240 kg = 9 pz!)
-                    </button>
-                  </div>
-                </div>
-                <div id="scaleDetailNote" class="text-[10px] text-gray-500 mt-1.5 italic text-center">
-                  Tolleranza consentita: da 2.450g a 2.550g
-                </div>
-              </div>
-
-              <!-- STEP 3: GREEN VALIDATE BUTTON (ONLY ACTIVE IF BARCODE READ + WEIGHT CORRECT) -->
-              <div class="md:col-span-4 flex flex-col justify-center" onclick="handleValidateAreaClick()">
-                <button id="btnValidateScale" onclick="event.stopPropagation(); validateAndInsertRecord();" disabled
-                        class="w-full bg-gray-100 border border-gray-300 text-gray-400 p-2.5 rounded font-bold text-xs shadow-2xs transition flex flex-col items-center justify-center gap-0.5 cursor-not-allowed">
-                  <div class="flex items-center gap-1.5">
-                    <i id="btnValidateIcon" class="fa-solid fa-lock text-xs"></i>
-                    <span id="btnValidateLabel">VALIDA E INSERISCI</span>
-                  </div>
-                  <span id="btnValidateSubtext" class="text-[9px] font-normal opacity-90">Prima scansiona il barcode</span>
-                </button>
-              </div>
-
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Ripartizione Parco Macchine &amp; Costi Stabilimento</div>
+              <div class="card-subtitle">Distribuzione su 210 macchine complessive (F.3 + F.7 + F.14)</div>
             </div>
           </div>
+          <div class="card-body">
+            <div id="s1-chart-mix"></div>
+          </div>
+        </div>
+      </div>
 
-          <!-- THE DATA TABLE (Exact Columns from Screenshot 2) -->
-          <div class="flex-1 border border-gray-300 rounded-xs overflow-hidden flex flex-col">
-            <div class="custom-scroll overflow-y-auto max-h-[410px]">
-              <table class="w-full text-left text-xs border-collapse">
-                <thead class="bg-[#f0f2f5] text-gray-800 sticky top-0 border-b border-gray-300 font-semibold select-none">
+      <!-- Main Table Sheet 1 -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">CALCOLO COSTO TESSITURA — Tabella Completa (Foglio "Knitting")</div>
+            <div class="card-subtitle">Tutti i parametri operativi, organici, ammortamenti, costi industriali ed energetici replicati fedelmente dalle formule del foglio Excel</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="cost-table" id="s1-table">
+            <thead>
+              <tr>
+                <th class="center" style="width:52px;">Tipo</th>
+                <th class="left" style="min-width:290px;">Voce di Costo / Parametro</th>
+                <th style="width:150px;">F.3 (Finezza 3)</th>
+                <th style="width:150px;">F.7 (Finezza 7)</th>
+                <th style="width:150px;">F.14 (Finezza 14)</th>
+                <th style="width:160px;background:var(--navy-950);">Totale / Media</th>
+              </tr>
+            </thead>
+            <tbody id="s1-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Underlying Formula Constants (Collapsible) -->
+      <details class="panel-details no-print">
+        <summary>
+          <span>Parametri Base di Ripartizione &amp; Costanti di Formula (Pool 210 Macchine / Base 56 Macchine)</span>
+          <span style="font-size:0.76rem;color:var(--slate-500);font-weight:500;">Clicca per modificare i driver di ripartizione ▼</span>
+        </summary>
+        <div class="details-body">
+          <p style="font-size:0.8rem;color:var(--slate-600);margin-bottom:14px;">
+            Nel foglio Excel <strong>Knitting</strong>, diversi costi di reparto e struttura sono ripartiti proporzionalmente al numero di macchine usando due basi: <strong>210 macchine</strong> (parco totale F.3+F.7+F.14) e <strong>56 macchine</strong> (modulo impianto di riferimento). Modificando questi valori, la tabella sopra si aggiorna in tempo reale.
+          </p>
+          <div class="constants-grid" id="s1-constants-grid"></div>
+        </div>
+      </details>
+
+      <!-- Technical Audit Note (Hidden Columns C-E) -->
+      <details class="panel-details no-print">
+        <summary>
+          <span>Note Tecniche di Verifica del File Originale (Colonne Nascoste C–E &amp; Riga 23)</span>
+          <span style="font-size:0.76rem;color:var(--slate-500);font-weight:500;">Dettagli audit foglio Excel ▼</span>
+        </summary>
+        <div class="details-body" style="font-size:0.82rem;color:var(--slate-700);display:grid;gap:10px;">
+          <div>
+            <strong>1. Colonne nascoste C, D, E nel foglio "Knitting":</strong> Il file originale contiene tre colonne nascoste (56 macchine, €59.400 valore macchina, €350.000 impianto, 16 addetti diretti, €9.660 / €6.473,54 costo addetto, €100.000 personale italiano) con errori <code>#REF!</code> nella cella <code>TARIFFA h</code> (C40:E40) e <code>0</code> in <code>Costo Ammortamento</code>. I valori operativi sono nelle colonne visibili <strong>F (F.3), G (F.7) e H (F.14)</strong>, dove <code>€59.400 / 8 = €7.425</code> e <code>€350.000 / 56 = €6.250</code>.
+          </div>
+          <div>
+            <strong>2. Riga 23 — COSTO PERSONALE:</strong> Nel foglio originale, le celle <code>F23:H23</code> contengono il valore fisso digitato manualmente <strong>€11.000</strong> anziché una formula legata al <em>Totale Addetti</em> (R20) e ai <em>Costi annui</em> (R21–R22). L'applicazione riproduce fedelmente il valore Excel (€11.000) come impostazione predefinita, offrendo il selettore in alto per simulare l'impatto del calcolo completo da organico.
+          </div>
+          <div>
+            <strong>3. Saturazione e Resa (R7, R9):</strong> In <code>F7</code> è presente <code>=50%+50%</code> (=100%) e in <code>G7</code> <code>=84%+16%</code> (=100%). La cella <code>% resa</code> (R9, <code>=90%+10%</code>) è visualizzata come parametro di riferimento ma non moltiplicata nella formula <code>Ore lavorate</code> del Foglio 1 (mentre viene applicata esplicitamente nel Foglio 2).
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== TAB 2: SHEET 2 (KNITTING 2) ==================== -->
+    <section class="tab-panel" id="panel-sheet2">
+      <div class="kpi-grid cols-3" id="s2-kpis"></div>
+
+      <!-- Reference Data Bar (Col C) -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Dati di Riferimento Impianto (Colonna C — "dati di rif.")</div>
+            <div class="card-subtitle">Costanti strutturali condivise tra Budget - STD, Listino 1 e Listino 2 · Finezza analizzata: <input type="text" id="s2-finezza" class="cell-input" style="width:54px;text-align:center;display:inline-block;margin-left:4px;" value="3" /></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ref-grid" id="s2-ref-grid"></div>
+        </div>
+      </div>
+
+      <!-- Sheet 2 Visuals -->
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Struttura Costi Annuali — Budget vs Listino 1 vs Listino 2</div>
+              <div class="card-subtitle">Confronto delle 6 categorie di costo industriale e della tariffa oraria risultante</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="s2-chart-bars"></div>
+            <div class="legend-row" id="s2-chart-legend"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Sensibilità Tariffa Oraria (€/h) vs Saturazione Impianto</div>
+              <div class="card-subtitle">Andamento del costo orario al variare della % saturazione (dal 60% al 100%)</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="s2-chart-sensitivity"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sheet 2 Full Table -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">CALCOLO COSTO FASE - TESSITURA — Tabella Input &amp; Output (Foglio "Knitting (2)")</div>
+            <div class="card-subtitle">Parametri di input modificabili a sinistra e risultati calcolati in tempo reale a destra per i 3 scenari</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="cost-table" id="s2-table">
+            <thead>
+              <tr>
+                <th rowspan="2" class="left" style="min-width:270px;">Voce / Parametro</th>
+                <th colspan="3" class="sub-group">Dati di Input (Scenari)</th>
+                <th colspan="3" class="sub-group" style="background:var(--navy-950);">Dati di Output Calcolati</th>
+              </tr>
+              <tr>
+                <th style="width:105px;">Budget - STD</th>
+                <th style="width:105px;">Listino 1</th>
+                <th style="width:105px;">Listino 2</th>
+                <th style="width:128px;background:var(--navy-950);">Budget - STD</th>
+                <th style="width:128px;background:var(--navy-950);">Listino 1</th>
+                <th style="width:128px;background:var(--navy-950);">Listino 2</th>
+              </tr>
+            </thead>
+            <tbody id="s2-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: CLIENT SIMULATOR & BRIDGE ==================== -->
+    <section class="tab-panel" id="panel-simulator">
+      <div class="sim-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Configuratore Preventivo Tessitura</div>
+              <div class="card-subtitle">Calcola il costo per capo e il prezzo di vendita a partire da qualsiasi tariffa dei fogli Excel</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="form-field">
+              <label for="sim-tariff-select">Tariffa Oraria di Riferimento (collegata live ai calcoli)</label>
+              <select id="sim-tariff-select" class="form-control"></select>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-field">
+                <label for="sim-min-garment">Tempo tessitura per capo (minuti)</label>
+                <input type="number" id="sim-min-garment" class="form-control" value="45" min="1" step="1" />
+              </div>
+              <div class="form-field">
+                <label for="sim-qty">Quantità lotto (capi)</label>
+                <input type="number" id="sim-qty" class="form-control" value="1000" min="1" step="50" />
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div class="form-field">
+                <label for="sim-machines-alloc">Macchine dedicate all'ordine</label>
+                <input type="number" id="sim-machines-alloc" class="form-control" value="5" min="1" step="1" />
+              </div>
+              <div class="form-field">
+                <label for="sim-margin">Margine commerciale / Markup (%)</label>
+                <input type="number" id="sim-margin" class="form-control" value="20" min="0" max="200" step="1" />
+              </div>
+            </div>
+            <div class="form-field" style="margin-bottom:0;">
+              <label for="sim-setup-hours">Ore attrezzaggio / cambio articolo (setup fisso lotto)</label>
+              <input type="number" id="sim-setup-hours" class="form-control" value="4" min="0" step="0.5" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sim-result-box" id="sim-result-box"></div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Confronto Rapido su Tutte le Tariffe del Modello</div>
+                <div class="card-subtitle">Impatto della scelta tariffaria sullo stesso ordine cliente</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="cost-table" id="sim-compare-table">
+                <thead>
                   <tr>
-                    <th class="p-2 border-r border-gray-300">Production date</th>
-                    <th class="p-2 border-r border-gray-300">Start production</th>
-                    <th class="p-2 border-r border-gray-300">End production</th>
-                    <th class="p-2 border-r border-gray-300 text-right">Quantità</th>
-                    <th class="p-2 border-r border-gray-300">COLORE</th>
-                    <th class="p-2">TAGLIE</th>
+                    <th class="left">Scenario / Finezza</th>
+                    <th>Tariffa €/h</th>
+                    <th>Costo / Capo</th>
+                    <th>Costo Lotto</th>
+                    <th>Prezzo Vendita / Capo</th>
                   </tr>
                 </thead>
-                <tbody id="tableBodyRows" class="divide-y divide-gray-200 text-xs text-gray-800 font-mono">
-                  
-                  <!-- Existing rows from the screenshot -->
-                  <tr>
-                    <td class="p-1.5 border-r border-gray-200 font-sans">01/09/2026</td>
-                    <td class="p-1.5 border-r border-gray-200">01/09/2026 8:30</td>
-                    <td class="p-1.5 border-r border-gray-200">01/09/2026 11:09</td>
-                    <td class="p-1.5 border-r border-gray-200 text-right font-bold">69</td>
-                    <td class="p-1.5 border-r border-gray-200">V00006</td>
-                    <td class="p-1.5">XS</td>
-                  </tr>
-                  <tr class="bg-gray-50/50">
-                    <td class="p-1.5 border-r border-gray-200 font-sans">01/09/2026</td>
-                    <td class="p-1.5 border-r border-gray-200">01/09/2026 8:30</td>
-                    <td class="p-1.5 border-r border-gray-200">01/09/2026 11:31</td>
-                    <td class="p-1.5 border-r border-gray-200 text-right font-bold">80</td>
-                    <td class="p-1.5 border-r border-gray-200">V00006</td>
-                    <td class="p-1.5">S</td>
-                  </tr>
-                  <tr>
-                    <td class="p-1.5 border-r border-gray-200 font-sans">02/09/2026</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 8:30</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 9:52</td>
-                    <td class="p-1.5 border-r border-gray-200 text-right font-bold">41</td>
-                    <td class="p-1.5 border-r border-gray-200">V00006</td>
-                    <td class="p-1.5">L</td>
-                  </tr>
-                  <tr class="bg-gray-50/50">
-                    <td class="p-1.5 border-r border-gray-200 font-sans">02/09/2026</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 8:30</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 9:52</td>
-                    <td class="p-1.5 border-r border-gray-200 text-right font-bold">41</td>
-                    <td class="p-1.5 border-r border-gray-200">V00006</td>
-                    <td class="p-1.5">XL</td>
-                  </tr>
-                  <tr>
-                    <td class="p-1.5 border-r border-gray-200 font-sans">02/09/2026</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 9:52</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 10:00</td>
-                    <td class="p-1.5 border-r border-gray-200 text-right font-bold">4</td>
-                    <td class="p-1.5 border-r border-gray-200">V00006</td>
-                    <td class="p-1.5">XS</td>
-                  </tr>
-                  <tr class="bg-gray-50/50">
-                    <td class="p-1.5 border-r border-gray-200 font-sans">02/09/2026</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 9:52</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 11:12</td>
-                    <td class="p-1.5 border-r border-gray-200 text-right font-bold">30</td>
-                    <td class="p-1.5 border-r border-gray-200">V00006</td>
-                    <td class="p-1.5">S</td>
-                  </tr>
-                  <tr>
-                    <td class="p-1.5 border-r border-gray-200 font-sans">02/09/2026</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 10:00</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 10:18</td>
-                    <td class="p-1.5 border-r border-gray-200 text-right font-bold">9</td>
-                    <td class="p-1.5 border-r border-gray-200">V00006</td>
-                    <td class="p-1.5">M</td>
-                  </tr>
-                  <tr class="bg-gray-50/50">
-                    <td class="p-1.5 border-r border-gray-200 font-sans">02/09/2026</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 10:18</td>
-                    <td class="p-1.5 border-r border-gray-200">02/09/2026 10:58</td>
-                    <td class="p-1.5 border-r border-gray-200 text-right font-bold">10</td>
-                    <td class="p-1.5 border-r border-gray-200">V00006</td>
-                    <td class="p-1.5">XXL</td>
-                  </tr>
-                  <tr>
-                    <td class="p-1.5 border-r border-gray-200 font-sans">11/09/2026</td>
-                    <td class="p-1.5 border-r border-gray-200">11/09/2026 8:30</td>
-                    <td class="p-1.5 border-r border-gray-200">11/09/2026 9:06</td>
-                    <td class="p-1.5 border-r border-gray-200 text-right font-bold">18</td>
-                    <td class="p-1.5 border-r border-gray-200">V00006</td>
-                    <td class="p-1.5">XXL</td>
-                  </tr>
-                </tbody>
+                <tbody id="sim-compare-tbody"></tbody>
               </table>
             </div>
           </div>
         </div>
-
-        <!-- RIGHT COLUMN: TOTALS & KPI (Exact layout from screenshot 2) -->
-        <div class="w-full lg:w-56 flex flex-col justify-between text-xs shrink-0 pl-1">
-          <div class="space-y-4 font-mono text-xs text-gray-800">
-            
-            <div class="space-y-1">
-              <div class="flex justify-between">
-                <span>QTY PIANIFICATA:</span>
-                <strong>2099</strong>
-              </div>
-              <div class="flex justify-between text-emerald-700 bg-emerald-50 px-1 py-0.5 rounded">
-                <span>QTY PRODOTTA:</span>
-                <strong id="kpiQtyProdotta" class="font-extrabold text-sm">666</strong>
-              </div>
-              <div class="flex justify-between text-gray-500">
-                <span>QTY OVER:</span>
-                <strong>0</strong>
-              </div>
-              <div class="flex justify-between text-orange-700 bg-orange-50 px-1 py-0.5 rounded">
-                <span>DIFF:</span>
-                <strong id="kpiQtyDiff" class="font-bold">1433</strong>
-              </div>
-            </div>
-
-            <div class="space-y-1 text-gray-700 pt-2 border-t border-gray-200">
-              <div class="flex justify-between">
-                <span>TOTALE QTY COMMESSA:</span>
-                <strong>2099</strong>
-              </div>
-              <div class="flex justify-between">
-                <span>TOTALE QTY PIANIFICATA:</span>
-                <strong>2099</strong>
-              </div>
-              <div class="flex justify-between">
-                <span>DIFF:</span>
-                <strong>0</strong>
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-gray-200 font-sans text-xs">
-              <div class="text-gray-700 font-semibold mb-1">Qty pianificata per linie:</div>
-              <div class="flex items-center gap-2">
-                <span>• 1A - <strong>2099</strong></span>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Bottom Button: Chiudi commessa (Exact from screenshot 2) -->
-          <div class="pt-4 text-right">
-            <button onclick="closeProductionModal()" class="bg-[#f0a500] hover:bg-[#d99500] text-black font-bold px-4 py-2 rounded-xs shadow-2xs text-xs">
-              Chiudi commessa
-            </button>
-          </div>
-        </div>
-
       </div>
 
-    </div>
-  </div>
+      <!-- Executive Bridge: Sheet 1 F.3 vs Sheet 2 Budget - STD -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Analisi Comparativa: Perché Finezza 3 varia tra Foglio 1 (Knitting) e Foglio 2 (Knitting 2)?</div>
+            <div class="card-subtitle">Ponte trasparente tra i due modelli su 14 macchine Finezza 3 per facilitare la spiegazione al cliente</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="cost-table bridge-table">
+            <thead>
+              <tr>
+                <th class="left">Voce di Confronto (14 Macchine — Finezza 3)</th>
+                <th>Foglio 1: Knitting (F.3)</th>
+                <th>Foglio 2: Budget - STD</th>
+                <th>Differenza (F2 − F1)</th>
+                <th class="left">Spiegazione Principale</th>
+              </tr>
+            </thead>
+            <tbody id="bridge-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- Audio Tone Synthesis for Scanner Beep & Scale Chime -->
+  <footer class="footer">
+    <div>Modello interattivo generato fedelmente da <strong>Calcolo tariffa tessitura.xlsx</strong> (fogli <em>Knitting</em> e <em>Knitting (2)</em>).</div>
+    <div>Tutti i ricalcoli avvengono in locale nel browser · Valuta: EUR (€)</div>
+  </footer>
+
   <script>
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playBeep(type = 'success') {
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
+    // =========================================================================
+    // 1. DEFAULT STATE (100% EXACT MATCH TO "Calcolo tariffa tessitura.xlsx")
+    // =========================================================================
+    const DEFAULT_S1 = {
+      laborMode: 'calculated', // 'calculated' (Addetti × Costo Annuo) | 'excel' (fixed 11000 as in F23:H23)
+      constants: {
+        basePlant56: 56,
+        totalPool210: 210,
+        jollyBase: 2,
+        indirettiBase: 28,
+        persItalianoBase: 53782,
+        ricambiPool: 157477,
+        costiIndPool: 187348,
+        persLocaleStruttPool: 37100,
+        ammStruttPool: 10700,
+        affittoMq: 1542,
+        affittoEurMqMese: 2.1,
+        gasMq: 1500
+      },
+      gauges: [
+        {
+          id: 'F3', name: 'F.3', label: 'Finezza 3',
+          oreTurno: 6, turni: 4, saturazionePct: 100, giorni: 282, resaPct: 100,
+          macchine: 14, ammMacchina: 7425, ammImpianto: 6250, anniAmm: 8,
+          macchinePerAddetto: 10, assenteismo: 1,
+          costoAddettoDiretto: 7112, costoAddettoIndiretto: 7909,
+          costoPersonaleFisso: 11000, persStruttDistaccati: 0,
+          kwhPerMacchina: 1.1, eurKwh: 0.077,
+          gasM3MqG: 0.101, eurM3Gas: 0.31
+        },
+        {
+          id: 'F7', name: 'F.7', label: 'Finezza 7',
+          oreTurno: 6, turni: 4, saturazionePct: 100, giorni: 282, resaPct: 100,
+          macchine: 23, ammMacchina: 7425, ammImpianto: 6250, anniAmm: 8,
+          macchinePerAddetto: 12, assenteismo: 1,
+          costoAddettoDiretto: 7112, costoAddettoIndiretto: 7909,
+          costoPersonaleFisso: 11000, persStruttDistaccati: 0,
+          kwhPerMacchina: 1.1, eurKwh: 0.077,
+          gasM3MqG: 0.101, eurM3Gas: 0.31
+        },
+        {
+          id: 'F14', name: 'F.14', label: 'Finezza 14',
+          oreTurno: 6, turni: 4, saturazionePct: 100, giorni: 282, resaPct: 100,
+          macchine: 173, ammMacchina: 7425, ammImpianto: 6250, anniAmm: 8,
+          macchinePerAddetto: 14, assenteismo: 1,
+          costoAddettoDiretto: 7112, costoAddettoIndiretto: 7909,
+          costoPersonaleFisso: 11000, persStruttDistaccati: 0,
+          kwhPerMacchina: 1.1, eurKwh: 0.077,
+          gasM3MqG: 0.101, eurM3Gas: 0.31
+        }
+      ]
+    };
 
-      if (type === 'success') {
-        osc.frequency.setValueAtTime(1760, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.12);
-      } else if (type === 'chime') {
-        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
-        osc.frequency.setValueAtTime(1320, audioCtx.currentTime + 0.08);
-        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.28);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.28);
+    const DEFAULT_S2 = {
+      finezza: '3',
+      ref: {
+        macchineRif: 52,         // C13
+        prezzoMacchina: 55000,   // C14
+        ammImpianto: 6250,       // C15
+        maggSquadra6gg: 1.14,    // C19
+        capiOraFilato: 1.2,      // C29
+        mqStd: 1500              // C33
+      },
+      scenarios: [
+        {
+          id: 'budget', name: 'Budget - STD',
+          oreTurno: 6, turni: 4, giorniSett: 6, saturazionePct: 95,
+          giorniLav: 282, resaPct: 95, macchine: 14, anniAmm: 8,
+          macchinePerAddetto: 14, jollyBase: 2, addettiIndiretti: 5, assenteismoPct: 3,
+          costoDiretto: 9660, costoIndiretto: 9660, costoItaliano: 50000,
+          matFilatoEurCapo: 0.05, matManutEurMacchG: 5, manutEurMacchG: 3,
+          altriCostiIndEurG: 100, affittoEurMqMese: 3, costiVari: 0,
+          kwhMacchina: 1.1, eurKwh: 0.15, gasM3MqG: 0.08, eurM3Gas: 0.4
+        },
+        {
+          id: 'listino1', name: 'Listino 1',
+          oreTurno: 6, turni: 4, giorniSett: 6, saturazionePct: 95,
+          giorniLav: 280, resaPct: 95, macchine: 14, anniAmm: 8,
+          macchinePerAddetto: 14, jollyBase: 2, addettiIndiretti: 5, assenteismoPct: 3,
+          costoDiretto: 9660, costoIndiretto: 9660, costoItaliano: 50000,
+          matFilatoEurCapo: 0.05, matManutEurMacchG: 5, manutEurMacchG: 3,
+          altriCostiIndEurG: 100, affittoEurMqMese: 3, costiVari: 0,
+          kwhMacchina: 1.1, eurKwh: 0.15, gasM3MqG: 0.08, eurM3Gas: 0.4
+        },
+        {
+          id: 'listino2', name: 'Listino 2',
+          oreTurno: 6, turni: 4, giorniSett: 5, saturazionePct: 95,
+          giorniLav: 262, resaPct: 95, macchine: 14, anniAmm: 8,
+          macchinePerAddetto: 14, jollyBase: 2, addettiIndiretti: 5, assenteismoPct: 3,
+          costoDiretto: 9660, costoIndiretto: 9660, costoItaliano: 50000,
+          matFilatoEurCapo: 0.05, matManutEurMacchG: 5, manutEurMacchG: 3,
+          altriCostiIndEurG: 100, affittoEurMqMese: 3, costiVari: 0,
+          kwhMacchina: 1.1, eurKwh: 0.15, gasM3MqG: 0.08, eurM3Gas: 0.4
+        }
+      ]
+    };
+
+    const COST_COLORS = {
+      amm: '#1d4ed8',
+      pers: '#059669',
+      persIta: '#7c3aed',
+      ind: '#d97706',
+      elec: '#0284c7',
+      gas: '#e11d48'
+    };
+
+    let stateS1 = JSON.parse(JSON.stringify(DEFAULT_S1));
+    let stateS2 = JSON.parse(JSON.stringify(DEFAULT_S2));
+    let simSelectedTariff = 's2:budget';
+
+    // =========================================================================
+    // 2. FORMATTING HELPERS (Italian Locale)
+    // =========================================================================
+    const fmtInt = (v) => isFinite(v) ? new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 }).format(v) : '—';
+    const fmtDec1 = (v) => isFinite(v) ? new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v) : '—';
+    const fmtDec2 = (v) => isFinite(v) ? new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v) : '—';
+    const fmtDec3 = (v) => isFinite(v) ? new Intl.NumberFormat('it-IT', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(v) : '—';
+    const fmtEur0 = (v) => isFinite(v) ? '€ ' + new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 }).format(v) : '—';
+    const fmtEur2 = (v) => isFinite(v) ? '€ ' + new Intl.NumberFormat('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v) : '—';
+    const fmtPct = (v) => isFinite(v) ? fmtDec1(v) + '%' : '—';
+
+    // =========================================================================
+    // 3. CALCULATION ENGINES
+    // =========================================================================
+    function computeSheet1() {
+      const c = stateS1.constants;
+      const results = stateS1.gauges.map((g) => {
+        const oreGiorno = g.oreTurno * g.turni;
+        const sat = g.saturazionePct / 100;
+        const oreLavorate = oreGiorno * g.giorni * g.macchine * sat;
+        const costoAmm = (g.ammMacchina * g.macchine) + ((g.ammImpianto * g.macchine) / (g.anniAmm || 1));
+
+        const addettiDiretti = g.macchinePerAddetto > 0 ? (g.macchine / g.macchinePerAddetto) * g.turni : 0;
+        const addettiJolly = (c.jollyBase / c.basePlant56) * g.macchine;
+        const addettiIndiretti = (c.indirettiBase / c.basePlant56) * g.macchine;
+        const totaleAddetti = addettiDiretti + addettiJolly + addettiIndiretti + g.assenteismo;
+
+        const costoPersonaleCalcolato =
+          ((addettiDiretti + addettiJolly + g.assenteismo) * g.costoAddettoDiretto) +
+          (addettiIndiretti * g.costoAddettoIndiretto);
+        const costoPersonale = stateS1.laborMode === 'excel' ? g.costoPersonaleFisso : costoPersonaleCalcolato;
+
+        const costoPersItaliano = (c.persItalianoBase / c.basePlant56) * g.macchine;
+
+        const ricambi = (c.ricambiPool / c.totalPool210) * g.macchine;
+        const costiInd = (c.costiIndPool / c.totalPool210) * g.macchine;
+        const persStruttDist = g.persStruttDistaccati;
+        const persLocaleStrutt = (c.persLocaleStruttPool / c.totalPool210) * g.macchine;
+        const ammStrutt = (c.ammStruttPool / c.totalPool210) * g.macchine;
+        const affittoLocali = ((c.affittoMq * c.affittoEurMqMese * 12) / c.basePlant56) * g.macchine;
+        const totaleCostiInd = ricambi + costiInd + persStruttDist + persLocaleStrutt + ammStrutt + affittoLocali;
+
+        const costoEnergia = (g.kwhPerMacchina * oreLavorate) * g.eurKwh;
+        const costoGas = ((c.gasMq * g.gasM3MqG * g.giorni * g.eurM3Gas) / c.basePlant56) * g.macchine;
+
+        const totaleCosto = costoAmm + costoPersonale + costoPersItaliano + totaleCostiInd + costoEnergia + costoGas;
+        const tariffaH = oreLavorate > 0 ? totaleCosto / oreLavorate : 0;
+
+        return {
+          ...g,
+          oreGiorno, oreLavorate, costoAmm,
+          addettiDiretti, addettiJolly, addettiIndiretti, totaleAddetti,
+          costoPersonaleCalcolato, costoPersonale, costoPersItaliano,
+          ricambi, costiInd, persStruttDist, persLocaleStrutt, ammStrutt, affittoLocali, totaleCostiInd,
+          costoEnergia, costoGas, totaleCosto, tariffaH
+        };
+      });
+
+      const sum = (fn) => results.reduce((acc, r) => acc + fn(r), 0);
+      const totOre = sum(r => r.oreLavorate);
+      const totCosto = sum(r => r.totaleCosto);
+      const totals = {
+        macchine: sum(r => r.macchine),
+        oreLavorate: totOre,
+        costoAmm: sum(r => r.costoAmm),
+        addettiDiretti: sum(r => r.addettiDiretti),
+        addettiJolly: sum(r => r.addettiJolly),
+        addettiIndiretti: sum(r => r.addettiIndiretti),
+        assenteismo: sum(r => r.assenteismo),
+        totaleAddetti: sum(r => r.totaleAddetti),
+        costoPersonale: sum(r => r.costoPersonale),
+        costoPersonaleCalcolato: sum(r => r.costoPersonaleCalcolato),
+        costoPersItaliano: sum(r => r.costoPersItaliano),
+        ricambi: sum(r => r.ricambi),
+        costiInd: sum(r => r.costiInd),
+        persStruttDist: sum(r => r.persStruttDist),
+        persLocaleStrutt: sum(r => r.persLocaleStrutt),
+        ammStrutt: sum(r => r.ammStrutt),
+        affittoLocali: sum(r => r.affittoLocali),
+        totaleCostiInd: sum(r => r.totaleCostiInd),
+        costoEnergia: sum(r => r.costoEnergia),
+        costoGas: sum(r => r.costoGas),
+        totaleCosto: totCosto,
+        tariffaH: totOre > 0 ? totCosto / totOre : 0
+      };
+
+      return { results, totals };
+    }
+
+    function computeSheet2Scenario(s, ref, satOverridePct = null) {
+      const oreGiorno = s.oreTurno * s.turni;
+      const oreSingolaMacchina = oreGiorno * s.giorniLav;
+      const sat = (satOverridePct !== null ? satOverridePct : s.saturazionePct) / 100;
+      const resa = s.resaPct / 100;
+      const oreLavorate = (oreGiorno * s.giorniLav * s.macchine * sat) * resa;
+
+      const ammMacchine = (ref.prezzoMacchina * s.macchine) / (s.anniAmm || 1);
+      const ammImpianto = (ref.ammImpianto * s.macchine) / (s.anniAmm || 1);
+      const costoAmm = ammMacchine + ammImpianto;
+
+      const baseDir = s.macchinePerAddetto > 0 ? (s.macchine / s.macchinePerAddetto) : 0;
+      const addettiDiretti = s.giorniSett === 6 ? baseDir * ref.maggSquadra6gg : baseDir;
+      const addettiJolly = (s.jollyBase / (ref.macchineRif || 1)) * s.macchine;
+      const addettiIndiretti = s.addettiIndiretti;
+      const addettiAssenteismo = (addettiDiretti + addettiJolly) * (s.assenteismoPct / 100);
+      const totaleAddetti = addettiDiretti + addettiJolly + addettiIndiretti + addettiAssenteismo;
+
+      const costoAddettiDiretti = (addettiDiretti + addettiJolly + addettiAssenteismo) * s.costoDiretto;
+      const costoAddettiIndiretti = addettiIndiretti * s.costoIndiretto;
+      const costoPersonale = costoAddettiDiretti + costoAddettiIndiretti;
+      const costoDistaccato = s.costoItaliano;
+
+      const matFilato = (oreLavorate * ref.capiOraFilato) * s.matFilatoEurCapo;
+      const matManut = s.matManutEurMacchG * s.macchine * s.giorniLav;
+      const manutenzione = s.manutEurMacchG * s.macchine * s.giorniLav;
+      const altriCostiInd = s.altriCostiIndEurG * s.giorniLav;
+      const affittoLocali = ((ref.mqStd / (ref.macchineRif || 1) * s.macchine) * s.affittoEurMqMese) * 12;
+      const costiVari = s.costiVari;
+      const totAltriCostiInd = matFilato + matManut + manutenzione + altriCostiInd + affittoLocali + costiVari;
+
+      const costoEnergia = (s.kwhMacchina * oreLavorate) * s.eurKwh;
+      const costoGas = ((ref.mqStd * s.gasM3MqG * s.giorniLav * s.eurM3Gas) / (ref.macchineRif || 1)) * s.macchine;
+
+      const totaleCostiInd = costoAmm + costoPersonale + costoDistaccato + totAltriCostiInd + costoEnergia + costoGas;
+      const costoH = oreLavorate > 0 ? totaleCostiInd / oreLavorate : 0;
+
+      return {
+        ...s,
+        oreGiorno, oreSingolaMacchina, oreLavorate,
+        ammMacchine, ammImpianto, costoAmm,
+        addettiDiretti, addettiJolly, addettiIndiretti, addettiAssenteismo, totaleAddetti,
+        costoAddettiDiretti, costoAddettiIndiretti, costoPersonale, costoDistaccato,
+        matFilato, matManut, manutenzione, altriCostiInd, affittoLocali, costiVari, totAltriCostiInd,
+        costoEnergia, costoGas, totaleCostiInd, costoH
+      };
+    }
+
+    function computeSheet2() {
+      return stateS2.scenarios.map(s => computeSheet2Scenario(s, stateS2.ref));
+    }
+
+    // =========================================================================
+    // 4. SVG CHARTS
+    // =========================================================================
+    function renderHorizontalStackedBars(containerId, legendId, items) {
+      const series = [
+        { key: 'amm', label: 'Ammortamenti', color: COST_COLORS.amm },
+        { key: 'pers', label: 'Personale', color: COST_COLORS.pers },
+        { key: 'persIta', label: 'Pers. Italiano / Dist.', color: COST_COLORS.persIta },
+        { key: 'ind', label: 'Costi Industriali', color: COST_COLORS.ind },
+        { key: 'elec', label: 'Energia Elettrica', color: COST_COLORS.elec },
+        { key: 'gas', label: 'Gas', color: COST_COLORS.gas }
+      ];
+
+      const maxRate = Math.max(...items.map(i => i.totalRate), 0.1) * 1.12;
+      const rowH = 54;
+      const svgH = items.length * rowH + 16;
+
+      let svg = `<svg viewBox="0 0 620 ${svgH}" width="100%" style="display:block;overflow:visible;">`;
+      items.forEach((item, idx) => {
+        const y = idx * rowH + 8;
+        const barWMax = 395;
+        let xCursor = 128;
+
+        svg += `<text x="0" y="${y + 16}" font-size="12.5" font-weight="700" fill="#0f2342">${item.label}</text>`;
+        svg += `<text x="0" y="${y + 32}" font-size="10.5" fill="#6b7280">${item.sub}</text>`;
+
+        // Track background
+        svg += `<rect x="128" y="${y + 5}" width="${barWMax}" height="24" rx="5" fill="#f1f5f9"/>`;
+
+        series.forEach((s) => {
+          const val = item.parts[s.key] || 0;
+          const w = Math.max(0, (val / maxRate) * barWMax);
+          if (w > 0.5) {
+            const pct = item.totalRate > 0 ? (val / item.totalRate * 100) : 0;
+            svg += `<rect x="${xCursor.toFixed(1)}" y="${y + 5}" width="${w.toFixed(1)}" height="24" fill="${s.color}" rx="2">
+              <title>${item.label} — ${s.label}: € ${fmtDec3(val)}/h (${fmtDec1(pct)}%)</title>
+            </rect>`;
+            if (w > 34) {
+              svg += `<text x="${(xCursor + w / 2).toFixed(1)}" y="${y + 21}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">${fmtDec0Or1(pct)}%</text>`;
+            }
+            xCursor += w;
+          }
+        });
+
+        svg += `<text x="${(xCursor + 10).toFixed(1)}" y="${y + 22}" font-size="13" font-weight="800" fill="#0f2342">${fmtEur2(item.totalRate)}/h</text>`;
+      });
+      svg += `</svg>`;
+
+      document.getElementById(containerId).innerHTML = svg;
+      document.getElementById(legendId).innerHTML = series.map(s =>
+        `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${s.label}</span>`
+      ).join('');
+    }
+
+    function fmtDec0Or1(v) { return v >= 10 ? Math.round(v) : v.toFixed(1); }
+
+    function renderSheet1PlantMix(results, totals) {
+      const colors = ['#1e3a8a', '#0284c7', '#0d9488'];
+      const totalMach = totals.macchine || 1;
+      const totalCost = totals.totaleCosto || 1;
+
+      let html = `<div style="display:grid;gap:14px;">`;
+      results.forEach((r, i) => {
+        const machPct = (r.macchine / totalMach) * 100;
+        const costPct = (r.totaleCosto / totalCost) * 100;
+        html += `
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
+              <div>
+                <span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${colors[i]};margin-right:6px;"></span>
+                <strong style="font-size:0.86rem;color:var(--navy-900);">${r.name} (${r.label})</strong>
+                <span style="font-size:0.76rem;color:var(--slate-500);margin-left:6px;">${fmtInt(r.macchine)} macchine (${fmtDec1(machPct)}%)</span>
+              </div>
+              <div class="num" style="font-size:0.84rem;font-weight:700;color:var(--navy-900);">${fmtEur0(r.totaleCosto)} <span style="color:var(--slate-500);font-weight:500;">(${fmtDec1(costPct)}%)</span></div>
+            </div>
+            <div style="height:10px;background:#eef2f7;border-radius:999px;overflow:hidden;">
+              <div style="height:100%;width:${costPct.toFixed(1)}%;background:${colors[i]};border-radius:999px;"></div>
+            </div>
+          </div>`;
+      });
+
+      // Fixed vs FV summary strip
+      const fissi = totals.costoAmm + totals.costoPersItaliano + totals.costoGas;
+      const fv = totals.costoPersonale + totals.totaleCostiInd + totals.costoEnergia;
+      const fissiPct = (fissi / totalCost) * 100;
+      const fvPct = (fv / totalCost) * 100;
+
+      html += `
+        <div style="margin-top:6px;padding-top:14px;border-top:1px solid var(--slate-200);display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 12px;">
+            <div style="font-size:0.72rem;font-weight:700;color:#1e40af;text-transform:uppercase;">Costi Fissi (F)</div>
+            <div class="num" style="font-size:1.05rem;font-weight:800;color:#1e3a8a;margin-top:2px;">${fmtEur0(fissi)}</div>
+            <div style="font-size:0.73rem;color:#3b82f6;">${fmtDec1(fissiPct)}% del totale (Amm. + Pers. Ita + Gas)</div>
+          </div>
+          <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;">
+            <div style="font-size:0.72rem;font-weight:700;color:#92400e;text-transform:uppercase;">Fissi / Variabili (FV)</div>
+            <div class="num" style="font-size:1.05rem;font-weight:800;color:#78350f;margin-top:2px;">${fmtEur0(fv)}</div>
+            <div style="font-size:0.73rem;color:#b45309;">${fmtDec1(fvPct)}% del totale (Pers. + Ind. + Energia)</div>
+          </div>
+        </div>`;
+      html += `</div>`;
+      document.getElementById('s1-chart-mix').innerHTML = html;
+    }
+
+    function renderSheet2SensitivityChart() {
+      const satPoints = [60, 70, 80, 85, 90, 95, 100];
+      const colors = ['#0f2342', '#0284c7', '#e11d48'];
+      const series = stateS2.scenarios.map((s, idx) => ({
+        name: s.name,
+        color: colors[idx],
+        currentSat: s.saturazionePct,
+        points: satPoints.map(sat => ({
+          sat,
+          rate: computeSheet2Scenario(s, stateS2.ref, sat).costoH
+        }))
+      }));
+
+      const allRates = series.flatMap(s => s.points.map(p => p.rate));
+      const minY = Math.floor(Math.min(...allRates) * 2) / 2 - 0.25;
+      const maxY = Math.ceil(Math.max(...allRates) * 2) / 2 + 0.25;
+
+      const W = 440, H = 200, padL = 48, padR = 16, padT = 14, padB = 30;
+      const xPos = (sat) => padL + ((sat - 60) / 40) * (W - padL - padR);
+      const yPos = (rate) => padT + (1 - (rate - minY) / (maxY - minY || 1)) * (H - padT - padB);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">`;
+
+      // Horizontal gridlines
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const val = minY + (i / steps) * (maxY - minY);
+        const y = yPos(val);
+        svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e5e7eb" stroke-dasharray="3,3"/>`;
+        svg += `<text x="${padL - 7}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#6b7280">€${val.toFixed(2)}</text>`;
+      }
+
+      // X labels
+      satPoints.forEach(sat => {
+        const x = xPos(sat);
+        svg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#6b7280">${sat}%</text>`;
+      });
+
+      // Lines
+      series.forEach(s => {
+        const d = s.points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xPos(p.sat).toFixed(1)} ${yPos(p.rate).toFixed(1)}`).join(' ');
+        svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.4"/>`;
+        s.points.forEach(p => {
+          const isCur = Math.abs(p.sat - s.currentSat) < 0.5;
+          svg += `<circle cx="${xPos(p.sat).toFixed(1)}" cy="${yPos(p.rate).toFixed(1)}" r="${isCur ? 4.5 : 2.8}" fill="${isCur ? '#ffffff' : s.color}" stroke="${s.color}" stroke-width="${isCur ? 2.5 : 1}">
+            <title>${s.name} @ ${p.sat}% saturazione: € ${fmtDec2(p.rate)}/h</title>
+          </circle>`;
+        });
+      });
+
+      svg += `</svg>`;
+      svg += `<div class="legend-row" style="margin-top:8px;">` +
+        series.map(s => `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${s.name}</span>`).join('') +
+        `</div>`;
+
+      document.getElementById('s2-chart-sensitivity').innerHTML = svg;
+    }
+
+    // =========================================================================
+    // 5. RENDER SHEET 1
+    // =========================================================================
+    function renderSheet1() {
+      const { results, totals } = computeSheet1();
+
+      // KPIs
+      const kpiHtml = results.map((r) => `
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">${r.label}</span>
+            <span class="kpi-tag">${fmtInt(r.macchine)} macchine</span>
+          </div>
+          <div class="kpi-value num">${fmtEur2(r.tariffaH)}<span class="kpi-unit">/ ora</span></div>
+          <div class="kpi-meta num">
+            <span>Tot: <strong>${fmtEur0(r.totaleCosto)}</strong></span>
+            <span>${fmtInt(r.oreLavorate)} h/anno</span>
+          </div>
+        </div>
+      `).join('') + `
+        <div class="kpi-card featured">
+          <div class="kpi-top">
+            <span class="kpi-label">Media Ponderata Stabilimento</span>
+            <span class="kpi-tag">${fmtInt(totals.macchine)} macchine</span>
+          </div>
+          <div class="kpi-value num">${fmtEur2(totals.tariffaH)}<span class="kpi-unit">/ ora</span></div>
+          <div class="kpi-meta num">
+            <span>Tot: <strong>${fmtEur0(totals.totaleCosto)}</strong></span>
+            <span>${fmtInt(totals.oreLavorate)} h/anno</span>
+          </div>
+        </div>`;
+      document.getElementById('s1-kpis').innerHTML = kpiHtml;
+
+      // Labor mode alert banner
+      const banner = document.getElementById('s1-labor-banner');
+      if (stateS1.laborMode === 'calculated') {
+        banner.style.display = 'flex';
+        document.getElementById('s1-labor-banner-text').innerHTML =
+          `<strong>Modalità Calcolata attiva:</strong> il Costo Personale è ricalcolato dinamicamente da <em>(Diretti + Jolly + Assenteismo) × Costo Diretto + Indiretti × Costo Indiretto</em> ` +
+          `(Totale stabilimento: <strong>${fmtEur0(totals.costoPersonaleCalcolato)}</strong> vs € 33.000 fisso Excel). Tariffa media ponderata: <strong>${fmtEur2(totals.tariffaH)}/h</strong>.`;
       } else {
-        osc.frequency.setValueAtTime(220, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.3);
-      }
-    }
-
-    // STATE VARIABLES
-    const TOTAL_ORDER = 2099;
-    const PACK_SIZE = 10;
-    const TARGET_WEIGHT = 2500;
-    const TOLERANCE = 50;
-
-    let currentQtyProdotta = 666;
-    let currentWeightG = 2508;
-    let selectedSize = 'M';
-    let selectedColor = 'V00006';
-    let currentSerial = 67;
-    let barcodeRead = false;
-    let scannedSerialsSet = new Set(['065', '066']); // Previously registered packets
-
-    function openProductionModal() {
-      document.getElementById('productionWindow').classList.remove('hidden');
-    }
-
-    function closeProductionModal() {
-      document.getElementById('productionWindow').classList.add('hidden');
-    }
-
-    function setBarcodeSize(sz) {
-      selectedSize = sz;
-      const snStr = String(currentSerial).padStart(3, '0');
-      document.getElementById('scannedTagSize').textContent = `#P-${snStr} • Taglia ${sz}`;
-      document.getElementById('barcodePayloadInput').value = `ORD:26022404_001|COL:${selectedColor}|SZ:${sz}|QTY:10|SN:${snStr}`;
-      document.getElementById('selectTaglie').value = sz;
-      barcodeRead = false;
-      updateValidationState();
-    }
-
-    function prepareNextPack() {
-      currentSerial++;
-      barcodeRead = false;
-      const snStr = String(currentSerial).padStart(3, '0');
-      document.getElementById('scannedTagSize').textContent = `#P-${snStr} • Taglia ${selectedSize}`;
-      document.getElementById('barcodePayloadInput').value = `ORD:26022404_001|COL:${selectedColor}|SZ:${selectedSize}|QTY:10|SN:${snStr}`;
-      
-      const btnScan = document.getElementById('btnScansiona');
-      btnScan.disabled = false;
-      btnScan.className = "w-full bg-blue-600 hover:bg-blue-500 text-white py-2 px-3 rounded font-bold text-xs transition flex items-center justify-center gap-2 shadow-md mb-2";
-      btnScan.innerHTML = `<i class="fa-solid fa-barcode text-sm"></i> <span class="tracking-wide uppercase">1. SCANSIONA BARCODE</span>`;
-
-      const status = document.getElementById('scannerStatusText');
-      status.textContent = `Pacco #P-${snStr} pronto. FASE 1: Clicca Scansiona`;
-      status.className = "text-[11px] font-mono text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded border border-amber-300";
-
-      simulateWeight(2508);
-      updateValidationState();
-    }
-
-    function simulateWeight(grams) {
-      currentWeightG = grams;
-      const kg = (grams / 1000).toFixed(3);
-      const display = document.getElementById('scaleDigitalDisplay');
-      const status = document.getElementById('scaleWeightStatus');
-
-      display.textContent = `${kg} kg`;
-
-      const isWeightOk = grams >= (TARGET_WEIGHT - TOLERANCE) && grams <= (TARGET_WEIGHT + TOLERANCE);
-      if (isWeightOk) {
-        display.className = "font-mono text-xl font-black text-emerald-600 bg-gray-50 px-2 py-1 rounded border border-gray-300";
-        status.textContent = `${grams}g (CONFORME)`;
-        status.className = "text-emerald-700 font-bold font-mono";
-      } else {
-        playBeep('error');
-        display.className = "font-mono text-xl font-black text-red-600 bg-red-50 px-2 py-1 rounded border border-red-300";
-        status.textContent = `${grams}g (ANOMALIA)`;
-        status.className = "text-red-700 font-bold font-mono";
+        banner.style.display = 'none';
       }
 
-      updateValidationState();
+      // Charts
+      renderHorizontalStackedBars('s1-chart-stacked', 's1-chart-legend', results.map(r => ({
+        label: `${r.name} (${r.macchine} m.)`,
+        sub: `${fmtInt(r.oreLavorate)} ore/anno`,
+        totalRate: r.tariffaH,
+        parts: {
+          amm: r.costoAmm / (r.oreLavorate || 1),
+          pers: r.costoPersonale / (r.oreLavorate || 1),
+          persIta: r.costoPersItaliano / (r.oreLavorate || 1),
+          ind: r.totaleCostiInd / (r.oreLavorate || 1),
+          elec: r.costoEnergia / (r.oreLavorate || 1),
+          gas: r.costoGas / (r.oreLavorate || 1)
+        }
+      })));
+      renderSheet1PlantMix(results, totals);
+
+      // Build Table Rows
+      const inp = (gIdx, field, val, step = 'any', suffix = '') =>
+        `<div style="display:inline-flex;align-items:center;gap:4px;justify-content:flex-end;">
+          <input type="number" class="cell-input" data-s1-g="${gIdx}" data-s1-f="${field}" value="${val}" step="${step}" />
+          ${suffix ? `<span style="font-size:0.74rem;color:var(--slate-500);">${suffix}</span>` : ''}
+        </div>`;
+
+      const badge = (cls) => cls ? `<span class="cls-badge cls-${cls}">${cls}</span>` : '';
+
+      const rows = [
+        { sec: '1. Capacità Produttiva & Turni' },
+        { cls: '', label: 'Ore lavorate', formula: '= Ore_giorno × Giorni × Macchine × %_saturazione', bold: true,
+          vals: results.map(r => fmtInt(r.oreLavorate)), tot: fmtInt(totals.oreLavorate) },
+        { cls: '', label: 'Ore giorno', formula: '= Ore_turno × Turni',
+          vals: results.map(r => fmtInt(r.oreGiorno)), tot: '24' },
+        { cls: '', label: 'Ore turno',
+          vals: results.map((r, i) => inp(i, 'oreTurno', r.oreTurno, '1')), tot: '—' },
+        { cls: '', label: 'Turni',
+          vals: results.map((r, i) => inp(i, 'turni', r.turni, '1')), tot: '—' },
+        { cls: '', label: 'Giorni saturazione (%)', formula: 'Excel: F.3=50%+50%, F.7=84%+16%, F.14=100%',
+          vals: results.map((r, i) => inp(i, 'saturazionePct', r.saturazionePct, '1', '%')), tot: '—' },
+        { cls: '', label: 'Giorni lavorativi / anno',
+          vals: results.map((r, i) => inp(i, 'giorni', r.giorni, '1')), tot: '—' },
+        { cls: '', label: '% resa (riferimento)', formula: 'Excel: =90%+10%',
+          vals: results.map((r, i) => inp(i, 'resaPct', r.resaPct, '1', '%')), tot: '—' },
+        { cls: '', label: 'Macchine',
+          vals: results.map((r, i) => inp(i, 'macchine', r.macchine, '1')), tot: fmtInt(totals.macchine) },
+
+        { sec: '2. Ammortamenti Macchine e Impianto' },
+        { cls: '', label: 'Ammortamenti macchina (€/anno/macch.)',
+          vals: results.map((r, i) => inp(i, 'ammMacchina', r.ammMacchina, '25')), tot: '—' },
+        { cls: '', label: 'Ammortamenti impianto (€/macch.)',
+          vals: results.map((r, i) => inp(i, 'ammImpianto', r.ammImpianto, '50')), tot: '—' },
+        { cls: '', label: 'Anni ammortamento',
+          vals: results.map((r, i) => inp(i, 'anniAmm', r.anniAmm, '1')), tot: '—' },
+        { cls: 'F', label: 'Costo Ammortamento', formula: '= (Amm_macchina × Macchine) + (Amm_impianto × Macchine) / Anni', subtotal: true,
+          vals: results.map(r => fmtEur2(r.costoAmm)), tot: fmtEur2(totals.costoAmm) },
+
+        { sec: '3. Organico & Costo del Personale' },
+        { cls: '', label: 'Macchine per addetto',
+          vals: results.map((r, i) => inp(i, 'macchinePerAddetto', r.macchinePerAddetto, '1')), tot: '—' },
+        { cls: '', label: 'Addetti diretti', formula: '= (Macchine / Macchine_per_addetto) × Turni',
+          vals: results.map(r => fmtDec2(r.addettiDiretti)), tot: fmtDec2(totals.addettiDiretti) },
+        { cls: '', label: 'Addetti Jolly', formula: '= (2 / 56) × Macchine',
+          vals: results.map(r => fmtDec2(r.addettiJolly)), tot: fmtDec2(totals.addettiJolly) },
+        { cls: '', label: 'Addetti Indiretti', formula: '= (28 / 56) × Macchine',
+          vals: results.map(r => fmtDec2(r.addettiIndiretti)), tot: fmtDec2(totals.addettiIndiretti) },
+        { cls: 'V', label: 'Addetti Assenteismo',
+          vals: results.map((r, i) => inp(i, 'assenteismo', r.assenteismo, '0.1')), tot: fmtDec1(totals.assenteismo) },
+        { cls: '', label: 'TOTALE ADDETTI', formula: '= Diretti + Jolly + Indiretti + Assenteismo', bold: true,
+          vals: results.map(r => fmtDec2(r.totaleAddetti)), tot: fmtDec2(totals.totaleAddetti) },
+        { cls: '', label: 'Costo anno addetto diretto (€)',
+          vals: results.map((r, i) => inp(i, 'costoAddettoDiretto', r.costoAddettoDiretto, '50')), tot: '—' },
+        { cls: '', label: 'Costo anno addetto indiretto (€)',
+          vals: results.map((r, i) => inp(i, 'costoAddettoIndiretto', r.costoAddettoIndiretto, '50')), tot: '—' },
+        { cls: 'FV', label: stateS1.laborMode === 'excel' ? 'COSTO PERSONALE (Fisso Excel)' : 'COSTO PERSONALE (Calcolato da Organico)',
+          formula: stateS1.laborMode === 'excel' ? 'Valore fisso in F23:H23 = 11.000' : '= (Dir+Jolly+Assent)×Costo_Dir + Indir×Costo_Indir', subtotal: true,
+          vals: results.map((r, i) => stateS1.laborMode === 'excel' ? inp(i, 'costoPersonaleFisso', r.costoPersonaleFisso, '500') : fmtEur2(r.costoPersonale)),
+          tot: fmtEur2(totals.costoPersonale) },
+        { cls: '', label: 'Costo personale italiano (quota reparto)', formula: '= (53.782 / 56) × Macchine',
+          vals: results.map(r => fmtEur2(r.costoPersItaliano)), tot: fmtEur2(totals.costoPersItaliano) },
+        { cls: 'F', label: 'COSTO PERSONALE ITALIANO', formula: '= R24', subtotal: true,
+          vals: results.map(r => fmtEur2(r.costoPersItaliano)), tot: fmtEur2(totals.costoPersItaliano) },
+
+        { sec: '4. Costi Industriali & Struttura' },
+        { cls: '', label: 'Ricambi', formula: '= (157.477 / 210) × Macchine',
+          vals: results.map(r => fmtEur2(r.ricambi)), tot: fmtEur2(totals.ricambi) },
+        { cls: '', label: 'Costi Industriali', formula: '= (187.348 / 210) × Macchine',
+          vals: results.map(r => fmtEur2(r.costiInd)), tot: fmtEur2(totals.costiInd) },
+        { cls: '', label: 'Personale Struttura Ind.le — Italia distaccati',
+          vals: results.map((r, i) => inp(i, 'persStruttDistaccati', r.persStruttDistaccati, '100')), tot: fmtEur2(totals.persStruttDist) },
+        { cls: '', label: 'Personale locale Struttura', formula: '= (37.100 / 210) × Macchine',
+          vals: results.map(r => fmtEur2(r.persLocaleStrutt)), tot: fmtEur2(totals.persLocaleStrutt) },
+        { cls: '', label: 'Ammortamenti Struttura', formula: '= (10.700 / 210) × Macchine',
+          vals: results.map(r => fmtEur2(r.ammStrutt)), tot: fmtEur2(totals.ammStrutt) },
+        { cls: '', label: 'Affitto Locali', formula: '= ((1.542 × 2,1 × 12) / 56) × Macchine',
+          vals: results.map(r => fmtEur2(r.affittoLocali)), tot: fmtEur2(totals.affittoLocali) },
+        { cls: 'FV', label: 'TOTALE COSTI INDUSTRIALI', formula: '= SOMMA(R26:R31)', subtotal: true,
+          vals: results.map(r => fmtEur2(r.totaleCostiInd)), tot: fmtEur2(totals.totaleCostiInd) },
+
+        { sec: '5. Energia Elettrica & Gas' },
+        { cls: '', label: 'Consumo energia elettrica per macchina (kWh/m)',
+          vals: results.map((r, i) => inp(i, 'kwhPerMacchina', r.kwhPerMacchina, '0.05')), tot: '—' },
+        { cls: '', label: 'EUR / kWh',
+          vals: results.map((r, i) => inp(i, 'eurKwh', r.eurKwh, '0.001')), tot: '—' },
+        { cls: 'FV', label: 'COSTO ENERGIA ELETTRICA', formula: '= (kWh/m × Ore_lavorate) × EUR/kWh', subtotal: true,
+          vals: results.map(r => fmtEur2(r.costoEnergia)), tot: fmtEur2(totals.costoEnergia) },
+        { cls: '', label: 'Consumo Gas per macchina (m³/mq/g)',
+          vals: results.map((r, i) => inp(i, 'gasM3MqG', r.gasM3MqG, '0.001')), tot: '—' },
+        { cls: '', label: 'EUR / m³ gas',
+          vals: results.map((r, i) => inp(i, 'eurM3Gas', r.eurM3Gas, '0.01')), tot: '—' },
+        { cls: 'F', label: 'COSTO GAS', formula: '= ((1.500 × Gas_m3 × Giorni × EUR/m3) / 56) × Macchine', subtotal: true,
+          vals: results.map(r => fmtEur2(r.costoGas)), tot: fmtEur2(totals.costoGas) },
+
+        { cls: '', label: 'TOTALE COSTO ANNUO', formula: '= Amm + Personale + Pers.Ita + Costi Ind. + Energia + Gas', total: true,
+          vals: results.map(r => fmtEur2(r.totaleCosto)), tot: fmtEur2(totals.totaleCosto) },
+        { cls: '', label: 'TARIFFA ORARIA (€ / h)', formula: '= Totale_Costo / Ore_lavorate', rate: true,
+          vals: results.map(r => fmtEur2(r.tariffaH)), tot: fmtEur2(totals.tariffaH) }
+      ];
+
+      document.getElementById('s1-tbody').innerHTML = rows.map(row => {
+        if (row.sec) return `<tr class="sec-row"><td colspan="6">${row.sec}</td></tr>`;
+        const trClass = row.rate ? 'rate-row' : row.total ? 'total-row' : row.subtotal ? 'subtotal-row' : '';
+        const weight = row.bold ? 'font-weight:700;color:var(--navy-900);' : '';
+        return `
+          <tr class="${trClass}">
+            <td class="center">${badge(row.cls)}</td>
+            <td class="left" style="${weight}">
+              <div>${row.label}</div>
+              ${row.formula ? `<div class="formula-hint">${row.formula}</div>` : ''}
+            </td>
+            <td class="num" style="${weight}">${row.vals[0]}</td>
+            <td class="num" style="${weight}">${row.vals[1]}</td>
+            <td class="num" style="${weight}">${row.vals[2]}</td>
+            <td class="num col-total" style="${row.rate ? 'background:var(--navy-950);' : weight}">${row.tot}</td>
+          </tr>`;
+      }).join('');
+
+      // Constants editor
+      const constMeta = [
+        ['basePlant56', 'Base Impianto Rif. (macch.)', '1'],
+        ['totalPool210', 'Parco Pool Ripart. (macch.)', '1'],
+        ['jollyBase', 'Jolly su Base 56', '0.5'],
+        ['indirettiBase', 'Indiretti su Base 56', '1'],
+        ['persItalianoBase', 'Pers. Italiano Base 56 (€)', '500'],
+        ['ricambiPool', 'Pool Ricambi 210m (€)', '500'],
+        ['costiIndPool', 'Pool Costi Ind. 210m (€)', '500'],
+        ['persLocaleStruttPool', 'Pool Pers. Strutt. 210m (€)', '500'],
+        ['ammStruttPool', 'Pool Amm. Strutt. 210m (€)', '100'],
+        ['affittoMq', 'Superficie Affitto (m²)', '10'],
+        ['affittoEurMqMese', 'Affitto (€/m²/mese)', '0.1'],
+        ['gasMq', 'Superficie Gas (m²)', '50']
+      ];
+      document.getElementById('s1-constants-grid').innerHTML = constMeta.map(([k, lbl, step]) => `
+        <div class="ref-item">
+          <label>${lbl}</label>
+          <input type="number" class="cell-input wide" data-s1-const="${k}" value="${stateS1.constants[k]}" step="${step}" />
+        </div>
+      `).join('');
     }
 
-    // SCENARIO DEMO 1: BUONO (10 PEZZI CONFORMI A BARCODE E BILANCIA)
-    function runScenarioGood() {
-      if (scannedSerialsSet.has(String(currentSerial).padStart(3, '0'))) {
-        prepareNextPack();
+    // =========================================================================
+    // 6. RENDER SHEET 2
+    // =========================================================================
+    function renderSheet2() {
+      const scens = computeSheet2();
+      const baseRate = scens[0].costoH || 1;
+
+      // KPI Cards
+      document.getElementById('s2-kpis').innerHTML = scens.map((s, idx) => {
+        const diffPct = idx === 0 ? 0 : ((s.costoH - baseRate) / baseRate) * 100;
+        const deltaBadge = idx === 0
+          ? `<span class="delta-pill delta-neutral">Base Budget</span>`
+          : `<span class="delta-pill ${diffPct > 2 ? 'delta-high' : 'delta-warn'}">${diffPct >= 0 ? '+' : ''}${fmtDec2(diffPct)}% vs Budget</span>`;
+        return `
+          <div class="kpi-card ${idx === 0 ? 'featured' : ''}">
+            <div class="kpi-top">
+              <span class="kpi-label">${s.name} · Finezza ${stateS2.finezza}</span>
+              ${deltaBadge}
+            </div>
+            <div class="kpi-value num">${fmtEur2(s.costoH)}<span class="kpi-unit">/ ora</span></div>
+            <div class="kpi-meta num">
+              <span>Tot: <strong>${fmtEur0(s.totaleCostiInd)}</strong></span>
+              <span>${s.giorniSett} gg/sett · ${s.giorniLav} gg · ${fmtInt(s.oreLavorate)} h</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Ref Bar (Col C)
+      const refFields = [
+        ['macchineRif', 'Macchine Impianto (C13)', 'macch.', '1'],
+        ['prezzoMacchina', 'Prezzo Std Macch. (C14)', '€', '500'],
+        ['ammImpianto', 'Amm. Impianto (C15)', '€/m', '100'],
+        ['maggSquadra6gg', 'Magg. Squadra 6gg (C19)', '×', '0.01'],
+        ['capiOraFilato', 'Consumo Filato (C29)', 'capi/h', '0.1'],
+        ['mqStd', 'Superficie Std (C33)', 'm²', '50']
+      ];
+      document.getElementById('s2-ref-grid').innerHTML = refFields.map(([k, lbl, unit, step]) => `
+        <div class="ref-item">
+          <label>${lbl}</label>
+          <div class="ref-input-wrap">
+            <input type="number" class="cell-input" data-s2-ref="${k}" value="${stateS2.ref[k]}" step="${step}" />
+            <span class="ref-unit">${unit}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Charts
+      renderHorizontalStackedBars('s2-chart-bars', 's2-chart-legend', scens.map(s => ({
+        label: s.name,
+        sub: `${s.giorniSett}gg/sett · ${s.giorniLav}gg · ${fmtInt(s.oreLavorate)} h`,
+        totalRate: s.costoH,
+        parts: {
+          amm: s.costoAmm / (s.oreLavorate || 1),
+          pers: s.costoPersonale / (s.oreLavorate || 1),
+          persIta: s.costoDistaccato / (s.oreLavorate || 1),
+          ind: s.totAltriCostiInd / (s.oreLavorate || 1),
+          elec: s.costoEnergia / (s.oreLavorate || 1),
+          gas: s.costoGas / (s.oreLavorate || 1)
+        }
+      })));
+      renderSheet2SensitivityChart();
+
+      // Table Rows (All R5..R43)
+      const inp = (sIdx, field, val, step = 'any', suffix = '') =>
+        `<div style="display:inline-flex;align-items:center;gap:3px;justify-content:flex-end;">
+          <input type="number" class="cell-input" style="max-width:86px;" data-s2-s="${sIdx}" data-s2-f="${field}" value="${val}" step="${step}" />
+          ${suffix ? `<span style="font-size:0.72rem;color:var(--slate-500);">${suffix}</span>` : ''}
+        </div>`;
+
+      const rows = [
+        { sec: '1. Calendario, Saturazione & Ore Effettive' },
+        { label: 'Ore lavorate', formula: 'Input: Ore_g × Giorni | Output: (Ore_g × Giorni × Macch × %Sat) × %Resa', bold: true,
+          inVals: scens.map(s => fmtInt(s.oreSingolaMacchina)), outVals: scens.map(s => fmtDec2(s.oreLavorate)) },
+        { label: 'Ore giorno', formula: '= Ore_turno × Turni',
+          inVals: scens.map(s => fmtInt(s.oreGiorno)), outVals: scens.map(s => fmtInt(s.oreGiorno)) },
+        { label: 'Ore turno',
+          inVals: scens.map((s, i) => inp(i, 'oreTurno', s.oreTurno, '1')), outVals: scens.map(s => fmtInt(s.oreTurno)) },
+        { label: 'Turni',
+          inVals: scens.map((s, i) => inp(i, 'turni', s.turni, '1')), outVals: scens.map(s => fmtInt(s.turni)) },
+        { label: 'Giorni settimana', formula: 'Se = 6 applica maggiorazione squadra (C19)',
+          inVals: scens.map((s, i) => inp(i, 'giorniSett', s.giorniSett, '1')), outVals: scens.map(s => fmtInt(s.giorniSett)) },
+        { label: '% saturazione',
+          inVals: scens.map((s, i) => inp(i, 'saturazionePct', s.saturazionePct, '1', '%')), outVals: scens.map(s => fmtPct(s.saturazionePct)) },
+        { label: 'Giorni lavorativi',
+          inVals: scens.map((s, i) => inp(i, 'giorniLav', s.giorniLav, '1')), outVals: scens.map(s => fmtInt(s.giorniLav)) },
+        { label: '% resa',
+          inVals: scens.map((s, i) => inp(i, 'resaPct', s.resaPct, '1', '%')), outVals: scens.map(s => fmtPct(s.resaPct)) },
+        { label: 'Macchine',
+          inVals: scens.map((s, i) => inp(i, 'macchine', s.macchine, '1')), outVals: scens.map(s => fmtInt(s.macchine)) },
+
+        { sec: '2. Ammortamenti' },
+        { label: 'Ammortamenti macchina (prezzo std)', formula: 'Output = (Prezzo_std × Macchine) / Anni',
+          inVals: scens.map(() => fmtEur0(stateS2.ref.prezzoMacchina)), outVals: scens.map(s => fmtEur2(s.ammMacchine)) },
+        { label: 'Ammortamenti impianto', formula: 'Output = (Amm_imp_C15 × Macchine) / Anni',
+          inVals: scens.map(() => fmtEur0(stateS2.ref.ammImpianto)), outVals: scens.map(s => fmtEur2(s.ammImpianto)) },
+        { label: 'Anni ammortamento',
+          inVals: scens.map((s, i) => inp(i, 'anniAmm', s.anniAmm, '1')), outVals: scens.map(s => fmtInt(s.anniAmm)) },
+        { label: 'COSTO AMMORTAMENTO', formula: '= Amm_macchine + Amm_impianto', subtotal: true,
+          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoAmm)) },
+
+        { sec: '3. Personale Diretto, Indiretto & Distaccato' },
+        { label: 'Macchine per addetto',
+          inVals: scens.map((s, i) => inp(i, 'macchinePerAddetto', s.macchinePerAddetto, '1')), outVals: scens.map(s => fmtInt(s.macchinePerAddetto)) },
+        { label: 'Addetti diretti (maggiorazione squadra)', formula: '= IF(gg_sett=6, (Macch/Macch_add)×C19, Macch/Macch_add)',
+          inVals: scens.map(s => s.giorniSett === 6 ? `×${fmtDec2(stateS2.ref.maggSquadra6gg)}` : '×1,00'), outVals: scens.map(s => fmtDec2(s.addettiDiretti)) },
+        { label: 'Addetti Jolly', formula: 'Output = (Jolly_in / C13) × Macchine',
+          inVals: scens.map((s, i) => inp(i, 'jollyBase', s.jollyBase, '0.5')), outVals: scens.map(s => fmtDec3(s.addettiJolly)) },
+        { label: 'Addetti Indiretti',
+          inVals: scens.map((s, i) => inp(i, 'addettiIndiretti', s.addettiIndiretti, '0.5')), outVals: scens.map(s => fmtDec1(s.addettiIndiretti)) },
+        { label: 'Addetti Assenteismo (%)', formula: 'Output = (Diretti + Jolly) × %Assenteismo',
+          inVals: scens.map((s, i) => inp(i, 'assenteismoPct', s.assenteismoPct, '0.5', '%')), outVals: scens.map(s => fmtDec3(s.addettiAssenteismo)) },
+        { label: 'TOTALE ADDETTI', formula: '= SOMMA(Diretti : Assenteismo)', bold: true,
+          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtDec2(s.totaleAddetti)) },
+        { label: 'Costo anno addetto diretto (€)', formula: 'Output = (Diretti + Jolly + Assent.) × Costo_diretto',
+          inVals: scens.map((s, i) => inp(i, 'costoDiretto', s.costoDiretto, '100')), outVals: scens.map(s => fmtEur2(s.costoAddettiDiretti)) },
+        { label: 'Costo anno addetto indiretto (€)', formula: 'Output = Indiretti × Costo_indiretto',
+          inVals: scens.map((s, i) => inp(i, 'costoIndiretto', s.costoIndiretto, '100')), outVals: scens.map(s => fmtEur2(s.costoAddettiIndiretti)) },
+        { label: 'COSTO PERSONALE', formula: '= Costo_diretti + Costo_indiretti', subtotal: true,
+          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoPersonale)) },
+        { label: 'Costo personale italiano indiretto (€)',
+          inVals: scens.map((s, i) => inp(i, 'costoItaliano', s.costoItaliano, '1000')), outVals: scens.map(s => fmtEur2(s.costoDistaccato)) },
+        { label: 'COSTO PERSONALE DISTACCATO', formula: '= Costo_italiano_indiretto', subtotal: true,
+          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoDistaccato)) },
+
+        { sec: '4. Altri Costi Industriali & Affitto' },
+        { label: 'Materiali consumo filato (€/capo)', formula: 'Output = (Ore_lavorate × C29) × €/capo',
+          inVals: scens.map((s, i) => inp(i, 'matFilatoEurCapo', s.matFilatoEurCapo, '0.01')), outVals: scens.map(s => fmtEur2(s.matFilato)) },
+        { label: 'Materiali consumo manutenzione (€/m/g)', formula: 'Output = €/m/g × Macchine × Giorni_lav',
+          inVals: scens.map((s, i) => inp(i, 'matManutEurMacchG', s.matManutEurMacchG, '0.5')), outVals: scens.map(s => fmtEur2(s.matManut)) },
+        { label: 'Manutenzione (€/m/g)', formula: 'Output = €/m/g × Macchine × Giorni_lav',
+          inVals: scens.map((s, i) => inp(i, 'manutEurMacchG', s.manutEurMacchG, '0.5')), outVals: scens.map(s => fmtEur2(s.manutenzione)) },
+        { label: 'Altri costi industriali (€/g)', formula: 'Output = €/g × Giorni_lav',
+          inVals: scens.map((s, i) => inp(i, 'altriCostiIndEurG', s.altriCostiIndEurG, '5')), outVals: scens.map(s => fmtEur2(s.altriCostiInd)) },
+        { label: 'Affitto Locali (€/mq/mese)', formula: 'Output = ((C33 / C13 × Macchine) × €/mq) × 12',
+          inVals: scens.map((s, i) => inp(i, 'affittoEurMqMese', s.affittoEurMqMese, '0.25')), outVals: scens.map(s => fmtEur2(s.affittoLocali)) },
+        { label: 'Costi vari (€/anno)',
+          inVals: scens.map((s, i) => inp(i, 'costiVari', s.costiVari, '100')), outVals: scens.map(s => fmtEur2(s.costiVari)) },
+        { label: 'TOTALE ALTRI COSTI INDUSTRIALI', formula: '= SOMMA(R29:R34)', subtotal: true,
+          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.totAltriCostiInd)) },
+
+        { sec: '5. Energia Elettrica & Gas' },
+        { label: 'Consumo energia elettrica (kWh/m)',
+          inVals: scens.map((s, i) => inp(i, 'kwhMacchina', s.kwhMacchina, '0.05')), outVals: scens.map(s => fmtDec1(s.kwhMacchina)) },
+        { label: 'EUR / kWh',
+          inVals: scens.map((s, i) => inp(i, 'eurKwh', s.eurKwh, '0.01')), outVals: scens.map(s => fmtDec3(s.eurKwh)) },
+        { label: 'COSTO ENERGIA ELETTRICA', formula: '= (kWh/m × Ore_lavorate) × EUR/kWh', subtotal: true,
+          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoEnergia)) },
+        { label: 'Consumo Gas (m³/mq/g)',
+          inVals: scens.map((s, i) => inp(i, 'gasM3MqG', s.gasM3MqG, '0.01')), outVals: scens.map(s => fmtDec3(s.gasM3MqG)) },
+        { label: 'EUR / m³ gas',
+          inVals: scens.map((s, i) => inp(i, 'eurM3Gas', s.eurM3Gas, '0.01')), outVals: scens.map(s => fmtDec2(s.eurM3Gas)) },
+        { label: 'COSTO GAS', formula: '= ((C33 × Gas_m3 × Giorni_lav × EUR/m3) / C13) × Macchine', subtotal: true,
+          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoGas)) },
+
+        { label: 'TOTALE COSTI INDUSTRIALI', formula: '= Amm + Pers + Distaccato + Altri_Ind + Energia + Gas', total: true,
+          inVals: ['', '', ''], outVals: scens.map(s => fmtEur2(s.totaleCostiInd)) },
+        { label: 'COSTO / H (€ / ora)', formula: '= Totale_Costi_Industriali / Ore_lavorate', rate: true,
+          inVals: ['', '', ''], outVals: scens.map(s => fmtEur2(s.costoH)) }
+      ];
+
+      document.getElementById('s2-tbody').innerHTML = rows.map(row => {
+        if (row.sec) return `<tr class="sec-row"><td colspan="7">${row.sec}</td></tr>`;
+        const trClass = row.rate ? 'rate-row' : row.total ? 'total-row' : row.subtotal ? 'subtotal-row' : '';
+        const weight = row.bold ? 'font-weight:700;color:var(--navy-900);' : '';
+        return `
+          <tr class="${trClass}">
+            <td class="left" style="${weight}">
+              <div>${row.label}</div>
+              ${row.formula ? `<div class="formula-hint">${row.formula}</div>` : ''}
+            </td>
+            <td class="num" style="color:var(--slate-600);">${row.inVals[0]}</td>
+            <td class="num" style="color:var(--slate-600);">${row.inVals[1]}</td>
+            <td class="num" style="color:var(--slate-600);">${row.inVals[2]}</td>
+            <td class="num col-total" style="${row.rate ? 'background:var(--navy-950);' : weight}">${row.outVals[0]}</td>
+            <td class="num col-total" style="${row.rate ? 'background:var(--navy-950);' : weight}">${row.outVals[1]}</td>
+            <td class="num col-total" style="${row.rate ? 'background:var(--navy-950);' : weight}">${row.outVals[2]}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. RENDER SIMULATOR & BRIDGE (TAB 3)
+    // =========================================================================
+    function renderSimulator() {
+      const s1 = computeSheet1();
+      const s2 = computeSheet2();
+
+      const tariffOptions = [
+        ...s2.map(x => ({ id: `s2:${x.id}`, label: `Foglio 2 — ${x.name} (F.${stateS2.finezza})`, rate: x.costoH, hoursPerDay: x.oreGiorno })),
+        ...s1.results.map(x => ({ id: `s1:${x.id}`, label: `Foglio 1 — Knitting ${x.name} (${x.label})`, rate: x.tariffaH, hoursPerDay: x.oreGiorno }))
+      ];
+
+      const select = document.getElementById('sim-tariff-select');
+      select.innerHTML = tariffOptions.map(o =>
+        `<option value="${o.id}" ${o.id === simSelectedTariff ? 'selected' : ''}>${o.label} — ${fmtEur2(o.rate)}/h</option>`
+      ).join('');
+
+      const active = tariffOptions.find(o => o.id === simSelectedTariff) || tariffOptions[0];
+      const minGarment = Math.max(0.1, parseFloat(document.getElementById('sim-min-garment').value) || 0);
+      const qty = Math.max(1, parseFloat(document.getElementById('sim-qty').value) || 1);
+      const machinesAlloc = Math.max(1, parseFloat(document.getElementById('sim-machines-alloc').value) || 1);
+      const marginPct = Math.max(0, parseFloat(document.getElementById('sim-margin').value) || 0);
+      const setupH = Math.max(0, parseFloat(document.getElementById('sim-setup-hours').value) || 0);
+
+      const prodHours = (minGarment * qty) / 60;
+      const totalHours = prodHours + setupH;
+      const batchCost = totalHours * active.rate;
+      const costPerGarment = batchCost / qty;
+      const sellRate = active.rate * (1 + marginPct / 100);
+      const sellBatch = batchCost * (1 + marginPct / 100);
+      const sellPerGarment = sellBatch / qty;
+      const leadDays = totalHours / (machinesAlloc * (active.hoursPerDay || 24));
+
+      document.getElementById('sim-result-box').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:#93c5fd;font-weight:700;">Preventivo Stimato · ${active.label}</div>
+            <div class="num" style="font-size:2.1rem;font-weight:800;margin-top:4px;">${fmtEur2(sellPerGarment)} <span style="font-size:0.95rem;font-weight:600;color:#bfdbfe;">/ capo (prezzo vendita)</span></div>
+            <div style="font-size:0.82rem;color:#dbeafe;margin-top:4px;">
+              Costo industriale puro: <strong>${fmtEur2(costPerGarment)} / capo</strong> · Tariffa vendita: <strong>${fmtEur2(sellRate)}/h</strong> (+${fmtDec1(marginPct)}%)
+            </div>
+          </div>
+        </div>
+        <div class="sim-metrics">
+          <div class="sim-metric-tile">
+            <div class="lbl">Costo Totale Lotto (${fmtInt(qty)} capi)</div>
+            <div class="val num">${fmtEur2(batchCost)}</div>
+          </div>
+          <div class="sim-metric-tile">
+            <div class="lbl">Fatturato Lotto (+${fmtDec1(marginPct)}%)</div>
+            <div class="val num" style="color:#6ee7b7;">${fmtEur2(sellBatch)}</div>
+          </div>
+          <div class="sim-metric-tile">
+            <div class="lbl">Ore Macchina Totali (incl. setup)</div>
+            <div class="val num">${fmtDec1(totalHours)} h</div>
+          </div>
+          <div class="sim-metric-tile">
+            <div class="lbl">Lead Time su ${fmtInt(machinesAlloc)} Macchine</div>
+            <div class="val num">${fmtDec1(leadDays)} giorni</div>
+          </div>
+        </div>`;
+
+      // Comparison Table across all 6 tariffs
+      document.getElementById('sim-compare-tbody').innerHTML = tariffOptions.map(o => {
+        const bCost = totalHours * o.rate;
+        const cCapo = bCost / qty;
+        const sCapo = cCapo * (1 + marginPct / 100);
+        const isSel = o.id === active.id;
+        return `
+          <tr style="${isSel ? 'background:#eef5ff;font-weight:700;' : ''}">
+            <td class="left">${o.label} ${isSel ? '<span class="cls-badge cls-F" style="margin-left:5px;">Attivo</span>' : ''}</td>
+            <td class="num">${fmtEur2(o.rate)}</td>
+            <td class="num">${fmtEur2(cCapo)}</td>
+            <td class="num">${fmtEur2(bCost)}</td>
+            <td class="num" style="color:var(--emerald-600);font-weight:700;">${fmtEur2(sCapo)}</td>
+          </tr>`;
+      }).join('');
+
+      // Bridge Sheet 1 F.3 vs Sheet 2 Budget-STD
+      const f1 = s1.results[0];
+      const f2 = s2[0];
+      const bridgeRows = [
+        ['Ore lavorate effettive / anno', fmtInt(f1.oreLavorate) + ' h', fmtInt(f2.oreLavorate) + ' h', fmtInt(f2.oreLavorate - f1.oreLavorate) + ' h',
+          'Foglio 2 applica 95% saturazione × 95% resa (=90,25% effettivo); Foglio 1 usa 100%'],
+        ['Ammortamenti (Macchine + Impianto)', fmtEur2(f1.costoAmm), fmtEur2(f2.costoAmm), fmtEur2(f2.costoAmm - f1.costoAmm),
+          'Foglio 1: €7.425/anno/macch. (su €59.400) · Foglio 2: €55.000/8 = €6.875/anno/macch.'],
+        ['Costo Personale Locale', fmtEur2(f1.costoPersonale), fmtEur2(f2.costoPersonale), fmtEur2(f2.costoPersonale - f1.costoPersonale),
+          stateS1.laborMode === 'excel'
+            ? 'Foglio 1 usa €11.000 fisso in cella F23; Foglio 2 include 6,73 addetti × €9.660/anno'
+            : 'Foglio 1 calcola 14,10 addetti (7,10 dir/jolly/ass. × €7.112 + 7,00 ind. × €7.909); Foglio 2 usa 6,73 addetti × €9.660'],
+        ['Personale Italiano / Distaccato', fmtEur2(f1.costoPersItaliano), fmtEur2(f2.costoDistaccato), fmtEur2(f2.costoDistaccato - f1.costoPersItaliano),
+          'Foglio 1 ripartisce €53.782/56 × 14 macch.; Foglio 2 imputa €50.000 pieni alla fase'],
+        ['Costi Industriali, Manutenzione & Affitto', fmtEur2(f1.totaleCostiInd), fmtEur2(f2.totAltriCostiInd), fmtEur2(f2.totAltriCostiInd - f1.totaleCostiInd),
+          'Foglio 2 aggiunge consumo filato a capo, manutenzione giornaliera (€8/m/g) e €100/g industriali'],
+        ['Energia Elettrica', fmtEur2(f1.costoEnergia), fmtEur2(f2.costoEnergia), fmtEur2(f2.costoEnergia - f1.costoEnergia),
+          'Tariffa energia quasi doppia nel Foglio 2 (€0,150/kWh vs €0,077/kWh nel Foglio 1)'],
+        ['Gas', fmtEur2(f1.costoGas), fmtEur2(f2.costoGas), fmtEur2(f2.costoGas - f1.costoGas),
+          'Base 52 macch. e €0,40/m³ nel Foglio 2 vs 56 macch. e €0,31/m³ nel Foglio 1'],
+        ['TOTALE COSTI ANNUI', fmtEur2(f1.totaleCosto), fmtEur2(f2.totaleCostiInd), fmtEur2(f2.totaleCostiInd - f1.totaleCosto),
+          'Totale costi industriali annui imputati alle 14 macchine Finezza 3', true],
+        ['TARIFFA ORARIA (€/h)', fmtEur2(f1.tariffaH), fmtEur2(f2.costoH), (f2.costoH - f1.tariffaH >= 0 ? '+' : '') + fmtEur2(f2.costoH - f1.tariffaH),
+          'Effetto combinato di maggiori costi pieni e minori ore effettive (resa + saturazione)', false, true]
+      ];
+
+      document.getElementById('bridge-tbody').innerHTML = bridgeRows.map(r => {
+        const cls = r[6] ? 'rate-row' : r[5] ? 'total-row' : '';
+        return `
+          <tr class="${cls}">
+            <td class="left" style="font-weight:600;">${r[0]}</td>
+            <td class="num">${r[1]}</td>
+            <td class="num">${r[2]}</td>
+            <td class="num" style="font-weight:700;">${r[3]}</td>
+            <td class="left" style="font-size:0.79rem;${r[6] ? 'color:#dbeafe;' : 'color:var(--slate-600);'}">${r[4]}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderSheet1();
+      renderSheet2();
+      renderSimulator();
+    }
+
+    // =========================================================================
+    // 8. EVENT DELEGATION & INTERACTIVITY
+    // =========================================================================
+    document.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.dataset.s1G !== undefined) {
+        const idx = parseInt(t.dataset.s1G, 10);
+        const val = parseFloat(t.value);
+        if (!isNaN(val)) {
+          stateS1.gauges[idx][t.dataset.s1F] = val;
+          renderSheet1PreserveFocus(t);
+          renderSimulator();
+        }
+      } else if (t.dataset.s1Const !== undefined) {
+        const val = parseFloat(t.value);
+        if (!isNaN(val)) {
+          stateS1.constants[t.dataset.s1Const] = val;
+          renderSheet1PreserveFocus(t);
+          renderSimulator();
+        }
+      } else if (t.dataset.s2Ref !== undefined) {
+        const val = parseFloat(t.value);
+        if (!isNaN(val)) {
+          stateS2.ref[t.dataset.s2Ref] = val;
+          renderSheet2PreserveFocus(t);
+          renderSimulator();
+        }
+      } else if (t.dataset.s2S !== undefined) {
+        const idx = parseInt(t.dataset.s2S, 10);
+        const val = parseFloat(t.value);
+        if (!isNaN(val)) {
+          stateS2.scenarios[idx][t.dataset.s2F] = val;
+          renderSheet2PreserveFocus(t);
+          renderSimulator();
+        }
+      } else if (t.id === 's2-finezza') {
+        stateS2.finezza = t.value;
+        renderSheet2();
+        renderSimulator();
+      } else if (t.id && t.id.startsWith('sim-')) {
+        if (t.id === 'sim-tariff-select') simSelectedTariff = t.value;
+        renderSimulator();
       }
-      simulateWeight(2508);
-      executeBarcodeScan();
-
-      const note = document.getElementById('scaleDetailNote');
-      note.innerHTML = `<strong class="text-emerald-700">✓ SCENARIO CONFORME:</strong> 10 pezzi rilevati (2.508 kg). Pulsante verde abilitato per l'inserimento.`;
-
-      const status = document.getElementById('scannerStatusText');
-      status.textContent = `✓ TEST BUONO: Barcode e Bilancia perfettamente allineati (10 pz). Clicca il pulsante verde!`;
-      status.className = "text-[11px] font-mono text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-300 font-bold";
-    }
-
-    // SCENARIO DEMO 2: ANOMALIA / MISMATCH (BARCODE DA 10 PZ MA BILANCIA RILEVA SOLO 9 PZ)
-    function runScenarioBad() {
-      if (scannedSerialsSet.has(String(currentSerial).padStart(3, '0'))) {
-        prepareNextPack();
-      }
-      simulateWeight(2240); // 9 capi
-      executeBarcodeScan();
-
-      const note = document.getElementById('scaleDetailNote');
-      note.innerHTML = `<strong class="text-red-700">✗ SCENARIO ANOMALIA:</strong> Il barcode richiede 10 capi (~2.500g), ma la bilancia ne rileva solo 9 (2.240 kg)!`;
-
-      const status = document.getElementById('scannerStatusText');
-      status.textContent = `✗ TEST ANOMALIA: Mismatch peso! Barcode 10pz ≠ Bilancia 9pz (2.240kg). Inserimento BLOCCATO!`;
-      status.className = "text-[11px] font-mono text-red-700 bg-red-50 px-2.5 py-0.5 rounded border border-red-300 font-bold animate-pulse";
-    }
-
-    // FASE 1: Scansione Barcode (Legge i dati dal barcode MA NON inserisce la riga nel database!)
-    function executeBarcodeScan() {
-      const snStr = String(currentSerial).padStart(3, '0');
-
-      // Controllo anti-duplicato se il barcode è già stato consumato
-      if (scannedSerialsSet.has(snStr)) {
-        playBeep('error');
-        const status = document.getElementById('scannerStatusText');
-        status.textContent = `✗ DUPLICATO BLOCCATO: Pacco #P-${snStr} già registrato!`;
-        status.className = "text-[11px] font-mono text-red-700 bg-red-50 px-2.5 py-0.5 rounded border border-red-300 animate-pulse font-bold";
-        return;
-      }
-
-      playBeep('success');
-      barcodeRead = true;
-
-      // Compila automaticamente la form a sinistra per mostrare che non serve digitare
-      document.getElementById('inputDataProduzione').value = "26/10/2026";
-      document.getElementById('selectColore').value = selectedColor;
-      document.getElementById('selectTaglie').value = selectedSize;
-      document.getElementById('inputQuantita').value = PACK_SIZE;
-
-      // Disabilita pulsante scansiona per evitare letture ripetute dello stesso collo
-      const btnScan = document.getElementById('btnScansiona');
-      btnScan.disabled = true;
-      btnScan.className = "w-full bg-gray-100 text-gray-500 py-2 px-3 rounded font-bold text-xs transition flex items-center justify-center gap-2 mb-2 cursor-not-allowed border border-gray-300";
-      btnScan.innerHTML = `<i class="fa-solid fa-check text-emerald-600"></i> <span class="tracking-wide uppercase text-emerald-700">BARCODE ACQUISITO</span>`;
-
-      const status = document.getElementById('scannerStatusText');
-      status.textContent = `✓ Barcode #P-${snStr} acquisito. FASE 2: Convalida su Bilancia`;
-      status.className = "text-[11px] font-mono text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-300";
-
-      updateValidationState();
-    }
-
-    // Aggiorna lo stato del pulsante di convalida bilancia (DIVENTA VERDE SOLO SE PESO OK)
-    function updateValidationState() {
-      const btn = document.getElementById('btnValidateScale');
-      const icon = document.getElementById('btnValidateIcon');
-      const label = document.getElementById('btnValidateLabel');
-      const subtext = document.getElementById('btnValidateSubtext');
-
-      const isWeightOk = currentWeightG >= (TARGET_WEIGHT - TOLERANCE) && currentWeightG <= (TARGET_WEIGHT + TOLERANCE);
-
-      if (!barcodeRead) {
-        btn.disabled = true;
-        btn.className = "w-full bg-gray-100 border border-gray-300 text-gray-400 p-2.5 rounded font-bold text-xs shadow-2xs transition flex flex-col items-center justify-center gap-0.5 cursor-not-allowed";
-        icon.className = "fa-solid fa-lock text-xs";
-        label.textContent = "VALIDA E INSERISCI";
-        subtext.textContent = "Prima scansiona il barcode (Fase 1)";
-      } else if (barcodeRead && !isWeightOk) {
-        // Peso errato: pulsante rosso/disabilitato, impossibile inserire!
-        btn.disabled = true;
-        btn.className = "w-full bg-red-50 border border-red-300 text-red-700 p-2.5 rounded font-bold text-xs shadow-2xs transition flex flex-col items-center justify-center gap-0.5 cursor-not-allowed";
-        icon.className = "fa-solid fa-triangle-exclamation text-xs text-red-600";
-        label.textContent = "PESO NON CONFORME";
-        subtext.textContent = `Atteso 2.500g (Rilevato: ${currentWeightG}g)`;
-      } else if (barcodeRead && isWeightOk) {
-        // Barcode letto E peso perfetto: PULSANTE VERDE ABILITATO!
-        btn.disabled = false;
-        btn.className = "w-full bg-emerald-600 hover:bg-emerald-700 text-white p-2.5 rounded font-extrabold text-xs shadow-md transition flex flex-col items-center justify-center gap-0.5 cursor-pointer border border-emerald-600 ring-2 ring-emerald-400/40 animate-pulse";
-        icon.className = "fa-solid fa-circle-check text-xs text-white";
-        label.textContent = "✓ CONVALIDA E INSERISCI (+10 PZ)";
-        subtext.textContent = `Peso OK (${currentWeightG}g) • Clicca per registrare`;
-      }
-    }
-
-    function handleValidateAreaClick() {
-      const btn = document.getElementById('btnValidateScale');
-      if (btn.disabled) {
-        validateAndInsertRecord();
-      }
-    }
-
-    // FASE 2: Convalida su Bilancia (L'INSERIMENTO AVVIENE SOLO QUI, UNA SOLA VOLTA!)
-    function validateAndInsertRecord() {
-      const isWeightOk = currentWeightG >= (TARGET_WEIGHT - TOLERANCE) && currentWeightG <= (TARGET_WEIGHT + TOLERANCE);
-
-      if (!barcodeRead) {
-        playBeep('error');
-        alert("Attenzione: Effettua prima la scansione del codice a barre (Fase 1).");
-        return;
-      }
-
-      if (!isWeightOk) {
-        playBeep('error');
-        alert(`BLOCCO DI SICUREZZA PRODUZIONE!\n\nIl barcode specifica una busta da 10 pezzi (~2.500g).\nIl peso rilevato dalla bilancia è di ${currentWeightG}g (mancano pezzi!).\n\nL'inserimento nella tabella di produzione è BLOCCATO finché il peso non è conforme.`);
-        return;
-      }
-
-      const snStr = String(currentSerial).padStart(3, '0');
-
-      if (scannedSerialsSet.has(snStr)) {
-        playBeep('error');
-        alert("Pacco già registrato! Impossibile duplicare l'inserimento.");
-        return;
-      }
-
-      // Convalida confermata!
-      playBeep('chime');
-      scannedSerialsSet.add(snStr);
-      currentQtyProdotta += PACK_SIZE;
-
-      // Inserisce la riga nella tabella di produzione
-      insertProductionTableRow(selectedColor, selectedSize, PACK_SIZE, currentWeightG, snStr);
-
-      // Aggiorna KPI e Gantt
-      updateTotals();
-
-      // Disabilita immediatamente per bloccare click multipli
-      barcodeRead = false;
-      const btn = document.getElementById('btnValidateScale');
-      btn.disabled = true;
-      btn.className = "w-full bg-gray-100 border border-gray-300 text-gray-500 p-2.5 rounded font-bold text-xs shadow-2xs transition flex flex-col items-center justify-center gap-0.5 cursor-not-allowed";
-      document.getElementById('btnValidateIcon').className = "fa-solid fa-check-double text-xs text-emerald-600";
-      document.getElementById('btnValidateLabel').textContent = `PACCO #P-${snStr} REGISTRATO!`;
-      document.getElementById('btnValidateSubtext').textContent = "+10 capi inseriti • Duplicati bloccati";
-
-      const status = document.getElementById('scannerStatusText');
-      status.textContent = `✓ Inserito pacco #P-${snStr} (+10pz). Preparazione prossimo pacco...`;
-      status.className = "text-[11px] font-mono text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-300";
-
-      // Prepara il prossimo pacco
-      setTimeout(() => {
-        prepareNextPack();
-      }, 3000);
-    }
-
-    function manualInsertOk() {
-      const q = parseInt(document.getElementById('inputQuantita').value) || 10;
-      const col = document.getElementById('selectColore').value;
-      const sz = document.getElementById('selectTaglie').value;
-      
-      currentQtyProdotta += q;
-      insertProductionTableRow(col, sz, q, null);
-      updateTotals();
-      playBeep('success');
-    }
-
-    function insertProductionTableRow(col, sz, q, weight) {
-      const tbody = document.getElementById('tableBodyRows');
-      const now = new Date();
-      const dateStr = "26/10/2026";
-      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      const fullTime = `${dateStr} ${timeStr}`;
-
-      const tr = document.createElement('tr');
-      tr.className = "flash-new-row font-mono text-xs text-gray-800";
-      tr.innerHTML = `
-        <td class="p-1.5 border-r border-gray-200 font-sans font-bold text-emerald-800">${dateStr}</td>
-        <td class="p-1.5 border-r border-gray-200">${fullTime}</td>
-        <td class="p-1.5 border-r border-gray-200">${fullTime}</td>
-        <td class="p-1.5 border-r border-gray-200 text-right font-black text-emerald-700 bg-emerald-100/50">+${q}</td>
-        <td class="p-1.5 border-r border-gray-200">${col}</td>
-        <td class="p-1.5 font-bold">${sz} ${weight ? `<span class="text-[9px] bg-emerald-200 text-emerald-900 px-1 rounded ml-1 font-sans">AUTO (${weight}g)</span>` : ''}</td>
-      `;
-      tbody.insertBefore(tr, tbody.firstChild);
-    }
-
-    function updateTotals() {
-      const diff = TOTAL_ORDER - currentQtyProdotta;
-      document.getElementById('kpiQtyProdotta').textContent = currentQtyProdotta;
-      document.getElementById('kpiQtyDiff').textContent = diff;
-      document.getElementById('ganttQtyDisplay').textContent = currentQtyProdotta;
-    }
-
-    function recalculateGantt() {
-      playBeep('success');
-      alert(`Ricalcolo completato con successo!\nCommessa 26022404_001 su LINEA 1A aggiornata con ${currentQtyProdotta} capi prodotti convalidati.`);
-    }
-
-    // Open the modal by default so the client sees the exact production window right away
-    window.addEventListener('DOMContentLoaded', () => {
-      openProductionModal();
     });
+
+    document.getElementById('sim-tariff-select').addEventListener('change', (e) => {
+      simSelectedTariff = e.target.value;
+      renderSimulator();
+    });
+
+    // Preserve cursor focus cleanly when re-rendering tables during typing
+    function renderSheet1PreserveFocus(el) {
+      const attrs = el.dataset.s1G !== undefined
+        ? `[data-s1-g="${el.dataset.s1G}"][data-s1-f="${el.dataset.s1F}"]`
+        : `[data-s1-const="${el.dataset.s1Const}"]`;
+      const selStart = el.selectionStart;
+      renderSheet1();
+      const next = document.querySelector(attrs);
+      if (next) {
+        next.focus();
+        try { next.setSelectionRange(selStart, selStart); } catch {}
+      }
+    }
+
+    function renderSheet2PreserveFocus(el) {
+      const attrs = el.dataset.s2S !== undefined
+        ? `[data-s2-s="${el.dataset.s2S}"][data-s2-f="${el.dataset.s2F}"]`
+        : `[data-s2-ref="${el.dataset.s2Ref}"]`;
+      const selStart = el.selectionStart;
+      renderSheet2();
+      const next = document.querySelector(attrs);
+      if (next) {
+        next.focus();
+        try { next.setSelectionRange(selStart, selStart); } catch {}
+      }
+    }
+
+    // Tab Switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Labor Mode Switch (Sheet 1)
+    document.querySelectorAll('[data-labor-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-labor-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        stateS1.laborMode = btn.dataset.laborMode;
+        renderSheet1();
+        renderSimulator();
+      });
+    });
+
+    // Toggle Formula Hints
+    document.getElementById('btnToggleFormulas').addEventListener('click', () => {
+      const on = document.body.classList.toggle('show-formulas');
+      document.getElementById('lblToggleFormulas').textContent = on ? 'Nascondi Formule' : 'Mostra Formule';
+    });
+
+    // Reset All
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      stateS1 = JSON.parse(JSON.stringify(DEFAULT_S1));
+      stateS2 = JSON.parse(JSON.stringify(DEFAULT_S2));
+      document.getElementById('s2-finezza').value = stateS2.finezza;
+      document.querySelectorAll('[data-labor-mode]').forEach(b => b.classList.toggle('active', b.dataset.laborMode === DEFAULT_S1.laborMode));
+      renderAll();
+    });
+
+    // Print
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+    // CSV Export
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const s1 = computeSheet1();
+      const s2 = computeSheet2();
+      const lines = [
+        'FOGLIO 1 - KNITTING (PER FINEZZA)',
+        'Voce;F.3;F.7;F.14;Totale/Media',
+        `Macchine;${s1.results.map(r => r.macchine).join(';')};${s1.totals.macchine}`,
+        `Ore lavorate;${s1.results.map(r => r.oreLavorate.toFixed(2)).join(';')};${s1.totals.oreLavorate.toFixed(2)}`,
+        `Costo Ammortamento;${s1.results.map(r => r.costoAmm.toFixed(2)).join(';')};${s1.totals.costoAmm.toFixed(2)}`,
+        `Totale Addetti;${s1.results.map(r => r.totaleAddetti.toFixed(2)).join(';')};${s1.totals.totaleAddetti.toFixed(2)}`,
+        `Costo Personale;${s1.results.map(r => r.costoPersonale.toFixed(2)).join(';')};${s1.totals.costoPersonale.toFixed(2)}`,
+        `Costo Personale Italiano;${s1.results.map(r => r.costoPersItaliano.toFixed(2)).join(';')};${s1.totals.costoPersItaliano.toFixed(2)}`,
+        `Totale Costi Industriali;${s1.results.map(r => r.totaleCostiInd.toFixed(2)).join(';')};${s1.totals.totaleCostiInd.toFixed(2)}`,
+        `Costo Energia Elettrica;${s1.results.map(r => r.costoEnergia.toFixed(2)).join(';')};${s1.totals.costoEnergia.toFixed(2)}`,
+        `Costo Gas;${s1.results.map(r => r.costoGas.toFixed(2)).join(';')};${s1.totals.costoGas.toFixed(2)}`,
+        `TOTALE COSTO;${s1.results.map(r => r.totaleCosto.toFixed(2)).join(';')};${s1.totals.totaleCosto.toFixed(2)}`,
+        `TARIFFA ORARIA (EUR/h);${s1.results.map(r => r.tariffaH.toFixed(4)).join(';')};${s1.totals.tariffaH.toFixed(4)}`,
+        '',
+        `FOGLIO 2 - KNITTING (2) - FASE TESSITURA (FINEZZA ${stateS2.finezza})`,
+        'Voce;Budget - STD;Listino 1;Listino 2',
+        `Giorni settimana;${s2.map(x => x.giorniSett).join(';')}`,
+        `Giorni lavorativi;${s2.map(x => x.giorniLav).join(';')}`,
+        `Ore lavorate;${s2.map(x => x.oreLavorate.toFixed(2)).join(';')}`,
+        `Costo Ammortamento;${s2.map(x => x.costoAmm.toFixed(2)).join(';')}`,
+        `Totale Addetti;${s2.map(x => x.totaleAddetti.toFixed(4)).join(';')}`,
+        `Costo Personale;${s2.map(x => x.costoPersonale.toFixed(2)).join(';')}`,
+        `Costo Personale Distaccato;${s2.map(x => x.costoDistaccato.toFixed(2)).join(';')}`,
+        `Totale Altri Costi Industriali;${s2.map(x => x.totAltriCostiInd.toFixed(2)).join(';')}`,
+        `Costo Energia Elettrica;${s2.map(x => x.costoEnergia.toFixed(2)).join(';')}`,
+        `Costo Gas;${s2.map(x => x.costoGas.toFixed(2)).join(';')}`,
+        `TOTALE COSTI INDUSTRIALI;${s2.map(x => x.totaleCostiInd.toFixed(2)).join(';')}`,
+        `COSTO / H (EUR/h);${s2.map(x => x.costoH.toFixed(4)).join(';')}`
+      ];
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'calcolo_tariffa_tessitura_report.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Initial Render
+    renderAll();
   </script>
 </body>
 </html>
