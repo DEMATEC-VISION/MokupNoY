@@ -281,6 +281,216 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .kpi-card.clickable {
+      cursor: pointer;
+    }
+
+    .kpi-card.clickable:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy-700);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-card.selected-ring {
+      border-color: var(--navy-900);
+      box-shadow: 0 0 0 2px rgba(15, 35, 66, 0.16), var(--shadow-sm);
+    }
+
+    .gauge-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .gauge-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gauge-btn {
+      border: 1px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .gauge-btn:hover {
+      border-color: var(--navy-700);
+      color: var(--navy-900);
+      background: var(--navy-50);
+    }
+
+    .gauge-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+      box-shadow: 0 2px 6px rgba(15, 35, 66, 0.22);
+    }
+
+    .gauge-btn .g-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.78;
+    }
+
+    .stat-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-mini-tile {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .stat-mini-tile .lbl {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-mini-tile .val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-top: 2px;
+    }
+
+    .stat-mini-tile .sub {
+      font-size: 0.72rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .mix-row-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin: -4px -8px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .mix-row-btn:hover {
+      background: var(--navy-50);
+      border-color: #d5e2f4;
+    }
+
+    .btn-primary-nav {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+      box-shadow: 0 2px 6px rgba(15, 35, 66, 0.18);
+    }
+
+    .btn-primary-nav:hover {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+    }
+
+    .input-sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .input-section-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-section-card.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .input-rows {
+      padding: 6px 18px 14px;
+      display: grid;
+      gap: 0;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 0.84rem;
+    }
+
+    .input-row:last-child {
+      border-bottom: none;
+    }
+
+    .input-row.calc-subtotal {
+      background: #f4f7fb;
+      margin: 6px -18px -14px;
+      padding: 11px 18px;
+      border-top: 1px solid #cbd5e1;
+      border-bottom: none;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .input-row-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .input-row-label-main {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--slate-800, #1f2937);
+      font-weight: 500;
+    }
+
+    .input-row.calc-subtotal .input-row-label-main {
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    @media (max-width: 980px) {
+      .input-sections-grid { grid-template-columns: 1fr; }
+    }
+
     .kpi-card.featured {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
       color: var(--white);
@@ -892,12 +1102,10 @@
   <nav class="nav-wrap" aria-label="Fogli di calcolo">
     <div class="nav-tabs">
       <button class="tab-btn active" data-tab="sheet1">
-        <span>Standard 1 — Tariffe per Finezza</span>
-        <span class="tab-badge">Knitting · F.3 · F.7 · F.14</span>
+        <span>Tariffe per Finezza</span>
       </button>
       <button class="tab-btn" data-tab="sheet2">
-        <span>Standard 2 — Budget &amp; Listini</span>
-        <span class="tab-badge">Knitting (2) · Budget · Listino 1 · Listino 2</span>
+        <span>Budget e Listini</span>
       </button>
       <button class="tab-btn" data-tab="simulator">
         <span>Simulatore Preventivo &amp; Confronto</span>
@@ -907,39 +1115,51 @@
   </nav>
 
   <main class="container">
-    <!-- ==================== TAB 1: SHEET 1 (KNITTING) ==================== -->
+    <!-- ==================== TAB 1: SHEET 1 (KNITTING DASHBOARD) ==================== -->
     <section class="tab-panel active" id="panel-sheet1">
+      <!-- Interactive Fineness Selector Bar -->
+      <div class="gauge-filter-bar no-print">
+        <div class="gauge-pills" role="group" aria-label="Selezione Finezza" id="s1-gauge-filter">
+          <button class="gauge-btn active" data-s1-filter="ALL">
+            <span>Tutte le Finezze</span>
+            <span class="g-sub">F.3 · F.7 · F.14</span>
+          </button>
+          <button class="gauge-btn" data-s1-filter="F3">
+            <span>F.3</span>
+            <span class="g-sub">Finezza 3</span>
+          </button>
+          <button class="gauge-btn" data-s1-filter="F7">
+            <span>F.7</span>
+            <span class="g-sub">Finezza 7</span>
+          </button>
+          <button class="gauge-btn" data-s1-filter="F14">
+            <span>F.14</span>
+            <span class="g-sub">Finezza 14</span>
+          </button>
+        </div>
+
+        <div class="control-group">
+          <div class="switch-pill" role="group" aria-label="Modalità costo personale">
+            <button class="switch-opt active" data-labor-mode="calculated">Calcolato</button>
+            <button class="switch-opt" data-labor-mode="excel">Fisso Excel</button>
+          </div>
+          <button type="button" class="btn btn-primary-nav" id="btnOpenS1Input">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span id="lblOpenS1Input">Inserimento Dati</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
       <div class="kpi-grid" id="s1-kpis"></div>
 
-      <!-- Controls -->
-      <div class="control-bar no-print">
-        <div class="control-group">
-          <span style="font-size:0.8rem;font-weight:700;color:var(--navy-900);">Modalità Costo Personale (Riga 23):</span>
-          <div class="switch-pill" role="group" aria-label="Modalità costo personale">
-            <button class="switch-opt active" data-labor-mode="calculated">Calcolato (Addetti × Costo Annuo)</button>
-            <button class="switch-opt" data-labor-mode="excel">Fisso Excel (€11.000 / finezza)</button>
-          </div>
-        </div>
-        <div class="control-group" style="font-size:0.77rem;color:var(--slate-600);">
-          <span class="cls-badge cls-F">F</span> Costo Fisso &nbsp;
-          <span class="cls-badge cls-V">V</span> Variabile &nbsp;
-          <span class="cls-badge cls-FV">FV</span> Fisso / Variabile &nbsp;·&nbsp;
-          <span style="color:var(--navy-700);font-weight:600;">Celle azzurre modificabili in tempo reale</span>
-        </div>
-      </div>
-
-      <div class="info-banner" id="s1-labor-banner" style="display:none;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <div id="s1-labor-banner-text"></div>
-      </div>
-
-      <!-- Visual Charts Row -->
+      <!-- Dashboard Analytics Row -->
       <div class="analytics-grid">
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">Composizione Costo Orario (€/h) per Finezza</div>
-              <div class="card-subtitle">Incidenza percentuale e valore orario delle 6 macro-voci di costo</div>
+              <div class="card-title" id="s1-left-title">Composizione Costo Orario (€/h) per Finezza</div>
+              <div class="card-subtitle" id="s1-left-sub">Incidenza percentuale e valore orario delle 6 macro-voci di costo</div>
             </div>
           </div>
           <div class="card-body">
@@ -951,8 +1171,8 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">Ripartizione Parco Macchine &amp; Costi Stabilimento</div>
-              <div class="card-subtitle">Distribuzione su 210 macchine complessive (F.3 + F.7 + F.14)</div>
+              <div class="card-title" id="s1-right-title">Ripartizione Parco Macchine &amp; Costi Stabilimento</div>
+              <div class="card-subtitle" id="s1-right-sub">Distribuzione su 210 macchine complessive — clicca una finezza per filtrare</div>
             </div>
           </div>
           <div class="card-body">
@@ -960,138 +1180,152 @@
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Main Table Sheet 1 -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">CALCOLO COSTO TESSITURA — Tabella Completa (Foglio "Knitting")</div>
-            <div class="card-subtitle">Tutti i parametri operativi, organici, ammortamenti, costi industriali ed energetici replicati fedelmente dalle formule del foglio Excel</div>
+    <!-- ==================== SUB-PAGE: INSERIMENTO DATI PER FINEZZA ==================== -->
+    <section class="tab-panel" id="panel-sheet1-input">
+      <div class="gauge-filter-bar no-print">
+        <div class="control-group">
+          <button type="button" class="btn btn-outline" id="btnBackToS1Dashboard">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Torna alla Dashboard
+          </button>
+          <div class="gauge-pills" role="group" aria-label="Seleziona Finezza da modificare" id="s1-input-gauge-filter">
+            <button class="gauge-btn active" data-s1-input-gauge="F3">
+              <span>F.3</span>
+              <span class="g-sub">Finezza 3</span>
+            </button>
+            <button class="gauge-btn" data-s1-input-gauge="F7">
+              <span>F.7</span>
+              <span class="g-sub">Finezza 7</span>
+            </button>
+            <button class="gauge-btn" data-s1-input-gauge="F14">
+              <span>F.14</span>
+              <span class="g-sub">Finezza 14</span>
+            </button>
           </div>
         </div>
-        <div class="table-wrap">
-          <table class="cost-table" id="s1-table">
-            <thead>
-              <tr>
-                <th class="center" style="width:52px;">Tipo</th>
-                <th class="left" style="min-width:290px;">Voce di Costo / Parametro</th>
-                <th style="width:150px;">F.3 (Finezza 3)</th>
-                <th style="width:150px;">F.7 (Finezza 7)</th>
-                <th style="width:150px;">F.14 (Finezza 14)</th>
-                <th style="width:160px;background:var(--navy-950);">Totale / Media</th>
-              </tr>
-            </thead>
-            <tbody id="s1-tbody"></tbody>
-          </table>
+
+        <div class="control-group">
+          <span style="font-size:0.76rem;font-weight:700;color:var(--slate-600);">Personale:</span>
+          <div class="switch-pill" role="group" aria-label="Modalità costo personale">
+            <button class="switch-opt active" data-labor-mode="calculated">Calcolato</button>
+            <button class="switch-opt" data-labor-mode="excel">Fisso Excel</button>
+          </div>
         </div>
       </div>
 
-      <!-- Underlying Formula Constants (Collapsible) -->
+      <!-- Live Summary Strip for the Active Fineness -->
+      <div class="kpi-grid" id="s1-input-summary"></div>
+
+      <!-- Single-Fineness Input & Calculation Cards -->
+      <div class="input-sections-grid" id="s1-input-sections"></div>
+
+      <!-- Shared Pool Constants (Optional Collapsible) -->
       <details class="panel-details no-print">
         <summary>
-          <span>Parametri Base di Ripartizione &amp; Costanti di Formula (Pool 210 Macchine / Base 56 Macchine)</span>
-          <span style="font-size:0.76rem;color:var(--slate-500);font-weight:500;">Clicca per modificare i driver di ripartizione ▼</span>
+          <span>Parametri Base di Ripartizione Impianto (Pool 210 / Base 56 Macchine)</span>
+          <span style="font-size:0.76rem;color:var(--slate-500);font-weight:500;">Clicca per modificare le costanti di ripartizione ▼</span>
         </summary>
         <div class="details-body">
-          <p style="font-size:0.8rem;color:var(--slate-600);margin-bottom:14px;">
-            Nel foglio Excel <strong>Knitting</strong>, diversi costi di reparto e struttura sono ripartiti proporzionalmente al numero di macchine usando due basi: <strong>210 macchine</strong> (parco totale F.3+F.7+F.14) e <strong>56 macchine</strong> (modulo impianto di riferimento). Modificando questi valori, la tabella sopra si aggiorna in tempo reale.
-          </p>
           <div class="constants-grid" id="s1-constants-grid"></div>
-        </div>
-      </details>
-
-      <!-- Technical Audit Note (Hidden Columns C-E) -->
-      <details class="panel-details no-print">
-        <summary>
-          <span>Note Tecniche di Verifica del File Originale (Colonne Nascoste C–E &amp; Riga 23)</span>
-          <span style="font-size:0.76rem;color:var(--slate-500);font-weight:500;">Dettagli audit foglio Excel ▼</span>
-        </summary>
-        <div class="details-body" style="font-size:0.82rem;color:var(--slate-700);display:grid;gap:10px;">
-          <div>
-            <strong>1. Colonne nascoste C, D, E nel foglio "Knitting":</strong> Il file originale contiene tre colonne nascoste (56 macchine, €59.400 valore macchina, €350.000 impianto, 16 addetti diretti, €9.660 / €6.473,54 costo addetto, €100.000 personale italiano) con errori <code>#REF!</code> nella cella <code>TARIFFA h</code> (C40:E40) e <code>0</code> in <code>Costo Ammortamento</code>. I valori operativi sono nelle colonne visibili <strong>F (F.3), G (F.7) e H (F.14)</strong>, dove <code>€59.400 / 8 = €7.425</code> e <code>€350.000 / 56 = €6.250</code>.
-          </div>
-          <div>
-            <strong>2. Riga 23 — COSTO PERSONALE:</strong> Nel foglio originale, le celle <code>F23:H23</code> contengono il valore fisso digitato manualmente <strong>€11.000</strong> anziché una formula legata al <em>Totale Addetti</em> (R20) e ai <em>Costi annui</em> (R21–R22). L'applicazione riproduce fedelmente il valore Excel (€11.000) come impostazione predefinita, offrendo il selettore in alto per simulare l'impatto del calcolo completo da organico.
-          </div>
-          <div>
-            <strong>3. Saturazione e Resa (R7, R9):</strong> In <code>F7</code> è presente <code>=50%+50%</code> (=100%) e in <code>G7</code> <code>=84%+16%</code> (=100%). La cella <code>% resa</code> (R9, <code>=90%+10%</code>) è visualizzata come parametro di riferimento ma non moltiplicata nella formula <code>Ore lavorate</code> del Foglio 1 (mentre viene applicata esplicitamente nel Foglio 2).
-          </div>
         </div>
       </details>
     </section>
 
-    <!-- ==================== TAB 2: SHEET 2 (KNITTING 2) ==================== -->
+    <!-- ==================== TAB 2: BUDGET E LISTINI (BY FINENESS x 3 TARIFFS) ==================== -->
     <section class="tab-panel" id="panel-sheet2">
-      <div class="kpi-grid cols-3" id="s2-kpis"></div>
-
-      <!-- Reference Data Bar (Col C) -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Dati di Riferimento Impianto (Colonna C — "dati di rif.")</div>
-            <div class="card-subtitle">Costanti strutturali condivise tra Budget - STD, Listino 1 e Listino 2 · Finezza analizzata: <input type="text" id="s2-finezza" class="cell-input" style="width:54px;text-align:center;display:inline-block;margin-left:4px;" value="3" /></div>
-          </div>
+      <!-- Fineness Selector Bar -->
+      <div class="gauge-filter-bar no-print">
+        <div class="gauge-pills" role="group" aria-label="Selezione Finezza Budget e Listini" id="s2-gauge-filter">
+          <button class="gauge-btn active" data-s2-gauge="F3">
+            <span>F.3</span>
+            <span class="g-sub">Finezza 3</span>
+          </button>
+          <button class="gauge-btn" data-s2-gauge="F7">
+            <span>F.7</span>
+            <span class="g-sub">Finezza 7</span>
+          </button>
+          <button class="gauge-btn" data-s2-gauge="F14">
+            <span>F.14</span>
+            <span class="g-sub">Finezza 14</span>
+          </button>
+          <button class="gauge-btn" data-s2-gauge="ALL">
+            <span>Riepilogo Tutte</span>
+            <span class="g-sub">Matrice 3×3</span>
+          </button>
         </div>
-        <div class="card-body">
-          <div class="ref-grid" id="s2-ref-grid"></div>
-        </div>
-      </div>
-
-      <!-- Sheet 2 Visuals -->
-      <div class="analytics-grid">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Struttura Costi Annuali — Budget vs Listino 1 vs Listino 2</div>
-              <div class="card-subtitle">Confronto delle 6 categorie di costo industriale e della tariffa oraria risultante</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div id="s2-chart-bars"></div>
-            <div class="legend-row" id="s2-chart-legend"></div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Sensibilità Tariffa Oraria (€/h) vs Saturazione Impianto</div>
-              <div class="card-subtitle">Andamento del costo orario al variare della % saturazione (dal 60% al 100%)</div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div id="s2-chart-sensitivity"></div>
-          </div>
+        <div style="font-size:0.78rem;color:var(--slate-600);font-weight:600;">
+          3 Tariffe per Finezza: <span style="color:var(--navy-900);">Budget - STD · Listino 1 · Listino 2</span>
         </div>
       </div>
 
-      <!-- Sheet 2 Full Table -->
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">CALCOLO COSTO FASE - TESSITURA — Tabella Input &amp; Output (Foglio "Knitting (2)")</div>
-            <div class="card-subtitle">Parametri di input modificabili a sinistra e risultati calcolati in tempo reale a destra per i 3 scenari</div>
+      <!-- 3x3 All-Fineness Overview Matrix (shown when "Riepilogo Tutte" is selected) -->
+      <div id="s2-overview-wrap" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Riepilogo Tariffe Orarie — Tutte le Finezze × Tutti i Listini</div>
+              <div class="card-subtitle">Confronto completo F.3, F.7 e F.14 per Budget - STD, Listino 1 e Listino 2 · clicca una riga per modificare i dati di input</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="cost-table" id="s2-matrix-table">
+              <thead>
+                <tr>
+                  <th class="left" style="min-width:170px;">Finezza</th>
+                  <th>Macchine</th>
+                  <th>Budget - STD (€/h)</th>
+                  <th>Listino 1 (€/h)</th>
+                  <th>Listino 2 (€/h)</th>
+                  <th>Costo Annuo Budget</th>
+                  <th class="center">Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="s2-matrix-tbody"></tbody>
+            </table>
           </div>
         </div>
-        <div class="table-wrap">
-          <table class="cost-table" id="s2-table">
-            <thead>
-              <tr>
-                <th rowspan="2" class="left" style="min-width:270px;">Voce / Parametro</th>
-                <th colspan="3" class="sub-group">Dati di Input (Scenari)</th>
-                <th colspan="3" class="sub-group" style="background:var(--navy-950);">Dati di Output Calcolati</th>
-              </tr>
-              <tr>
-                <th style="width:105px;">Budget - STD</th>
-                <th style="width:105px;">Listino 1</th>
-                <th style="width:105px;">Listino 2</th>
-                <th style="width:128px;background:var(--navy-950);">Budget - STD</th>
-                <th style="width:128px;background:var(--navy-950);">Listino 1</th>
-                <th style="width:128px;background:var(--navy-950);">Listino 2</th>
-              </tr>
-            </thead>
-            <tbody id="s2-tbody"></tbody>
-          </table>
+      </div>
+
+      <!-- Single-Fineness View (KPIs + Ref Constants + 3-Tariff Input Grid) -->
+      <div id="s2-detail-wrap">
+        <div class="kpi-grid cols-3" id="s2-kpis"></div>
+
+        <!-- Reference Data Bar for Selected Fineness -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="s2-ref-title">Dati di Riferimento Impianto — Finezza F.3</div>
+              <div class="card-subtitle">Costanti strutturali condivise tra Budget - STD, Listino 1 e Listino 2 per questa finezza</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="ref-grid" id="s2-ref-grid"></div>
+          </div>
+        </div>
+
+        <!-- Focused 3-Tariff Input & Result Grid (No redundant Output table) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="s2-table-title">Calcolo Costo Fase Tessitura — Inserimento Dati (Finezza F.3)</div>
+              <div class="card-subtitle">Modifica i parametri per Budget - STD, Listino 1 e Listino 2 — i totali e la tariffa oraria si aggiornano in tempo reale</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="cost-table" id="s2-table">
+              <thead>
+                <tr>
+                  <th class="left" style="min-width:300px;">Parametro / Voce di Costo</th>
+                  <th style="width:175px;">Budget - STD</th>
+                  <th style="width:175px;">Listino 1</th>
+                  <th style="width:175px;">Listino 2</th>
+                </tr>
+              </thead>
+              <tbody id="s2-tbody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -1250,22 +1484,13 @@
       ]
     };
 
-    const DEFAULT_S2 = {
-      finezza: '3',
-      ref: {
-        macchineRif: 52,         // C13
-        prezzoMacchina: 55000,   // C14
-        ammImpianto: 6250,       // C15
-        maggSquadra6gg: 1.14,    // C19
-        capiOraFilato: 1.2,      // C29
-        mqStd: 1500              // C33
-      },
-      scenarios: [
+    function makeDefaultS2Scenarios(macchine, macchinePerAddetto) {
+      return [
         {
           id: 'budget', name: 'Budget - STD',
           oreTurno: 6, turni: 4, giorniSett: 6, saturazionePct: 95,
-          giorniLav: 282, resaPct: 95, macchine: 14, anniAmm: 8,
-          macchinePerAddetto: 14, jollyBase: 2, addettiIndiretti: 5, assenteismoPct: 3,
+          giorniLav: 282, resaPct: 95, macchine, anniAmm: 8,
+          macchinePerAddetto, jollyBase: 2, addettiIndiretti: 5, assenteismoPct: 3,
           costoDiretto: 9660, costoIndiretto: 9660, costoItaliano: 50000,
           matFilatoEurCapo: 0.05, matManutEurMacchG: 5, manutEurMacchG: 3,
           altriCostiIndEurG: 100, affittoEurMqMese: 3, costiVari: 0,
@@ -1274,8 +1499,8 @@
         {
           id: 'listino1', name: 'Listino 1',
           oreTurno: 6, turni: 4, giorniSett: 6, saturazionePct: 95,
-          giorniLav: 280, resaPct: 95, macchine: 14, anniAmm: 8,
-          macchinePerAddetto: 14, jollyBase: 2, addettiIndiretti: 5, assenteismoPct: 3,
+          giorniLav: 280, resaPct: 95, macchine, anniAmm: 8,
+          macchinePerAddetto, jollyBase: 2, addettiIndiretti: 5, assenteismoPct: 3,
           costoDiretto: 9660, costoIndiretto: 9660, costoItaliano: 50000,
           matFilatoEurCapo: 0.05, matManutEurMacchG: 5, manutEurMacchG: 3,
           altriCostiIndEurG: 100, affittoEurMqMese: 3, costiVari: 0,
@@ -1284,13 +1509,30 @@
         {
           id: 'listino2', name: 'Listino 2',
           oreTurno: 6, turni: 4, giorniSett: 5, saturazionePct: 95,
-          giorniLav: 262, resaPct: 95, macchine: 14, anniAmm: 8,
-          macchinePerAddetto: 14, jollyBase: 2, addettiIndiretti: 5, assenteismoPct: 3,
+          giorniLav: 262, resaPct: 95, macchine, anniAmm: 8,
+          macchinePerAddetto, jollyBase: 2, addettiIndiretti: 5, assenteismoPct: 3,
           costoDiretto: 9660, costoIndiretto: 9660, costoItaliano: 50000,
           matFilatoEurCapo: 0.05, matManutEurMacchG: 5, manutEurMacchG: 3,
           altriCostiIndEurG: 100, affittoEurMqMese: 3, costiVari: 0,
           kwhMacchina: 1.1, eurKwh: 0.15, gasM3MqG: 0.08, eurM3Gas: 0.4
         }
+      ];
+    }
+
+    const DEFAULT_S2_REF = {
+      macchineRif: 52,         // C13
+      prezzoMacchina: 55000,   // C14
+      ammImpianto: 6250,       // C15
+      maggSquadra6gg: 1.14,    // C19
+      capiOraFilato: 1.2,      // C29
+      mqStd: 1500              // C33
+    };
+
+    const DEFAULT_S2 = {
+      gauges: [
+        { id: 'F3', name: 'F.3', label: 'Finezza 3', ref: { ...DEFAULT_S2_REF }, scenarios: makeDefaultS2Scenarios(14, 14) },
+        { id: 'F7', name: 'F.7', label: 'Finezza 7', ref: { ...DEFAULT_S2_REF }, scenarios: makeDefaultS2Scenarios(23, 12) },
+        { id: 'F14', name: 'F.14', label: 'Finezza 14', ref: { ...DEFAULT_S2_REF }, scenarios: makeDefaultS2Scenarios(173, 14) }
       ]
     };
 
@@ -1305,7 +1547,10 @@
 
     let stateS1 = JSON.parse(JSON.stringify(DEFAULT_S1));
     let stateS2 = JSON.parse(JSON.stringify(DEFAULT_S2));
-    let simSelectedTariff = 's2:budget';
+    let selectedS1Gauge = 'ALL'; // 'ALL' | 'F3' | 'F7' | 'F14'
+    let selectedS1InputGauge = 'F3'; // 'F3' | 'F7' | 'F14'
+    let selectedS2Gauge = 'F3'; // 'F3' | 'F7' | 'F14' | 'ALL'
+    let simSelectedTariff = 's2:F3:budget';
 
     // =========================================================================
     // 2. FORMATTING HELPERS (Italian Locale)
@@ -1445,7 +1690,13 @@
     }
 
     function computeSheet2() {
-      return stateS2.scenarios.map(s => computeSheet2Scenario(s, stateS2.ref));
+      return stateS2.gauges.map(g => ({
+        id: g.id,
+        name: g.name,
+        label: g.label,
+        ref: g.ref,
+        scenarios: g.scenarios.map(s => computeSheet2Scenario(s, g.ref))
+      }));
     }
 
     // =========================================================================
@@ -1509,12 +1760,12 @@
       const totalMach = totals.macchine || 1;
       const totalCost = totals.totaleCosto || 1;
 
-      let html = `<div style="display:grid;gap:14px;">`;
+      let html = `<div style="display:grid;gap:12px;">`;
       results.forEach((r, i) => {
         const machPct = (r.macchine / totalMach) * 100;
         const costPct = (r.totaleCosto / totalCost) * 100;
         html += `
-          <div>
+          <button type="button" class="mix-row-btn" data-s1-filter="${r.id}" title="Clicca per visualizzare solo ${r.label}">
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
               <div>
                 <span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${colors[i]};margin-right:6px;"></span>
@@ -1526,7 +1777,7 @@
             <div style="height:10px;background:#eef2f7;border-radius:999px;overflow:hidden;">
               <div style="height:100%;width:${costPct.toFixed(1)}%;background:${colors[i]};border-radius:999px;"></div>
             </div>
-          </div>`;
+          </button>`;
       });
 
       // Fixed vs FV summary strip
@@ -1552,243 +1803,399 @@
       document.getElementById('s1-chart-mix').innerHTML = html;
     }
 
-    function renderSheet2SensitivityChart() {
-      const satPoints = [60, 70, 80, 85, 90, 95, 100];
-      const colors = ['#0f2342', '#0284c7', '#e11d48'];
-      const series = stateS2.scenarios.map((s, idx) => ({
-        name: s.name,
-        color: colors[idx],
-        currentSat: s.saturazionePct,
-        points: satPoints.map(sat => ({
-          sat,
-          rate: computeSheet2Scenario(s, stateS2.ref, sat).costoH
-        }))
-      }));
+    function renderSheet1SingleGaugeBreakdown(r, totals) {
+      const items = [
+        { label: 'Ammortamenti Macchine & Impianto', cls: 'F', val: r.costoAmm, color: COST_COLORS.amm },
+        { label: stateS1.laborMode === 'excel' ? 'Costo Personale (Fisso Excel)' : 'Costo Personale (Organico)', cls: 'FV', val: r.costoPersonale, color: COST_COLORS.pers },
+        { label: 'Personale Italiano', cls: 'F', val: r.costoPersItaliano, color: COST_COLORS.persIta },
+        { label: 'Costi Industriali, Ricambi & Affitto', cls: 'FV', val: r.totaleCostiInd, color: COST_COLORS.ind },
+        { label: 'Energia Elettrica', cls: 'FV', val: r.costoEnergia, color: COST_COLORS.elec },
+        { label: 'Gas', cls: 'F', val: r.costoGas, color: COST_COLORS.gas }
+      ];
+      const tot = r.totaleCosto || 1;
+      const hrs = r.oreLavorate || 1;
 
-      const allRates = series.flatMap(s => s.points.map(p => p.rate));
-      const minY = Math.floor(Math.min(...allRates) * 2) / 2 - 0.25;
-      const maxY = Math.ceil(Math.max(...allRates) * 2) / 2 + 0.25;
+      const leftHtml = `<div style="display:grid;gap:12px;">` + items.map(it => {
+        const pct = (it.val / tot) * 100;
+        const rate = it.val / hrs;
+        return `
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span class="cls-badge cls-${it.cls}">${it.cls}</span>
+                <span style="font-size:0.84rem;font-weight:600;color:var(--navy-900);">${it.label}</span>
+              </div>
+              <div class="num" style="font-size:0.83rem;white-space:nowrap;">
+                <strong style="color:var(--navy-900);">${fmtEur2(rate)}/h</strong>
+                <span style="color:var(--slate-500);margin-left:6px;">${fmtEur0(it.val)} (${fmtDec1(pct)}%)</span>
+              </div>
+            </div>
+            <div style="height:10px;background:#eef2f7;border-radius:999px;overflow:hidden;">
+              <div style="height:100%;width:${Math.max(1.2, pct).toFixed(1)}%;background:${it.color};border-radius:999px;"></div>
+            </div>
+          </div>`;
+      }).join('') + `</div>`;
 
-      const W = 440, H = 200, padL = 48, padR = 16, padT = 14, padB = 30;
-      const xPos = (sat) => padL + ((sat - 60) / 40) * (W - padL - padR);
-      const yPos = (rate) => padT + (1 - (rate - minY) / (maxY - minY || 1)) * (H - padT - padB);
+      document.getElementById('s1-chart-stacked').innerHTML = leftHtml;
+      document.getElementById('s1-chart-legend').innerHTML =
+        `<span class="legend-item"><span class="cls-badge cls-F">F</span> Costo Fisso</span>` +
+        `<span class="legend-item"><span class="cls-badge cls-FV">FV</span> Fisso / Variabile</span>`;
 
-      let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">`;
+      // Right panel: F vs FV + Operational Snapshot for this single fineness
+      const fissi = r.costoAmm + r.costoPersItaliano + r.costoGas;
+      const fv = r.costoPersonale + r.totaleCostiInd + r.costoEnergia;
+      const fissiPct = (fissi / tot) * 100;
+      const fvPct = (fv / tot) * 100;
+      const machShare = (r.macchine / (totals.macchine || 1)) * 100;
+      const kwhYear = r.kwhPerMacchina * r.oreLavorate;
 
-      // Horizontal gridlines
-      const steps = 4;
-      for (let i = 0; i <= steps; i++) {
-        const val = minY + (i / steps) * (maxY - minY);
-        const y = yPos(val);
-        svg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e5e7eb" stroke-dasharray="3,3"/>`;
-        svg += `<text x="${padL - 7}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#6b7280">€${val.toFixed(2)}</text>`;
-      }
-
-      // X labels
-      satPoints.forEach(sat => {
-        const x = xPos(sat);
-        svg += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#6b7280">${sat}%</text>`;
-      });
-
-      // Lines
-      series.forEach(s => {
-        const d = s.points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xPos(p.sat).toFixed(1)} ${yPos(p.rate).toFixed(1)}`).join(' ');
-        svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.4"/>`;
-        s.points.forEach(p => {
-          const isCur = Math.abs(p.sat - s.currentSat) < 0.5;
-          svg += `<circle cx="${xPos(p.sat).toFixed(1)}" cy="${yPos(p.rate).toFixed(1)}" r="${isCur ? 4.5 : 2.8}" fill="${isCur ? '#ffffff' : s.color}" stroke="${s.color}" stroke-width="${isCur ? 2.5 : 1}">
-            <title>${s.name} @ ${p.sat}% saturazione: € ${fmtDec2(p.rate)}/h</title>
-          </circle>`;
-        });
-      });
-
-      svg += `</svg>`;
-      svg += `<div class="legend-row" style="margin-top:8px;">` +
-        series.map(s => `<span class="legend-item"><span class="legend-dot" style="background:${s.color}"></span>${s.name}</span>`).join('') +
-        `</div>`;
-
-      document.getElementById('s2-chart-sensitivity').innerHTML = svg;
+      document.getElementById('s1-chart-mix').innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:12px 14px;">
+            <div style="font-size:0.72rem;font-weight:700;color:#1e40af;text-transform:uppercase;">Costi Fissi (F)</div>
+            <div class="num" style="font-size:1.15rem;font-weight:800;color:#1e3a8a;margin-top:2px;">${fmtEur0(fissi)}</div>
+            <div class="num" style="font-size:0.75rem;color:#2563eb;margin-top:2px;">${fmtEur2(fissi / hrs)}/h · ${fmtDec1(fissiPct)}%</div>
+          </div>
+          <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:12px 14px;">
+            <div style="font-size:0.72rem;font-weight:700;color:#92400e;text-transform:uppercase;">Fissi / Variabili (FV)</div>
+            <div class="num" style="font-size:1.15rem;font-weight:800;color:#78350f;margin-top:2px;">${fmtEur0(fv)}</div>
+            <div class="num" style="font-size:0.75rem;color:#b45309;margin-top:2px;">${fmtEur2(fv / hrs)}/h · ${fmtDec1(fvPct)}%</div>
+          </div>
+        </div>
+        <div class="stat-mini-grid">
+          <div class="stat-mini-tile">
+            <div class="lbl">Organico Dedicato</div>
+            <div class="val num">${fmtDec2(r.totaleAddetti)} addetti</div>
+            <div class="sub">${fmtDec1(r.addettiDiretti)} dir · ${fmtDec1(r.addettiJolly)} jolly · ${fmtDec1(r.addettiIndiretti)} ind · ${fmtDec1(r.assenteismo)} ass.</div>
+          </div>
+          <div class="stat-mini-tile">
+            <div class="lbl">Quota Stabilimento</div>
+            <div class="val num">${fmtInt(r.macchine)} / ${fmtInt(totals.macchine)} macch.</div>
+            <div class="sub">${fmtDec1(machShare)}% del parco · ${fmtInt(r.macchinePerAddetto)} macch./addetto</div>
+          </div>
+          <div class="stat-mini-tile">
+            <div class="lbl">Regime Operativo</div>
+            <div class="val num">${fmtInt(r.oreGiorno)} h/g × ${fmtInt(r.giorni)} gg</div>
+            <div class="sub">${fmtInt(r.turni)} turni da ${fmtInt(r.oreTurno)} h · ${fmtPct(r.saturazionePct)} saturazione</div>
+          </div>
+          <div class="stat-mini-tile">
+            <div class="lbl">Consumo Energia</div>
+            <div class="val num">${fmtInt(kwhYear)} kWh</div>
+            <div class="sub">${fmtDec1(r.kwhPerMacchina)} kWh/m · € ${fmtDec3(r.eurKwh)}/kWh</div>
+          </div>
+        </div>`;
     }
 
     // =========================================================================
-    // 5. RENDER SHEET 1
+    // 5. RENDER SHEET 1 (EXECUTIVE DASHBOARD WITH FINENESS FILTER)
     // =========================================================================
     function renderSheet1() {
       const { results, totals } = computeSheet1();
 
-      // KPIs
-      const kpiHtml = results.map((r) => `
-        <div class="kpi-card">
+      // Sync active state on filter buttons
+      document.querySelectorAll('#s1-gauge-filter [data-s1-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.s1Filter === selectedS1Gauge);
+      });
+
+      const selected = selectedS1Gauge === 'ALL'
+        ? null
+        : results.find(r => r.id === selectedS1Gauge);
+
+      // Update contextual button label
+      const openBtnLbl = document.getElementById('lblOpenS1Input');
+      if (openBtnLbl) {
+        openBtnLbl.textContent = selected ? `Inserimento Dati ${selected.name}` : 'Inserimento Dati';
+      }
+
+      if (!selected) {
+        // ALL FINENESSES SUMMARY VIEW
+        const kpiHtml = results.map((r) => `
+          <div class="kpi-card clickable" data-s1-filter="${r.id}" title="Clicca per filtrare su ${r.label}">
+            <div class="kpi-top">
+              <span class="kpi-label">${r.label}</span>
+              <span class="kpi-tag">${fmtInt(r.macchine)} macchine</span>
+            </div>
+            <div class="kpi-value num">${fmtEur2(r.tariffaH)}<span class="kpi-unit">/ ora</span></div>
+            <div class="kpi-meta num">
+              <span>Tot: <strong>${fmtEur0(r.totaleCosto)}</strong></span>
+              <span>${fmtInt(r.oreLavorate)} h/anno</span>
+            </div>
+          </div>
+        `).join('') + `
+          <div class="kpi-card featured">
+            <div class="kpi-top">
+              <span class="kpi-label">Media Ponderata Stabilimento</span>
+              <span class="kpi-tag">${fmtInt(totals.macchine)} macchine</span>
+            </div>
+            <div class="kpi-value num">${fmtEur2(totals.tariffaH)}<span class="kpi-unit">/ ora</span></div>
+            <div class="kpi-meta num">
+              <span>Tot: <strong>${fmtEur0(totals.totaleCosto)}</strong></span>
+              <span>${fmtInt(totals.oreLavorate)} h/anno</span>
+            </div>
+          </div>`;
+        document.getElementById('s1-kpis').innerHTML = kpiHtml;
+
+        document.getElementById('s1-left-title').textContent = 'Composizione Costo Orario (€/h) per Finezza';
+        document.getElementById('s1-left-sub').textContent = 'Incidenza percentuale e valore orario delle 6 macro-voci di costo';
+        document.getElementById('s1-right-title').textContent = 'Ripartizione Parco Macchine & Costi Stabilimento';
+        document.getElementById('s1-right-sub').textContent = `Distribuzione su ${fmtInt(totals.macchine)} macchine complessive — clicca una finezza per filtrare`;
+
+        renderHorizontalStackedBars('s1-chart-stacked', 's1-chart-legend', results.map(r => ({
+          label: `${r.name} (${r.macchine} m.)`,
+          sub: `${fmtInt(r.oreLavorate)} ore/anno`,
+          totalRate: r.tariffaH,
+          parts: {
+            amm: r.costoAmm / (r.oreLavorate || 1),
+            pers: r.costoPersonale / (r.oreLavorate || 1),
+            persIta: r.costoPersItaliano / (r.oreLavorate || 1),
+            ind: r.totaleCostiInd / (r.oreLavorate || 1),
+            elec: r.costoEnergia / (r.oreLavorate || 1),
+            gas: r.costoGas / (r.oreLavorate || 1)
+          }
+        })));
+        renderSheet1PlantMix(results, totals);
+      } else {
+        // SINGLE FINENESS FOCUSED VIEW
+        const diffVsAvg = ((selected.tariffaH - totals.tariffaH) / (totals.tariffaH || 1)) * 100;
+        const costPerMachine = selected.totaleCosto / (selected.macchine || 1);
+        const diffLabel = `${diffVsAvg >= 0 ? '+' : ''}${fmtDec1(diffVsAvg)}% vs media`;
+
+        document.getElementById('s1-kpis').innerHTML = `
+          <div class="kpi-card featured">
+            <div class="kpi-top">
+              <span class="kpi-label">Tariffa Oraria · ${selected.name}</span>
+              <span class="kpi-tag">${diffLabel}</span>
+            </div>
+            <div class="kpi-value num">${fmtEur2(selected.tariffaH)}<span class="kpi-unit">/ ora</span></div>
+            <div class="kpi-meta num">
+              <span>${selected.label}</span>
+              <span>Media stab.: ${fmtEur2(totals.tariffaH)}/h</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Costo Totale Annuo</span>
+              <span class="kpi-tag">${fmtDec1(selected.totaleCosto / (totals.totaleCosto || 1) * 100)}% stab.</span>
+            </div>
+            <div class="kpi-value num">${fmtEur0(selected.totaleCosto)}</div>
+            <div class="kpi-meta num">
+              <span>Per macchina: <strong>${fmtEur0(costPerMachine)}/anno</strong></span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Capacità Produttiva</span>
+              <span class="kpi-tag">${fmtPct(selected.saturazionePct)} sat.</span>
+            </div>
+            <div class="kpi-value num">${fmtInt(selected.oreLavorate)}<span class="kpi-unit">h/anno</span></div>
+            <div class="kpi-meta num">
+              <span>${fmtInt(selected.oreGiorno)} h/g × ${fmtInt(selected.giorni)} gg</span>
+              <span>${fmtInt(selected.turni)} turni</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Macchine &amp; Organico</span>
+              <span class="kpi-tag">${fmtInt(selected.macchinePerAddetto)} m/add.</span>
+            </div>
+            <div class="kpi-value num">${fmtInt(selected.macchine)}<span class="kpi-unit">macchine</span></div>
+            <div class="kpi-meta num">
+              <span>Totale addetti: <strong>${fmtDec2(selected.totaleAddetti)}</strong></span>
+              <span>${fmtDec1(selected.macchine / (totals.macchine || 1) * 100)}% parco</span>
+            </div>
+          </div>`;
+
+        document.getElementById('s1-left-title').textContent = `Dettaglio Voci di Costo — ${selected.name} (${selected.label})`;
+        document.getElementById('s1-left-sub').textContent = `Incidenza oraria (€/h), annua (€) e percentuale sulle ${fmtInt(selected.macchine)} macchine`;
+        document.getElementById('s1-right-title').textContent = `Struttura Costi & Sintesi Operativa — ${selected.name}`;
+        document.getElementById('s1-right-sub').textContent = 'Suddivisione Costi Fissi (F) vs Fisso/Variabili (FV) e parametri chiave';
+
+        renderSheet1SingleGaugeBreakdown(selected, totals);
+      }
+
+      renderSheet1Input();
+    }
+
+    function renderSheet1Input() {
+      const { results, totals } = computeSheet1();
+      const gIdx = Math.max(0, results.findIndex(r => r.id === selectedS1InputGauge));
+      const r = results[gIdx];
+
+      // Sync active pill on input page
+      document.querySelectorAll('#s1-input-gauge-filter [data-s1-input-gauge]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.s1InputGauge === r.id);
+      });
+
+      // Live Summary Strip for THIS fineness only
+      const diffVsAvg = ((r.tariffaH - totals.tariffaH) / (totals.tariffaH || 1)) * 100;
+      document.getElementById('s1-input-summary').innerHTML = `
+        <div class="kpi-card featured">
           <div class="kpi-top">
-            <span class="kpi-label">${r.label}</span>
-            <span class="kpi-tag">${fmtInt(r.macchine)} macchine</span>
+            <span class="kpi-label">Tariffa Calcolata · ${r.name}</span>
+            <span class="kpi-tag">${diffVsAvg >= 0 ? '+' : ''}${fmtDec1(diffVsAvg)}% vs media</span>
           </div>
           <div class="kpi-value num">${fmtEur2(r.tariffaH)}<span class="kpi-unit">/ ora</span></div>
           <div class="kpi-meta num">
-            <span>Tot: <strong>${fmtEur0(r.totaleCosto)}</strong></span>
-            <span>${fmtInt(r.oreLavorate)} h/anno</span>
+            <span>${r.label}</span>
+            <span>${fmtInt(r.macchine)} macchine</span>
           </div>
         </div>
-      `).join('') + `
-        <div class="kpi-card featured">
+        <div class="kpi-card">
           <div class="kpi-top">
-            <span class="kpi-label">Media Ponderata Stabilimento</span>
-            <span class="kpi-tag">${fmtInt(totals.macchine)} macchine</span>
+            <span class="kpi-label">Totale Costo Annuo</span>
+            <span class="kpi-tag">${r.name}</span>
           </div>
-          <div class="kpi-value num">${fmtEur2(totals.tariffaH)}<span class="kpi-unit">/ ora</span></div>
+          <div class="kpi-value num">${fmtEur2(r.totaleCosto)}</div>
           <div class="kpi-meta num">
-            <span>Tot: <strong>${fmtEur0(totals.totaleCosto)}</strong></span>
-            <span>${fmtInt(totals.oreLavorate)} h/anno</span>
+            <span>Per macchina: <strong>${fmtEur0(r.totaleCosto / (r.macchine || 1))}/anno</strong></span>
           </div>
-        </div>`;
-      document.getElementById('s1-kpis').innerHTML = kpiHtml;
-
-      // Labor mode alert banner
-      const banner = document.getElementById('s1-labor-banner');
-      if (stateS1.laborMode === 'calculated') {
-        banner.style.display = 'flex';
-        document.getElementById('s1-labor-banner-text').innerHTML =
-          `<strong>Modalità Calcolata attiva:</strong> il Costo Personale è ricalcolato dinamicamente da <em>(Diretti + Jolly + Assenteismo) × Costo Diretto + Indiretti × Costo Indiretto</em> ` +
-          `(Totale stabilimento: <strong>${fmtEur0(totals.costoPersonaleCalcolato)}</strong> vs € 33.000 fisso Excel). Tariffa media ponderata: <strong>${fmtEur2(totals.tariffaH)}/h</strong>.`;
-      } else {
-        banner.style.display = 'none';
-      }
-
-      // Charts
-      renderHorizontalStackedBars('s1-chart-stacked', 's1-chart-legend', results.map(r => ({
-        label: `${r.name} (${r.macchine} m.)`,
-        sub: `${fmtInt(r.oreLavorate)} ore/anno`,
-        totalRate: r.tariffaH,
-        parts: {
-          amm: r.costoAmm / (r.oreLavorate || 1),
-          pers: r.costoPersonale / (r.oreLavorate || 1),
-          persIta: r.costoPersItaliano / (r.oreLavorate || 1),
-          ind: r.totaleCostiInd / (r.oreLavorate || 1),
-          elec: r.costoEnergia / (r.oreLavorate || 1),
-          gas: r.costoGas / (r.oreLavorate || 1)
-        }
-      })));
-      renderSheet1PlantMix(results, totals);
-
-      // Build Table Rows
-      const inp = (gIdx, field, val, step = 'any', suffix = '') =>
-        `<div style="display:inline-flex;align-items:center;gap:4px;justify-content:flex-end;">
-          <input type="number" class="cell-input" data-s1-g="${gIdx}" data-s1-f="${field}" value="${val}" step="${step}" />
-          ${suffix ? `<span style="font-size:0.74rem;color:var(--slate-500);">${suffix}</span>` : ''}
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Ore Lavorate / Anno</span>
+            <span class="kpi-tag">${fmtPct(r.saturazionePct)} sat.</span>
+          </div>
+          <div class="kpi-value num">${fmtInt(r.oreLavorate)}<span class="kpi-unit">h</span></div>
+          <div class="kpi-meta num">
+            <span>${fmtInt(r.oreGiorno)} h/g × ${fmtInt(r.giorni)} gg</span>
+            <span>${fmtInt(r.turni)} turni</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Totale Addetti</span>
+            <span class="kpi-tag">${fmtInt(r.macchinePerAddetto)} m/add.</span>
+          </div>
+          <div class="kpi-value num">${fmtDec2(r.totaleAddetti)}<span class="kpi-unit">addetti</span></div>
+          <div class="kpi-meta num">
+            <span>Dir ${fmtDec1(r.addettiDiretti)} · Jolly ${fmtDec1(r.addettiJolly)} · Ind ${fmtDec1(r.addettiIndiretti)}</span>
+          </div>
         </div>`;
 
       const badge = (cls) => cls ? `<span class="cls-badge cls-${cls}">${cls}</span>` : '';
+      const inp = (field, val, step = 'any', suffix = '') =>
+        `<div style="display:inline-flex;align-items:center;gap:5px;justify-content:flex-end;">
+          <input type="number" class="cell-input wide" data-s1-g="${gIdx}" data-s1-f="${field}" value="${val}" step="${step}" />
+          ${suffix ? `<span style="font-size:0.75rem;color:var(--slate-500);min-width:14px;">${suffix}</span>` : ''}
+        </div>`;
 
-      const rows = [
-        { sec: '1. Capacità Produttiva & Turni' },
-        { cls: '', label: 'Ore lavorate', formula: '= Ore_giorno × Giorni × Macchine × %_saturazione', bold: true,
-          vals: results.map(r => fmtInt(r.oreLavorate)), tot: fmtInt(totals.oreLavorate) },
-        { cls: '', label: 'Ore giorno', formula: '= Ore_turno × Turni',
-          vals: results.map(r => fmtInt(r.oreGiorno)), tot: '24' },
-        { cls: '', label: 'Ore turno',
-          vals: results.map((r, i) => inp(i, 'oreTurno', r.oreTurno, '1')), tot: '—' },
-        { cls: '', label: 'Turni',
-          vals: results.map((r, i) => inp(i, 'turni', r.turni, '1')), tot: '—' },
-        { cls: '', label: 'Giorni saturazione (%)', formula: 'Excel: F.3=50%+50%, F.7=84%+16%, F.14=100%',
-          vals: results.map((r, i) => inp(i, 'saturazionePct', r.saturazionePct, '1', '%')), tot: '—' },
-        { cls: '', label: 'Giorni lavorativi / anno',
-          vals: results.map((r, i) => inp(i, 'giorni', r.giorni, '1')), tot: '—' },
-        { cls: '', label: '% resa (riferimento)', formula: 'Excel: =90%+10%',
-          vals: results.map((r, i) => inp(i, 'resaPct', r.resaPct, '1', '%')), tot: '—' },
-        { cls: '', label: 'Macchine',
-          vals: results.map((r, i) => inp(i, 'macchine', r.macchine, '1')), tot: fmtInt(totals.macchine) },
+      const rowHtml = ({ label, cls = '', formula = '', value, subtotal = false }) => `
+        <div class="input-row ${subtotal ? 'calc-subtotal' : ''}">
+          <div class="input-row-label">
+            <div class="input-row-label-main">${badge(cls)}<span>${label}</span></div>
+            ${formula ? `<div class="formula-hint">${formula}</div>` : ''}
+          </div>
+          <div class="num" style="${subtotal ? 'font-size:0.93rem;font-weight:800;' : 'font-weight:600;color:var(--navy-900);'}">${value}</div>
+        </div>`;
 
-        { sec: '2. Ammortamenti Macchine e Impianto' },
-        { cls: '', label: 'Ammortamenti macchina (€/anno/macch.)',
-          vals: results.map((r, i) => inp(i, 'ammMacchina', r.ammMacchina, '25')), tot: '—' },
-        { cls: '', label: 'Ammortamenti impianto (€/macch.)',
-          vals: results.map((r, i) => inp(i, 'ammImpianto', r.ammImpianto, '50')), tot: '—' },
-        { cls: '', label: 'Anni ammortamento',
-          vals: results.map((r, i) => inp(i, 'anniAmm', r.anniAmm, '1')), tot: '—' },
-        { cls: 'F', label: 'Costo Ammortamento', formula: '= (Amm_macchina × Macchine) + (Amm_impianto × Macchine) / Anni', subtotal: true,
-          vals: results.map(r => fmtEur2(r.costoAmm)), tot: fmtEur2(totals.costoAmm) },
+      const sectionsHtml = `
+        <!-- 1. Capacità Produttiva & Turni -->
+        <div class="input-section-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">1. Capacità Produttiva &amp; Turni — ${r.name}</div>
+              <div class="card-subtitle">Parametri operativi e calcolo ore macchina annue</div>
+            </div>
+          </div>
+          <div class="input-rows">
+            ${rowHtml({ label: 'Macchine', value: inp('macchine', r.macchine, '1') })}
+            ${rowHtml({ label: 'Ore turno', value: inp('oreTurno', r.oreTurno, '1', 'h') })}
+            ${rowHtml({ label: 'Turni', value: inp('turni', r.turni, '1') })}
+            ${rowHtml({ label: 'Ore giorno', formula: '= Ore_turno × Turni', value: `${fmtInt(r.oreGiorno)} h/g` })}
+            ${rowHtml({ label: 'Giorni lavorativi / anno', value: inp('giorni', r.giorni, '1', 'gg') })}
+            ${rowHtml({ label: 'Giorni saturazione', formula: 'Excel: F.3=50%+50%, F.7=84%+16%, F.14=100%', value: inp('saturazionePct', r.saturazionePct, '1', '%') })}
+            ${rowHtml({ label: '% resa (riferimento)', formula: 'Excel: =90%+10%', value: inp('resaPct', r.resaPct, '1', '%') })}
+            ${rowHtml({ label: 'Ore lavorate annue', formula: '= Ore_giorno × Giorni × Macchine × %_saturazione', value: `${fmtInt(r.oreLavorate)} h`, subtotal: true })}
+          </div>
+        </div>
 
-        { sec: '3. Organico & Costo del Personale' },
-        { cls: '', label: 'Macchine per addetto',
-          vals: results.map((r, i) => inp(i, 'macchinePerAddetto', r.macchinePerAddetto, '1')), tot: '—' },
-        { cls: '', label: 'Addetti diretti', formula: '= (Macchine / Macchine_per_addetto) × Turni',
-          vals: results.map(r => fmtDec2(r.addettiDiretti)), tot: fmtDec2(totals.addettiDiretti) },
-        { cls: '', label: 'Addetti Jolly', formula: '= (2 / 56) × Macchine',
-          vals: results.map(r => fmtDec2(r.addettiJolly)), tot: fmtDec2(totals.addettiJolly) },
-        { cls: '', label: 'Addetti Indiretti', formula: '= (28 / 56) × Macchine',
-          vals: results.map(r => fmtDec2(r.addettiIndiretti)), tot: fmtDec2(totals.addettiIndiretti) },
-        { cls: 'V', label: 'Addetti Assenteismo',
-          vals: results.map((r, i) => inp(i, 'assenteismo', r.assenteismo, '0.1')), tot: fmtDec1(totals.assenteismo) },
-        { cls: '', label: 'TOTALE ADDETTI', formula: '= Diretti + Jolly + Indiretti + Assenteismo', bold: true,
-          vals: results.map(r => fmtDec2(r.totaleAddetti)), tot: fmtDec2(totals.totaleAddetti) },
-        { cls: '', label: 'Costo anno addetto diretto (€)',
-          vals: results.map((r, i) => inp(i, 'costoAddettoDiretto', r.costoAddettoDiretto, '50')), tot: '—' },
-        { cls: '', label: 'Costo anno addetto indiretto (€)',
-          vals: results.map((r, i) => inp(i, 'costoAddettoIndiretto', r.costoAddettoIndiretto, '50')), tot: '—' },
-        { cls: 'FV', label: stateS1.laborMode === 'excel' ? 'COSTO PERSONALE (Fisso Excel)' : 'COSTO PERSONALE (Calcolato da Organico)',
-          formula: stateS1.laborMode === 'excel' ? 'Valore fisso in F23:H23 = 11.000' : '= (Dir+Jolly+Assent)×Costo_Dir + Indir×Costo_Indir', subtotal: true,
-          vals: results.map((r, i) => stateS1.laborMode === 'excel' ? inp(i, 'costoPersonaleFisso', r.costoPersonaleFisso, '500') : fmtEur2(r.costoPersonale)),
-          tot: fmtEur2(totals.costoPersonale) },
-        { cls: '', label: 'Costo personale italiano (quota reparto)', formula: '= (53.782 / 56) × Macchine',
-          vals: results.map(r => fmtEur2(r.costoPersItaliano)), tot: fmtEur2(totals.costoPersItaliano) },
-        { cls: 'F', label: 'COSTO PERSONALE ITALIANO', formula: '= R24', subtotal: true,
-          vals: results.map(r => fmtEur2(r.costoPersItaliano)), tot: fmtEur2(totals.costoPersItaliano) },
+        <!-- 2. Ammortamenti -->
+        <div class="input-section-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">2. Ammortamenti Macchine &amp; Impianto — ${r.name}</div>
+              <div class="card-subtitle">Quote annue di ammortamento per ${fmtInt(r.macchine)} macchine</div>
+            </div>
+          </div>
+          <div class="input-rows">
+            ${rowHtml({ label: 'Ammortamenti macchina (€/anno/macch.)', value: inp('ammMacchina', r.ammMacchina, '25', '€') })}
+            ${rowHtml({ label: 'Ammortamenti impianto (€/macch.)', value: inp('ammImpianto', r.ammImpianto, '50', '€') })}
+            ${rowHtml({ label: 'Anni ammortamento', value: inp('anniAmm', r.anniAmm, '1', 'aa') })}
+            ${rowHtml({ cls: 'F', label: 'Costo Ammortamento Annuo', formula: '= (Amm_macchina × Macchine) + (Amm_impianto × Macchine) / Anni', value: fmtEur2(r.costoAmm), subtotal: true })}
+          </div>
+        </div>
 
-        { sec: '4. Costi Industriali & Struttura' },
-        { cls: '', label: 'Ricambi', formula: '= (157.477 / 210) × Macchine',
-          vals: results.map(r => fmtEur2(r.ricambi)), tot: fmtEur2(totals.ricambi) },
-        { cls: '', label: 'Costi Industriali', formula: '= (187.348 / 210) × Macchine',
-          vals: results.map(r => fmtEur2(r.costiInd)), tot: fmtEur2(totals.costiInd) },
-        { cls: '', label: 'Personale Struttura Ind.le — Italia distaccati',
-          vals: results.map((r, i) => inp(i, 'persStruttDistaccati', r.persStruttDistaccati, '100')), tot: fmtEur2(totals.persStruttDist) },
-        { cls: '', label: 'Personale locale Struttura', formula: '= (37.100 / 210) × Macchine',
-          vals: results.map(r => fmtEur2(r.persLocaleStrutt)), tot: fmtEur2(totals.persLocaleStrutt) },
-        { cls: '', label: 'Ammortamenti Struttura', formula: '= (10.700 / 210) × Macchine',
-          vals: results.map(r => fmtEur2(r.ammStrutt)), tot: fmtEur2(totals.ammStrutt) },
-        { cls: '', label: 'Affitto Locali', formula: '= ((1.542 × 2,1 × 12) / 56) × Macchine',
-          vals: results.map(r => fmtEur2(r.affittoLocali)), tot: fmtEur2(totals.affittoLocali) },
-        { cls: 'FV', label: 'TOTALE COSTI INDUSTRIALI', formula: '= SOMMA(R26:R31)', subtotal: true,
-          vals: results.map(r => fmtEur2(r.totaleCostiInd)), tot: fmtEur2(totals.totaleCostiInd) },
+        <!-- 3. Organico & Costo Personale -->
+        <div class="input-section-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">3. Organico &amp; Costo Personale — ${r.name}</div>
+              <div class="card-subtitle">Addetti diretti, jolly, indiretti, assenteismo e personale italiano</div>
+            </div>
+          </div>
+          <div class="input-rows">
+            ${rowHtml({ label: 'Macchine per addetto', value: inp('macchinePerAddetto', r.macchinePerAddetto, '1') })}
+            ${rowHtml({ label: 'Addetti diretti', formula: '= (Macchine / Macchine_per_addetto) × Turni', value: fmtDec2(r.addettiDiretti) })}
+            ${rowHtml({ label: 'Addetti Jolly', formula: '= (2 / 56) × Macchine', value: fmtDec2(r.addettiJolly) })}
+            ${rowHtml({ label: 'Addetti Indiretti', formula: '= (28 / 56) × Macchine', value: fmtDec2(r.addettiIndiretti) })}
+            ${rowHtml({ cls: 'V', label: 'Addetti Assenteismo', value: inp('assenteismo', r.assenteismo, '0.1') })}
+            ${rowHtml({ label: 'TOTALE ADDETTI', formula: '= Diretti + Jolly + Indiretti + Assenteismo', value: fmtDec2(r.totaleAddetti) })}
+            ${rowHtml({ label: 'Costo anno addetto diretto (€)', value: inp('costoAddettoDiretto', r.costoAddettoDiretto, '50', '€') })}
+            ${rowHtml({ label: 'Costo anno addetto indiretto (€)', value: inp('costoAddettoIndiretto', r.costoAddettoIndiretto, '50', '€') })}
+            ${rowHtml({
+              cls: 'FV',
+              label: stateS1.laborMode === 'excel' ? 'COSTO PERSONALE (Fisso Excel)' : 'COSTO PERSONALE (Calcolato)',
+              formula: stateS1.laborMode === 'excel' ? 'Valore fisso in Excel = 11.000' : '= (Dir+Jolly+Assent)×Costo_Dir + Indir×Costo_Indir',
+              value: stateS1.laborMode === 'excel' ? inp('costoPersonaleFisso', r.costoPersonaleFisso, '500', '€') : fmtEur2(r.costoPersonale)
+            })}
+            ${rowHtml({ cls: 'F', label: 'COSTO PERSONALE ITALIANO', formula: '= (53.782 / 56) × Macchine', value: fmtEur2(r.costoPersItaliano), subtotal: true })}
+          </div>
+        </div>
 
-        { sec: '5. Energia Elettrica & Gas' },
-        { cls: '', label: 'Consumo energia elettrica per macchina (kWh/m)',
-          vals: results.map((r, i) => inp(i, 'kwhPerMacchina', r.kwhPerMacchina, '0.05')), tot: '—' },
-        { cls: '', label: 'EUR / kWh',
-          vals: results.map((r, i) => inp(i, 'eurKwh', r.eurKwh, '0.001')), tot: '—' },
-        { cls: 'FV', label: 'COSTO ENERGIA ELETTRICA', formula: '= (kWh/m × Ore_lavorate) × EUR/kWh', subtotal: true,
-          vals: results.map(r => fmtEur2(r.costoEnergia)), tot: fmtEur2(totals.costoEnergia) },
-        { cls: '', label: 'Consumo Gas per macchina (m³/mq/g)',
-          vals: results.map((r, i) => inp(i, 'gasM3MqG', r.gasM3MqG, '0.001')), tot: '—' },
-        { cls: '', label: 'EUR / m³ gas',
-          vals: results.map((r, i) => inp(i, 'eurM3Gas', r.eurM3Gas, '0.01')), tot: '—' },
-        { cls: 'F', label: 'COSTO GAS', formula: '= ((1.500 × Gas_m3 × Giorni × EUR/m3) / 56) × Macchine', subtotal: true,
-          vals: results.map(r => fmtEur2(r.costoGas)), tot: fmtEur2(totals.costoGas) },
+        <!-- 4. Costi Industriali & Struttura -->
+        <div class="input-section-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">4. Costi Industriali &amp; Struttura — ${r.name}</div>
+              <div class="card-subtitle">Quote pro-macchina su ricambi, struttura e affitto locali</div>
+            </div>
+          </div>
+          <div class="input-rows">
+            ${rowHtml({ label: 'Ricambi', formula: '= (157.477 / 210) × Macchine', value: fmtEur2(r.ricambi) })}
+            ${rowHtml({ label: 'Costi Industriali', formula: '= (187.348 / 210) × Macchine', value: fmtEur2(r.costiInd) })}
+            ${rowHtml({ label: 'Personale Struttura Ind.le — Italia distaccati', value: inp('persStruttDistaccati', r.persStruttDistaccati, '100', '€') })}
+            ${rowHtml({ label: 'Personale locale Struttura', formula: '= (37.100 / 210) × Macchine', value: fmtEur2(r.persLocaleStrutt) })}
+            ${rowHtml({ label: 'Ammortamenti Struttura', formula: '= (10.700 / 210) × Macchine', value: fmtEur2(r.ammStrutt) })}
+            ${rowHtml({ label: 'Affitto Locali', formula: '= ((1.542 × 2,1 × 12) / 56) × Macchine', value: fmtEur2(r.affittoLocali) })}
+            ${rowHtml({ cls: 'FV', label: 'TOTALE COSTI INDUSTRIALI', formula: '= SOMMA(Ricambi : Affitto Locali)', value: fmtEur2(r.totaleCostiInd), subtotal: true })}
+          </div>
+        </div>
 
-        { cls: '', label: 'TOTALE COSTO ANNUO', formula: '= Amm + Personale + Pers.Ita + Costi Ind. + Energia + Gas', total: true,
-          vals: results.map(r => fmtEur2(r.totaleCosto)), tot: fmtEur2(totals.totaleCosto) },
-        { cls: '', label: 'TARIFFA ORARIA (€ / h)', formula: '= Totale_Costo / Ore_lavorate', rate: true,
-          vals: results.map(r => fmtEur2(r.tariffaH)), tot: fmtEur2(totals.tariffaH) }
-      ];
+        <!-- 5. Energia Elettrica & Gas -->
+        <div class="input-section-card full-span">
+          <div class="card-header">
+            <div>
+              <div class="card-title">5. Energia Elettrica &amp; Gas — ${r.name}</div>
+              <div class="card-subtitle">Consumi energetici e tariffe unitarie applicate a ${r.label}</div>
+            </div>
+          </div>
+          <div class="input-rows" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));column-gap:32px;">
+            <div>
+              ${rowHtml({ label: 'Consumo energia elettrica (kWh/m)', value: inp('kwhPerMacchina', r.kwhPerMacchina, '0.05') })}
+              ${rowHtml({ label: 'EUR / kWh', value: inp('eurKwh', r.eurKwh, '0.001', '€') })}
+              ${rowHtml({ cls: 'FV', label: 'COSTO ENERGIA ELETTRICA', formula: '= (kWh/m × Ore_lavorate) × EUR/kWh', value: fmtEur2(r.costoEnergia) })}
+            </div>
+            <div>
+              ${rowHtml({ label: 'Consumo Gas per macchina (m³/mq/g)', value: inp('gasM3MqG', r.gasM3MqG, '0.001') })}
+              ${rowHtml({ label: 'EUR / m³ gas', value: inp('eurM3Gas', r.eurM3Gas, '0.01', '€') })}
+              ${rowHtml({ cls: 'F', label: 'COSTO GAS', formula: '= ((1.500 × Gas_m3 × Giorni × EUR/m3) / 56) × Macchine', value: fmtEur2(r.costoGas) })}
+            </div>
+          </div>
+        </div>`;
 
-      document.getElementById('s1-tbody').innerHTML = rows.map(row => {
-        if (row.sec) return `<tr class="sec-row"><td colspan="6">${row.sec}</td></tr>`;
-        const trClass = row.rate ? 'rate-row' : row.total ? 'total-row' : row.subtotal ? 'subtotal-row' : '';
-        const weight = row.bold ? 'font-weight:700;color:var(--navy-900);' : '';
-        return `
-          <tr class="${trClass}">
-            <td class="center">${badge(row.cls)}</td>
-            <td class="left" style="${weight}">
-              <div>${row.label}</div>
-              ${row.formula ? `<div class="formula-hint">${row.formula}</div>` : ''}
-            </td>
-            <td class="num" style="${weight}">${row.vals[0]}</td>
-            <td class="num" style="${weight}">${row.vals[1]}</td>
-            <td class="num" style="${weight}">${row.vals[2]}</td>
-            <td class="num col-total" style="${row.rate ? 'background:var(--navy-950);' : weight}">${row.tot}</td>
-          </tr>`;
-      }).join('');
+      document.getElementById('s1-input-sections').innerHTML = sectionsHtml;
 
-      // Constants editor
+      // Shared pool constants editor
       const constMeta = [
         ['basePlant56', 'Base Impianto Rif. (macch.)', '1'],
         ['totalPool210', 'Parco Pool Ripart. (macch.)', '1'],
@@ -1812,13 +2219,64 @@
     }
 
     // =========================================================================
-    // 6. RENDER SHEET 2
+    // 6. RENDER SHEET 2 (BUDGET E LISTINI — PER FINEZZA x 3 TARIFFE)
     // =========================================================================
     function renderSheet2() {
-      const scens = computeSheet2();
+      const allGauges = computeSheet2();
+
+      // Sync active state on gauge filter pills
+      document.querySelectorAll('#s2-gauge-filter [data-s2-gauge]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.s2Gauge === selectedS2Gauge);
+      });
+
+      const overviewWrap = document.getElementById('s2-overview-wrap');
+      const detailWrap = document.getElementById('s2-detail-wrap');
+
+      if (selectedS2Gauge === 'ALL') {
+        overviewWrap.style.display = 'block';
+        detailWrap.style.display = 'none';
+
+        document.getElementById('s2-matrix-tbody').innerHTML = allGauges.map(g => {
+          const [b, l1, l2] = g.scenarios;
+          const d1 = ((l1.costoH - b.costoH) / (b.costoH || 1)) * 100;
+          const d2 = ((l2.costoH - b.costoH) / (b.costoH || 1)) * 100;
+          return `
+            <tr>
+              <td class="left">
+                <strong style="color:var(--navy-900);">${g.name}</strong>
+                <span style="color:var(--slate-500);margin-left:6px;font-size:0.78rem;">${g.label}</span>
+              </td>
+              <td class="num">${fmtInt(b.macchine)}</td>
+              <td class="num" style="font-weight:800;color:var(--navy-900);">${fmtEur2(b.costoH)}</td>
+              <td class="num">
+                <strong>${fmtEur2(l1.costoH)}</strong>
+                <div style="font-size:0.71rem;color:var(--amber-600);">${d1 >= 0 ? '+' : ''}${fmtDec1(d1)}%</div>
+              </td>
+              <td class="num">
+                <strong>${fmtEur2(l2.costoH)}</strong>
+                <div style="font-size:0.71rem;color:var(--rose-600);">${d2 >= 0 ? '+' : ''}${fmtDec1(d2)}%</div>
+              </td>
+              <td class="num">${fmtEur0(b.totaleCostiInd)}</td>
+              <td class="center">
+                <button type="button" class="btn btn-outline btn-sm" data-s2-gauge="${g.id}">Modifica ${g.name}</button>
+              </td>
+            </tr>`;
+        }).join('');
+        return;
+      }
+
+      overviewWrap.style.display = 'none';
+      detailWrap.style.display = 'block';
+
+      const gIdx = Math.max(0, allGauges.findIndex(g => g.id === selectedS2Gauge));
+      const g = allGauges[gIdx];
+      const scens = g.scenarios;
       const baseRate = scens[0].costoH || 1;
 
-      // KPI Cards
+      document.getElementById('s2-ref-title').textContent = `Dati di Riferimento Impianto — ${g.name} (${g.label})`;
+      document.getElementById('s2-table-title').textContent = `Calcolo Costo Fase Tessitura — Inserimento Dati (${g.name} · ${g.label})`;
+
+      // KPI Cards for the selected fineness across the 3 tariff types
       document.getElementById('s2-kpis').innerHTML = scens.map((s, idx) => {
         const diffPct = idx === 0 ? 0 : ((s.costoH - baseRate) / baseRate) * 100;
         const deltaBadge = idx === 0
@@ -1827,7 +2285,7 @@
         return `
           <div class="kpi-card ${idx === 0 ? 'featured' : ''}">
             <div class="kpi-top">
-              <span class="kpi-label">${s.name} · Finezza ${stateS2.finezza}</span>
+              <span class="kpi-label">${s.name} · ${g.name}</span>
               ${deltaBadge}
             </div>
             <div class="kpi-value num">${fmtEur2(s.costoH)}<span class="kpi-unit">/ ora</span></div>
@@ -1838,141 +2296,115 @@
           </div>`;
       }).join('');
 
-      // Ref Bar (Col C)
+      // Reference Data Bar (Col C) for THIS fineness
       const refFields = [
-        ['macchineRif', 'Macchine Impianto (C13)', 'macch.', '1'],
-        ['prezzoMacchina', 'Prezzo Std Macch. (C14)', '€', '500'],
-        ['ammImpianto', 'Amm. Impianto (C15)', '€/m', '100'],
-        ['maggSquadra6gg', 'Magg. Squadra 6gg (C19)', '×', '0.01'],
-        ['capiOraFilato', 'Consumo Filato (C29)', 'capi/h', '0.1'],
-        ['mqStd', 'Superficie Std (C33)', 'm²', '50']
+        ['macchineRif', 'Macchine Impianto Rif.', 'macch.', '1'],
+        ['prezzoMacchina', 'Prezzo Std Macchina', '€', '500'],
+        ['ammImpianto', 'Amm. Impianto / macch.', '€', '100'],
+        ['maggSquadra6gg', 'Magg. Squadra (6 gg)', '×', '0.01'],
+        ['capiOraFilato', 'Consumo Filato', 'capi/h', '0.1'],
+        ['mqStd', 'Superficie Std', 'm²', '50']
       ];
       document.getElementById('s2-ref-grid').innerHTML = refFields.map(([k, lbl, unit, step]) => `
         <div class="ref-item">
           <label>${lbl}</label>
           <div class="ref-input-wrap">
-            <input type="number" class="cell-input" data-s2-ref="${k}" value="${stateS2.ref[k]}" step="${step}" />
+            <input type="number" class="cell-input" data-s2-g="${gIdx}" data-s2-ref="${k}" value="${g.ref[k]}" step="${step}" />
             <span class="ref-unit">${unit}</span>
           </div>
         </div>
       `).join('');
 
-      // Charts
-      renderHorizontalStackedBars('s2-chart-bars', 's2-chart-legend', scens.map(s => ({
-        label: s.name,
-        sub: `${s.giorniSett}gg/sett · ${s.giorniLav}gg · ${fmtInt(s.oreLavorate)} h`,
-        totalRate: s.costoH,
-        parts: {
-          amm: s.costoAmm / (s.oreLavorate || 1),
-          pers: s.costoPersonale / (s.oreLavorate || 1),
-          persIta: s.costoDistaccato / (s.oreLavorate || 1),
-          ind: s.totAltriCostiInd / (s.oreLavorate || 1),
-          elec: s.costoEnergia / (s.oreLavorate || 1),
-          gas: s.costoGas / (s.oreLavorate || 1)
-        }
-      })));
-      renderSheet2SensitivityChart();
-
-      // Table Rows (All R5..R43)
+      // Focused 3-Tariff Input Grid (No redundant Output columns — inline subtotals + live tariff footer)
       const inp = (sIdx, field, val, step = 'any', suffix = '') =>
-        `<div style="display:inline-flex;align-items:center;gap:3px;justify-content:flex-end;">
-          <input type="number" class="cell-input" style="max-width:86px;" data-s2-s="${sIdx}" data-s2-f="${field}" value="${val}" step="${step}" />
-          ${suffix ? `<span style="font-size:0.72rem;color:var(--slate-500);">${suffix}</span>` : ''}
+        `<div style="display:inline-flex;align-items:center;gap:4px;justify-content:flex-end;">
+          <input type="number" class="cell-input wide" data-s2-g="${gIdx}" data-s2-s="${sIdx}" data-s2-f="${field}" value="${val}" step="${step}" />
+          ${suffix ? `<span style="font-size:0.74rem;color:var(--slate-500);min-width:14px;">${suffix}</span>` : ''}
         </div>`;
 
       const rows = [
-        { sec: '1. Calendario, Saturazione & Ore Effettive' },
-        { label: 'Ore lavorate', formula: 'Input: Ore_g × Giorni | Output: (Ore_g × Giorni × Macch × %Sat) × %Resa', bold: true,
-          inVals: scens.map(s => fmtInt(s.oreSingolaMacchina)), outVals: scens.map(s => fmtDec2(s.oreLavorate)) },
-        { label: 'Ore giorno', formula: '= Ore_turno × Turni',
-          inVals: scens.map(s => fmtInt(s.oreGiorno)), outVals: scens.map(s => fmtInt(s.oreGiorno)) },
-        { label: 'Ore turno',
-          inVals: scens.map((s, i) => inp(i, 'oreTurno', s.oreTurno, '1')), outVals: scens.map(s => fmtInt(s.oreTurno)) },
-        { label: 'Turni',
-          inVals: scens.map((s, i) => inp(i, 'turni', s.turni, '1')), outVals: scens.map(s => fmtInt(s.turni)) },
-        { label: 'Giorni settimana', formula: 'Se = 6 applica maggiorazione squadra (C19)',
-          inVals: scens.map((s, i) => inp(i, 'giorniSett', s.giorniSett, '1')), outVals: scens.map(s => fmtInt(s.giorniSett)) },
-        { label: '% saturazione',
-          inVals: scens.map((s, i) => inp(i, 'saturazionePct', s.saturazionePct, '1', '%')), outVals: scens.map(s => fmtPct(s.saturazionePct)) },
-        { label: 'Giorni lavorativi',
-          inVals: scens.map((s, i) => inp(i, 'giorniLav', s.giorniLav, '1')), outVals: scens.map(s => fmtInt(s.giorniLav)) },
-        { label: '% resa',
-          inVals: scens.map((s, i) => inp(i, 'resaPct', s.resaPct, '1', '%')), outVals: scens.map(s => fmtPct(s.resaPct)) },
+        { sec: `1. Calendario, Saturazione & Rendimento — ${g.name}` },
         { label: 'Macchine',
-          inVals: scens.map((s, i) => inp(i, 'macchine', s.macchine, '1')), outVals: scens.map(s => fmtInt(s.macchine)) },
+          vals: scens.map((s, i) => inp(i, 'macchine', s.macchine, '1')) },
+        { label: 'Ore turno',
+          vals: scens.map((s, i) => inp(i, 'oreTurno', s.oreTurno, '1', 'h')) },
+        { label: 'Turni',
+          vals: scens.map((s, i) => inp(i, 'turni', s.turni, '1')) },
+        { label: 'Giorni settimana', formula: 'Se = 6 applica maggiorazione squadra',
+          vals: scens.map((s, i) => inp(i, 'giorniSett', s.giorniSett, '1', 'gg')) },
+        { label: 'Giorni lavorativi / anno',
+          vals: scens.map((s, i) => inp(i, 'giorniLav', s.giorniLav, '1', 'gg')) },
+        { label: '% saturazione',
+          vals: scens.map((s, i) => inp(i, 'saturazionePct', s.saturazionePct, '1', '%')) },
+        { label: '% resa',
+          vals: scens.map((s, i) => inp(i, 'resaPct', s.resaPct, '1', '%')) },
+        { label: 'Ore lavorate effettive / anno', formula: '= (Ore_g × Giorni × Macchine × %Sat) × %Resa', subtotal: true,
+          vals: scens.map(s => `${fmtDec2(s.oreLavorate)} h`) },
 
-        { sec: '2. Ammortamenti' },
-        { label: 'Ammortamenti macchina (prezzo std)', formula: 'Output = (Prezzo_std × Macchine) / Anni',
-          inVals: scens.map(() => fmtEur0(stateS2.ref.prezzoMacchina)), outVals: scens.map(s => fmtEur2(s.ammMacchine)) },
-        { label: 'Ammortamenti impianto', formula: 'Output = (Amm_imp_C15 × Macchine) / Anni',
-          inVals: scens.map(() => fmtEur0(stateS2.ref.ammImpianto)), outVals: scens.map(s => fmtEur2(s.ammImpianto)) },
+        { sec: `2. Ammortamenti — ${g.name}` },
         { label: 'Anni ammortamento',
-          inVals: scens.map((s, i) => inp(i, 'anniAmm', s.anniAmm, '1')), outVals: scens.map(s => fmtInt(s.anniAmm)) },
-        { label: 'COSTO AMMORTAMENTO', formula: '= Amm_macchine + Amm_impianto', subtotal: true,
-          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoAmm)) },
+          vals: scens.map((s, i) => inp(i, 'anniAmm', s.anniAmm, '1', 'aa')) },
+        { label: 'COSTO AMMORTAMENTO ANNUO', formula: '= (Prezzo_std + Amm_impianto) × Macchine / Anni', subtotal: true,
+          vals: scens.map(s => fmtEur2(s.costoAmm)) },
 
-        { sec: '3. Personale Diretto, Indiretto & Distaccato' },
+        { sec: `3. Personale Diretto, Indiretto & Distaccato — ${g.name}` },
         { label: 'Macchine per addetto',
-          inVals: scens.map((s, i) => inp(i, 'macchinePerAddetto', s.macchinePerAddetto, '1')), outVals: scens.map(s => fmtInt(s.macchinePerAddetto)) },
-        { label: 'Addetti diretti (maggiorazione squadra)', formula: '= IF(gg_sett=6, (Macch/Macch_add)×C19, Macch/Macch_add)',
-          inVals: scens.map(s => s.giorniSett === 6 ? `×${fmtDec2(stateS2.ref.maggSquadra6gg)}` : '×1,00'), outVals: scens.map(s => fmtDec2(s.addettiDiretti)) },
-        { label: 'Addetti Jolly', formula: 'Output = (Jolly_in / C13) × Macchine',
-          inVals: scens.map((s, i) => inp(i, 'jollyBase', s.jollyBase, '0.5')), outVals: scens.map(s => fmtDec3(s.addettiJolly)) },
+          vals: scens.map((s, i) => inp(i, 'macchinePerAddetto', s.macchinePerAddetto, '1')) },
+        { label: 'Addetti Jolly (base impianto)',
+          vals: scens.map((s, i) => inp(i, 'jollyBase', s.jollyBase, '0.5')) },
         { label: 'Addetti Indiretti',
-          inVals: scens.map((s, i) => inp(i, 'addettiIndiretti', s.addettiIndiretti, '0.5')), outVals: scens.map(s => fmtDec1(s.addettiIndiretti)) },
-        { label: 'Addetti Assenteismo (%)', formula: 'Output = (Diretti + Jolly) × %Assenteismo',
-          inVals: scens.map((s, i) => inp(i, 'assenteismoPct', s.assenteismoPct, '0.5', '%')), outVals: scens.map(s => fmtDec3(s.addettiAssenteismo)) },
-        { label: 'TOTALE ADDETTI', formula: '= SOMMA(Diretti : Assenteismo)', bold: true,
-          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtDec2(s.totaleAddetti)) },
-        { label: 'Costo anno addetto diretto (€)', formula: 'Output = (Diretti + Jolly + Assent.) × Costo_diretto',
-          inVals: scens.map((s, i) => inp(i, 'costoDiretto', s.costoDiretto, '100')), outVals: scens.map(s => fmtEur2(s.costoAddettiDiretti)) },
-        { label: 'Costo anno addetto indiretto (€)', formula: 'Output = Indiretti × Costo_indiretto',
-          inVals: scens.map((s, i) => inp(i, 'costoIndiretto', s.costoIndiretto, '100')), outVals: scens.map(s => fmtEur2(s.costoAddettiIndiretti)) },
-        { label: 'COSTO PERSONALE', formula: '= Costo_diretti + Costo_indiretti', subtotal: true,
-          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoPersonale)) },
-        { label: 'Costo personale italiano indiretto (€)',
-          inVals: scens.map((s, i) => inp(i, 'costoItaliano', s.costoItaliano, '1000')), outVals: scens.map(s => fmtEur2(s.costoDistaccato)) },
-        { label: 'COSTO PERSONALE DISTACCATO', formula: '= Costo_italiano_indiretto', subtotal: true,
-          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoDistaccato)) },
+          vals: scens.map((s, i) => inp(i, 'addettiIndiretti', s.addettiIndiretti, '0.5')) },
+        { label: '% Assenteismo',
+          vals: scens.map((s, i) => inp(i, 'assenteismoPct', s.assenteismoPct, '0.5', '%')) },
+        { label: 'Totale Addetti calcolati', formula: '= Diretti (×magg. 6gg) + Jolly + Indiretti + Assenteismo', bold: true,
+          vals: scens.map(s => fmtDec2(s.totaleAddetti)) },
+        { label: 'Costo anno addetto diretto (€)',
+          vals: scens.map((s, i) => inp(i, 'costoDiretto', s.costoDiretto, '100', '€')) },
+        { label: 'Costo anno addetto indiretto (€)',
+          vals: scens.map((s, i) => inp(i, 'costoIndiretto', s.costoIndiretto, '100', '€')) },
+        { label: 'COSTO PERSONALE LOCALE', formula: '= (Dir + Jolly + Assent.) × Costo_dir + Indir. × Costo_ind', subtotal: true,
+          vals: scens.map(s => fmtEur2(s.costoPersonale)) },
+        { label: 'Costo personale italiano distaccato (€/anno)',
+          vals: scens.map((s, i) => inp(i, 'costoItaliano', s.costoItaliano, '1000', '€')) },
 
-        { sec: '4. Altri Costi Industriali & Affitto' },
-        { label: 'Materiali consumo filato (€/capo)', formula: 'Output = (Ore_lavorate × C29) × €/capo',
-          inVals: scens.map((s, i) => inp(i, 'matFilatoEurCapo', s.matFilatoEurCapo, '0.01')), outVals: scens.map(s => fmtEur2(s.matFilato)) },
-        { label: 'Materiali consumo manutenzione (€/m/g)', formula: 'Output = €/m/g × Macchine × Giorni_lav',
-          inVals: scens.map((s, i) => inp(i, 'matManutEurMacchG', s.matManutEurMacchG, '0.5')), outVals: scens.map(s => fmtEur2(s.matManut)) },
-        { label: 'Manutenzione (€/m/g)', formula: 'Output = €/m/g × Macchine × Giorni_lav',
-          inVals: scens.map((s, i) => inp(i, 'manutEurMacchG', s.manutEurMacchG, '0.5')), outVals: scens.map(s => fmtEur2(s.manutenzione)) },
-        { label: 'Altri costi industriali (€/g)', formula: 'Output = €/g × Giorni_lav',
-          inVals: scens.map((s, i) => inp(i, 'altriCostiIndEurG', s.altriCostiIndEurG, '5')), outVals: scens.map(s => fmtEur2(s.altriCostiInd)) },
-        { label: 'Affitto Locali (€/mq/mese)', formula: 'Output = ((C33 / C13 × Macchine) × €/mq) × 12',
-          inVals: scens.map((s, i) => inp(i, 'affittoEurMqMese', s.affittoEurMqMese, '0.25')), outVals: scens.map(s => fmtEur2(s.affittoLocali)) },
+        { sec: `4. Altri Costi Industriali & Affitto — ${g.name}` },
+        { label: 'Materiali consumo filato (€/capo)',
+          vals: scens.map((s, i) => inp(i, 'matFilatoEurCapo', s.matFilatoEurCapo, '0.01', '€')) },
+        { label: 'Materiali consumo manutenzione (€/m/g)',
+          vals: scens.map((s, i) => inp(i, 'matManutEurMacchG', s.matManutEurMacchG, '0.5', '€')) },
+        { label: 'Manutenzione (€/m/g)',
+          vals: scens.map((s, i) => inp(i, 'manutEurMacchG', s.manutEurMacchG, '0.5', '€')) },
+        { label: 'Altri costi industriali (€/g)',
+          vals: scens.map((s, i) => inp(i, 'altriCostiIndEurG', s.altriCostiIndEurG, '5', '€')) },
+        { label: 'Affitto Locali (€/mq/mese)',
+          vals: scens.map((s, i) => inp(i, 'affittoEurMqMese', s.affittoEurMqMese, '0.25', '€')) },
         { label: 'Costi vari (€/anno)',
-          inVals: scens.map((s, i) => inp(i, 'costiVari', s.costiVari, '100')), outVals: scens.map(s => fmtEur2(s.costiVari)) },
-        { label: 'TOTALE ALTRI COSTI INDUSTRIALI', formula: '= SOMMA(R29:R34)', subtotal: true,
-          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.totAltriCostiInd)) },
+          vals: scens.map((s, i) => inp(i, 'costiVari', s.costiVari, '100', '€')) },
+        { label: 'TOTALE ALTRI COSTI INDUSTRIALI', formula: '= Filato + Mat.Manut + Manut + Altri Ind. + Affitto + Vari', subtotal: true,
+          vals: scens.map(s => fmtEur2(s.totAltriCostiInd)) },
 
-        { sec: '5. Energia Elettrica & Gas' },
+        { sec: `5. Energia Elettrica & Gas — ${g.name}` },
         { label: 'Consumo energia elettrica (kWh/m)',
-          inVals: scens.map((s, i) => inp(i, 'kwhMacchina', s.kwhMacchina, '0.05')), outVals: scens.map(s => fmtDec1(s.kwhMacchina)) },
+          vals: scens.map((s, i) => inp(i, 'kwhMacchina', s.kwhMacchina, '0.05')) },
         { label: 'EUR / kWh',
-          inVals: scens.map((s, i) => inp(i, 'eurKwh', s.eurKwh, '0.01')), outVals: scens.map(s => fmtDec3(s.eurKwh)) },
+          vals: scens.map((s, i) => inp(i, 'eurKwh', s.eurKwh, '0.01', '€')) },
         { label: 'COSTO ENERGIA ELETTRICA', formula: '= (kWh/m × Ore_lavorate) × EUR/kWh', subtotal: true,
-          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoEnergia)) },
+          vals: scens.map(s => fmtEur2(s.costoEnergia)) },
         { label: 'Consumo Gas (m³/mq/g)',
-          inVals: scens.map((s, i) => inp(i, 'gasM3MqG', s.gasM3MqG, '0.01')), outVals: scens.map(s => fmtDec3(s.gasM3MqG)) },
+          vals: scens.map((s, i) => inp(i, 'gasM3MqG', s.gasM3MqG, '0.01')) },
         { label: 'EUR / m³ gas',
-          inVals: scens.map((s, i) => inp(i, 'eurM3Gas', s.eurM3Gas, '0.01')), outVals: scens.map(s => fmtDec2(s.eurM3Gas)) },
-        { label: 'COSTO GAS', formula: '= ((C33 × Gas_m3 × Giorni_lav × EUR/m3) / C13) × Macchine', subtotal: true,
-          inVals: ['—', '—', '—'], outVals: scens.map(s => fmtEur2(s.costoGas)) },
+          vals: scens.map((s, i) => inp(i, 'eurM3Gas', s.eurM3Gas, '0.01', '€')) },
+        { label: 'COSTO GAS', formula: '= ((mq_std × Gas_m3 × Giorni × EUR/m3) / Macch_rif) × Macchine', subtotal: true,
+          vals: scens.map(s => fmtEur2(s.costoGas)) },
 
-        { label: 'TOTALE COSTI INDUSTRIALI', formula: '= Amm + Pers + Distaccato + Altri_Ind + Energia + Gas', total: true,
-          inVals: ['', '', ''], outVals: scens.map(s => fmtEur2(s.totaleCostiInd)) },
-        { label: 'COSTO / H (€ / ora)', formula: '= Totale_Costi_Industriali / Ore_lavorate', rate: true,
-          inVals: ['', '', ''], outVals: scens.map(s => fmtEur2(s.costoH)) }
+        { label: `TOTALE COSTI INDUSTRIALI — ${g.name}`, formula: '= Amm + Personale + Distaccato + Altri Ind. + Energia + Gas', total: true,
+          vals: scens.map(s => fmtEur2(s.totaleCostiInd)) },
+        { label: `TARIFFA ORARIA (€ / ora) — ${g.name}`, formula: '= Totale_Costi_Industriali / Ore_lavorate', rate: true,
+          vals: scens.map(s => fmtEur2(s.costoH)) }
       ];
 
       document.getElementById('s2-tbody').innerHTML = rows.map(row => {
-        if (row.sec) return `<tr class="sec-row"><td colspan="7">${row.sec}</td></tr>`;
+        if (row.sec) return `<tr class="sec-row"><td colspan="4">${row.sec}</td></tr>`;
         const trClass = row.rate ? 'rate-row' : row.total ? 'total-row' : row.subtotal ? 'subtotal-row' : '';
         const weight = row.bold ? 'font-weight:700;color:var(--navy-900);' : '';
         return `
@@ -1981,12 +2413,9 @@
               <div>${row.label}</div>
               ${row.formula ? `<div class="formula-hint">${row.formula}</div>` : ''}
             </td>
-            <td class="num" style="color:var(--slate-600);">${row.inVals[0]}</td>
-            <td class="num" style="color:var(--slate-600);">${row.inVals[1]}</td>
-            <td class="num" style="color:var(--slate-600);">${row.inVals[2]}</td>
-            <td class="num col-total" style="${row.rate ? 'background:var(--navy-950);' : weight}">${row.outVals[0]}</td>
-            <td class="num col-total" style="${row.rate ? 'background:var(--navy-950);' : weight}">${row.outVals[1]}</td>
-            <td class="num col-total" style="${row.rate ? 'background:var(--navy-950);' : weight}">${row.outVals[2]}</td>
+            <td class="num" style="${weight}">${row.vals[0]}</td>
+            <td class="num" style="${weight}">${row.vals[1]}</td>
+            <td class="num" style="${weight}">${row.vals[2]}</td>
           </tr>`;
       }).join('');
     }
@@ -1996,11 +2425,23 @@
     // =========================================================================
     function renderSimulator() {
       const s1 = computeSheet1();
-      const s2 = computeSheet2();
+      const s2All = computeSheet2();
 
       const tariffOptions = [
-        ...s2.map(x => ({ id: `s2:${x.id}`, label: `Foglio 2 — ${x.name} (F.${stateS2.finezza})`, rate: x.costoH, hoursPerDay: x.oreGiorno })),
-        ...s1.results.map(x => ({ id: `s1:${x.id}`, label: `Foglio 1 — Knitting ${x.name} (${x.label})`, rate: x.tariffaH, hoursPerDay: x.oreGiorno }))
+        ...s2All.flatMap(g =>
+          g.scenarios.map(x => ({
+            id: `s2:${g.id}:${x.id}`,
+            label: `Budget e Listini — ${g.name} · ${x.name}`,
+            rate: x.costoH,
+            hoursPerDay: x.oreGiorno
+          }))
+        ),
+        ...s1.results.map(x => ({
+          id: `s1:${x.id}`,
+          label: `Tariffe per Finezza — ${x.name} (${x.label})`,
+          rate: x.tariffaH,
+          hoursPerDay: x.oreGiorno
+        }))
       ];
 
       const select = document.getElementById('sim-tariff-select');
@@ -2069,9 +2510,9 @@
           </tr>`;
       }).join('');
 
-      // Bridge Sheet 1 F.3 vs Sheet 2 Budget-STD
+      // Bridge Sheet 1 F.3 vs Sheet 2 F.3 Budget-STD
       const f1 = s1.results[0];
-      const f2 = s2[0];
+      const f2 = s2All[0].scenarios[0];
       const bridgeRows = [
         ['Ore lavorate effettive / anno', fmtInt(f1.oreLavorate) + ' h', fmtInt(f2.oreLavorate) + ' h', fmtInt(f2.oreLavorate - f1.oreLavorate) + ' h',
           'Foglio 2 applica 95% saturazione × 95% resa (=90,25% effettivo); Foglio 1 usa 100%'],
@@ -2135,24 +2576,22 @@
           renderSimulator();
         }
       } else if (t.dataset.s2Ref !== undefined) {
+        const gIdx = parseInt(t.dataset.s2G, 10);
         const val = parseFloat(t.value);
         if (!isNaN(val)) {
-          stateS2.ref[t.dataset.s2Ref] = val;
+          stateS2.gauges[gIdx].ref[t.dataset.s2Ref] = val;
           renderSheet2PreserveFocus(t);
           renderSimulator();
         }
       } else if (t.dataset.s2S !== undefined) {
-        const idx = parseInt(t.dataset.s2S, 10);
+        const gIdx = parseInt(t.dataset.s2G, 10);
+        const sIdx = parseInt(t.dataset.s2S, 10);
         const val = parseFloat(t.value);
         if (!isNaN(val)) {
-          stateS2.scenarios[idx][t.dataset.s2F] = val;
+          stateS2.gauges[gIdx].scenarios[sIdx][t.dataset.s2F] = val;
           renderSheet2PreserveFocus(t);
           renderSimulator();
         }
-      } else if (t.id === 's2-finezza') {
-        stateS2.finezza = t.value;
-        renderSheet2();
-        renderSimulator();
       } else if (t.id && t.id.startsWith('sim-')) {
         if (t.id === 'sim-tariff-select') simSelectedTariff = t.value;
         renderSimulator();
@@ -2180,8 +2619,8 @@
 
     function renderSheet2PreserveFocus(el) {
       const attrs = el.dataset.s2S !== undefined
-        ? `[data-s2-s="${el.dataset.s2S}"][data-s2-f="${el.dataset.s2F}"]`
-        : `[data-s2-ref="${el.dataset.s2Ref}"]`;
+        ? `[data-s2-g="${el.dataset.s2G}"][data-s2-s="${el.dataset.s2S}"][data-s2-f="${el.dataset.s2F}"]`
+        : `[data-s2-g="${el.dataset.s2G}"][data-s2-ref="${el.dataset.s2Ref}"]`;
       const selStart = el.selectionStart;
       renderSheet2();
       const next = document.querySelector(attrs);
@@ -2201,12 +2640,56 @@
       });
     });
 
-    // Labor Mode Switch (Sheet 1)
+    // Fineness Filter Selection (Sheet 1 Dashboard — pills, KPI cards, and plant mix rows)
+    document.getElementById('panel-sheet1').addEventListener('click', (e) => {
+      const target = e.target.closest('[data-s1-filter]');
+      if (!target) return;
+      selectedS1Gauge = target.dataset.s1Filter;
+      renderSheet1();
+    });
+
+    // Open Dedicated Input Page for Sheet 1 Finenesses
+    document.getElementById('btnOpenS1Input').addEventListener('click', () => {
+      if (selectedS1Gauge !== 'ALL') {
+        selectedS1InputGauge = selectedS1Gauge;
+      }
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-sheet1-input').classList.add('active');
+      renderSheet1Input();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Return from Input Page back to Tariffe per Finezza Dashboard
+    document.getElementById('btnBackToS1Dashboard').addEventListener('click', () => {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-sheet1').classList.add('active');
+      renderSheet1();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Switch Fineness inside the Dedicated Input Page (F.3 / F.7 / F.14)
+    document.getElementById('s1-input-gauge-filter').addEventListener('click', (e) => {
+      const target = e.target.closest('[data-s1-input-gauge]');
+      if (!target) return;
+      selectedS1InputGauge = target.dataset.s1InputGauge;
+      renderSheet1Input();
+    });
+
+    // Switch Fineness inside Budget e Listini (F.3 / F.7 / F.14 / ALL)
+    document.getElementById('panel-sheet2').addEventListener('click', (e) => {
+      const target = e.target.closest('[data-s2-gauge]');
+      if (!target) return;
+      selectedS2Gauge = target.dataset.s2Gauge;
+      renderSheet2();
+    });
+
+    // Labor Mode Switch (Sheet 1 Dashboard & Input Page synced)
     document.querySelectorAll('[data-labor-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-labor-mode]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
         stateS1.laborMode = btn.dataset.laborMode;
+        document.querySelectorAll('[data-labor-mode]').forEach(b =>
+          b.classList.toggle('active', b.dataset.laborMode === stateS1.laborMode)
+        );
         renderSheet1();
         renderSimulator();
       });
@@ -2222,7 +2705,9 @@
     document.getElementById('btnResetAll').addEventListener('click', () => {
       stateS1 = JSON.parse(JSON.stringify(DEFAULT_S1));
       stateS2 = JSON.parse(JSON.stringify(DEFAULT_S2));
-      document.getElementById('s2-finezza').value = stateS2.finezza;
+      selectedS1Gauge = 'ALL';
+      selectedS1InputGauge = 'F3';
+      selectedS2Gauge = 'F3';
       document.querySelectorAll('[data-labor-mode]').forEach(b => b.classList.toggle('active', b.dataset.laborMode === DEFAULT_S1.laborMode));
       renderAll();
     });
@@ -2233,9 +2718,9 @@
     // CSV Export
     document.getElementById('btnExportCsv').addEventListener('click', () => {
       const s1 = computeSheet1();
-      const s2 = computeSheet2();
+      const s2All = computeSheet2();
       const lines = [
-        'FOGLIO 1 - KNITTING (PER FINEZZA)',
+        'TARIFFE PER FINEZZA',
         'Voce;F.3;F.7;F.14;Totale/Media',
         `Macchine;${s1.results.map(r => r.macchine).join(';')};${s1.totals.macchine}`,
         `Ore lavorate;${s1.results.map(r => r.oreLavorate.toFixed(2)).join(';')};${s1.totals.oreLavorate.toFixed(2)}`,
@@ -2247,23 +2732,30 @@
         `Costo Energia Elettrica;${s1.results.map(r => r.costoEnergia.toFixed(2)).join(';')};${s1.totals.costoEnergia.toFixed(2)}`,
         `Costo Gas;${s1.results.map(r => r.costoGas.toFixed(2)).join(';')};${s1.totals.costoGas.toFixed(2)}`,
         `TOTALE COSTO;${s1.results.map(r => r.totaleCosto.toFixed(2)).join(';')};${s1.totals.totaleCosto.toFixed(2)}`,
-        `TARIFFA ORARIA (EUR/h);${s1.results.map(r => r.tariffaH.toFixed(4)).join(';')};${s1.totals.tariffaH.toFixed(4)}`,
-        '',
-        `FOGLIO 2 - KNITTING (2) - FASE TESSITURA (FINEZZA ${stateS2.finezza})`,
-        'Voce;Budget - STD;Listino 1;Listino 2',
-        `Giorni settimana;${s2.map(x => x.giorniSett).join(';')}`,
-        `Giorni lavorativi;${s2.map(x => x.giorniLav).join(';')}`,
-        `Ore lavorate;${s2.map(x => x.oreLavorate.toFixed(2)).join(';')}`,
-        `Costo Ammortamento;${s2.map(x => x.costoAmm.toFixed(2)).join(';')}`,
-        `Totale Addetti;${s2.map(x => x.totaleAddetti.toFixed(4)).join(';')}`,
-        `Costo Personale;${s2.map(x => x.costoPersonale.toFixed(2)).join(';')}`,
-        `Costo Personale Distaccato;${s2.map(x => x.costoDistaccato.toFixed(2)).join(';')}`,
-        `Totale Altri Costi Industriali;${s2.map(x => x.totAltriCostiInd.toFixed(2)).join(';')}`,
-        `Costo Energia Elettrica;${s2.map(x => x.costoEnergia.toFixed(2)).join(';')}`,
-        `Costo Gas;${s2.map(x => x.costoGas.toFixed(2)).join(';')}`,
-        `TOTALE COSTI INDUSTRIALI;${s2.map(x => x.totaleCostiInd.toFixed(2)).join(';')}`,
-        `COSTO / H (EUR/h);${s2.map(x => x.costoH.toFixed(4)).join(';')}`
+        `TARIFFA ORARIA (EUR/h);${s1.results.map(r => r.tariffaH.toFixed(4)).join(';')};${s1.totals.tariffaH.toFixed(4)}`
       ];
+
+      s2All.forEach(g => {
+        const s2 = g.scenarios;
+        lines.push(
+          '',
+          `BUDGET E LISTINI - ${g.name} (${g.label})`,
+          'Voce;Budget - STD;Listino 1;Listino 2',
+          `Macchine;${s2.map(x => x.macchine).join(';')}`,
+          `Giorni settimana;${s2.map(x => x.giorniSett).join(';')}`,
+          `Giorni lavorativi;${s2.map(x => x.giorniLav).join(';')}`,
+          `Ore lavorate;${s2.map(x => x.oreLavorate.toFixed(2)).join(';')}`,
+          `Costo Ammortamento;${s2.map(x => x.costoAmm.toFixed(2)).join(';')}`,
+          `Totale Addetti;${s2.map(x => x.totaleAddetti.toFixed(4)).join(';')}`,
+          `Costo Personale;${s2.map(x => x.costoPersonale.toFixed(2)).join(';')}`,
+          `Costo Personale Distaccato;${s2.map(x => x.costoDistaccato.toFixed(2)).join(';')}`,
+          `Totale Altri Costi Industriali;${s2.map(x => x.totAltriCostiInd.toFixed(2)).join(';')}`,
+          `Costo Energia Elettrica;${s2.map(x => x.costoEnergia.toFixed(2)).join(';')}`,
+          `Costo Gas;${s2.map(x => x.costoGas.toFixed(2)).join(';')}`,
+          `TOTALE COSTI INDUSTRIALI;${s2.map(x => x.totaleCostiInd.toFixed(2)).join(';')}`,
+          `COSTO / H (EUR/h);${s2.map(x => x.costoH.toFixed(4)).join(';')}`
+        );
+      });
 
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
